@@ -337,8 +337,7 @@ or any statistic.
 | Week of | # | Format | Series | Feature / message | Hook (first 1–2 s) | Reel skin · music | Look / scene (start point; must differ from recent looks) | Status |
 |---|---|---|---|---|---|---|---|---|
 | Oct 19 | 1 | Carousel | In Order | Tasks per phase | "Guest bathroom done before Thanksgiving? The order the trades need." | — | 1950s bathroom stripped to the studs, tiles stacked by the door, overcast north-window light, cool greys | built 2026-10-15 6ad0ae0918e5f5564886 |
-| Dec 14 | 2 | Carousel | Paper Trail | Photos + documents for insurance | "A pipe bursts in January: what the insurer will want from your renovation." | — | under-sink cabinet with new pipework, cold blue light, droplets | built 2026-12-08 6b178d4cd60e3dc5248b |
-| Dec 14 | 3 | Reel | Price Tag | Notes (the paint code) | "The paint code for the hallway. Where did you write it down?" | Tape · v1 a-major | open paint tin (no label) with a brush across the lid, muted terracotta, raking light | queued |
+| Dec 14 | 3 | Reel | Price Tag | Notes (the paint code) | "The paint code for the hallway. Where did you write it down?" | Tape · v1 a-major | open paint tin (no label) with a brush across the lid, muted terracotta, raking light | built 2026-12-08 postiz:cmxf74pgb0013uw7rtn89xf0l |
 | Dec 14 | 4 | Carousel | Before/After | Photo timeline | "A year of the kitchen renovation, in 10 photos from the timeline." | — | finished kitchen on a dark winter morning, under-cabinet light, steam from a kettle | queued |
 | Dec 21 | 1 | Carousel | Running Total | Running total | "The kitchen is done and someone asks what it cost. One number." | — | kitchen at night set for dinner (no people), candles and warm tungsten | queued |
 | Dec 21 | 2 | Reel | Before/After | Slideshow | "Restored the garden shed this year? Show the before and after as a slideshow." | Blueprint · v4 d-major | restored timber shed in light snow, paraffin-lamp glow in the window | queued |
