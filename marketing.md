@@ -176,8 +176,8 @@ Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 
   FB, so 5 is the top of the measured sweet spot on IG and enough on FB.
 - **How it is enforced:** `marketing-post` refuses a 6th feed post in any 7 days
   (rolling, not a calendar week), and the nightly job only takes a row whose week has
-  started. Weeks already planned with 4 rows: the next §7 review adds a 5th row to each
-  week from Dec 14 on, and new weeks get 5.
+  started. Every planned week holds that many rows (§6); the plan was filled to
+  it on 2026-12-09.
 
 - Owner decision 2026-10-15 (spark#140), on the shared-pipeline evidence used
   for the sister apps (Buffer ~2M-post study, Hootsuite, SocialCal).
@@ -356,44 +356,53 @@ or any statistic.
 | Oct 19 | 1 | Carousel | In Order | Tasks per phase | "Guest bathroom done before Thanksgiving? The order the trades need." | — | 1950s bathroom stripped to the studs, tiles stacked by the door, overcast north-window light, cool greys | built 2026-10-15 6ad0ae0918e5f5564886 |
 | Dec 14 | 3 | Reel | Price Tag | Notes (the paint code) | "The paint code for the hallway. Where did you write it down?" | Tape · v1 a-major | open paint tin (no label) with a brush across the lid, muted terracotta, raking light | built 2026-12-08 postiz:cmxf74pgb0013uw7rtn89xf0l |
 | Dec 14 | 4 | Carousel | Before/After | Photo timeline | "A year of the kitchen renovation, in 10 photos from the timeline." | — | finished kitchen on a dark winter morning, under-cabinet light, steam from a kettle | built 2026-12-09 postiz:cmxfncysv001duw7reww4c9ow |
+| Dec 14 | 5 | Reel | In Order | Tasks per phase | "Half bath under the stairs still a shell, and family arrive for Christmas. Plumber, then tiler, then paint." | Blueprint · v4 d-major | half bath under the stairs, bare plywood floor, capped pipes, single work lamp at dusk, a yellow spirit level on the sill | queued |
 | Dec 21 | 1 | Carousel | Running Total | Running total | "The kitchen is done and someone asks what it cost. One number." | — | kitchen at night set for dinner (no people), candles and warm tungsten | queued |
-| Dec 21 | 2 | Reel | Before/After | Slideshow | "Restored the garden shed this year? Show the before and after as a slideshow." | Blueprint · v4 d-major | restored timber shed in light snow, paraffin-lamp glow in the window | queued |
+| Dec 21 | 2 | Reel | Before/After | Slideshow | "Restored the garden shed this year? Show the before and after as a slideshow." | Level · v2 g-min | restored timber shed in light snow, paraffin-lamp glow in the window | queued |
 | Dec 21 | 3 | Carousel | Running Total | Budget first | "Kitchen planned for 2027? Put a number on it before the first quote." | — | flat-lay of a blank sketch plan (lines only), pencil, yellow tape measure, white winter daylight | queued |
-| Dec 28 | 1 | Reel | Running Total | Several projects | "The 2027 list: bathroom, attic, fence. Start each one as a project." | Level · v2 g-min | empty attic under a snow-covered skylight, blue-white light | queued |
+| Dec 28 | 1 | Reel | Running Total | Several projects | "The 2027 list: bathroom, attic, fence. Start each one as a project." | Tape · v3 e-min | empty attic under a snow-covered skylight, blue-white light | queued |
 | Dec 28 | 2 | Carousel | In Order | Tasks per phase | "Kitchen renovation in 8 phases, from design to handover." | — | sample board on a table: oak, stone, brass, slate swatches, soft side light | queued |
 | Dec 28 | 3 | Carousel | Running Total | Running total + contingency | "Set the kitchen contingency before work starts. Then watch it." | — | concrete-grey utility room, morning light, a paint roller tray on the floor | queued |
-| Jan 4 | 1 | Reel | Running Total | Running total + payments | "New year, new bathroom: a $12,000 budget, every payment logged against it." | Tape · v3 e-min | bathroom samples on a bare screed floor, pale January sun | queued |
+| Jan 4 | 1 | Reel | Running Total | Running total + payments | "New year, new bathroom: a $12,000 budget, every payment logged against it." | Blueprint · v0 c-major | bathroom samples on a bare screed floor, pale January sun | queued |
 | Jan 4 | 2 | Carousel | In Order | Tasks per phase | "Just bought a fixer-upper? The first month, in order." | — | empty 1930s house, bare rooms, a moving box, low January sun on old floorboards | queued |
-| Jan 4 | 3 | Reel | Paper Trail | Quotes kept as documents | "Three quotes for the loft conversion. Keep them on the project, side by side." | Blueprint · v0 c-major | loft with exposed roof timbers, grey snow light from the roof window | queued |
+| Jan 4 | 3 | Reel | Paper Trail | Quotes kept as documents | "Three quotes for the loft conversion. Keep them on the project, side by side." | Level · v5 c-min | loft with exposed roof timbers, grey snow light from the roof window | queued |
 | Jan 4 | 4 | Carousel | In Order | Tasks (DIY or hire) | "Tile the bathroom yourself or hire it out? Decide in five minutes." | — | tile tools on cardboard: trowel, spacers, cutter, top-down, neutral daylight | queued |
-| Jan 11 | 1 | Reel | Behind the Wall | Photo timeline | "Rewiring the house: photograph every wall before it is closed." | Level · v5 c-min | chased plaster walls with cable in the channels, work-lamp shadows, grey | queued |
+| Jan 4 | 5 | Reel | Behind the Wall | Photo timeline (insurance proof) | "Boiler cupboard cleared out for the new year? Photograph the pipework while it's dry." | Tape · v1 a-major | boiler cupboard close-up, copper pipe runs and grey lagging, frost on a small side window, one LED work lamp | queued |
+| Jan 11 | 1 | Reel | Behind the Wall | Photo timeline | "Rewiring the house: photograph every wall before it is closed." | Blueprint · v4 d-major | chased plaster walls with cable in the channels, work-lamp shadows, grey | queued |
 | Jan 11 | 2 | Carousel | In Order | Tasks (permit checklist) | "Taking out a kitchen wall? Check these before anyone swings a hammer." | — | wall with pencil crosses marking an opening (no writing), dust sheet, daylight | queued |
-| Jan 11 | 3 | Reel | Running Total | Time tracking | "Saturday in the garage: where did the eight hours go?" | Tape · v1 a-major | garage workbench with a half-built shelf unit, frosted window, sawdust | queued |
+| Jan 11 | 3 | Reel | Running Total | Time tracking | "Saturday in the garage: where did the eight hours go?" | Level · v2 g-min | garage workbench with a half-built shelf unit, frosted window, sawdust | queued |
 | Jan 11 | 4 | Carousel | Spreadsheet vs | Why not a spreadsheet | "Why the renovation spreadsheet breaks around week three." | — | dining table at dawn with folded printouts and a pencil, cold light | queued |
-| Jan 18 | 1 | Reel | Price Tag | Items: price, shop, note | "Tiles you like in the shop? Snap them, add the price, the shop and a note." | Blueprint · v4 d-major | tile-shop sample wall (no signage), cool fluorescent, a gloved hand holding one tile | queued |
+| Jan 11 | 5 | Reel | Before/After | Slideshow | "Stairs stripped back to the pine over the holidays? Show it as a slideshow." | Tape · v3 e-min | 1930s staircase half stripped, paint curls on the treads, then waxed pine, low sun through a hall window | queued |
+| Jan 18 | 1 | Reel | Price Tag | Items: price, shop, note | "Tiles you like in the shop? Snap them, add the price, the shop and a note." | Blueprint · v0 c-major | tile-shop sample wall (no signage), cool fluorescent, a gloved hand holding one tile | queued |
 | Jan 18 | 2 | Carousel | Running Total | Running total (hidden costs) | "1930s house, lath and plaster: the surprises to budget for." | — | lath-and-plaster wall opened up, horsehair plaster crumbs, dusty warm light | queued |
-| Jan 18 | 3 | Reel | Before/After | Side-by-side before/after | "Box room to home office: before and after, side by side." | Level · v2 g-min | small box room with a desk lamp, then birch shelving at blue hour | queued |
+| Jan 18 | 3 | Reel | Before/After | Side-by-side before/after | "Box room to home office: before and after, side by side." | Level · v5 c-min | small box room with a desk lamp, then birch shelving at blue hour | queued |
 | Jan 18 | 4 | Carousel | In Order | Tasks per phase | "Bathroom renovation order: the sequence that saves time and money." | — | bathroom walls in grey-blue waterproofing membrane, bright daylight | queued |
-| Jan 25 | 1 | Reel | Running Total | Running total (52% of budget) | "Kitchen at 52% of the budget. Is that on track?" | Tape · v3 e-min | new kitchen doors leaning on a wall before hanging, midday light, ink-dark cabinets | queued |
+| Jan 18 | 5 | Reel | Running Total | Payments split | "Plasterer paid in cash, electrician by card. Log both against the landing." | Tape · v1 a-major | upstairs landing freshly skimmed, plaster-pink drying patches, hawk and bucket on a dust sheet, overcast north light | queued |
+| Jan 25 | 1 | Reel | Running Total | Running total (52% of budget) | "Kitchen at 52% of the budget. Is that on track?" | Blueprint · v4 d-major | new kitchen doors leaning on a wall before hanging, midday light, ink-dark cabinets | queued |
 | Jan 25 | 2 | Carousel | In Order | Tasks (living through it) | "Living at home during the kitchen work: what to set up first." | — | temporary kitchen on a folding table in a dining room, dust-sheet doorway, warm | queued |
-| Jan 25 | 3 | Reel | Running Total | iPhone + iPad (iCloud sync, Pro) | "Attic plan on the iPad downstairs, on the iPhone up the ladder." | Blueprint · v0 c-major | attic hatch with a ladder, figure from behind climbing, skylight beam | queued |
+| Jan 25 | 3 | Reel | Running Total | iPhone + iPad (iCloud sync, Pro) | "Attic plan on the iPad downstairs, on the iPhone up the ladder." | Level · v2 g-min | attic hatch with a ladder, figure from behind climbing, skylight beam | queued |
 | Jan 25 | 4 | Carousel | Running Total | Running total by phase | "Basement conversion: what the money goes on, phase by phase." | — | basement stud framing under LED work lights, cool white | queued |
-| Feb 1 | 1 | Reel | Paper Trail | Project sharing (Pro) | "Partner at work, tiler on site: everyone sees the same task list." | Level · v5 c-min | bathroom tiling in progress, grout float resting on a bucket, morning light | queued |
+| Jan 25 | 5 | Reel | Paper Trail | Notes (the tiler's number, the grout colour) | "Sticky notes on the fridge for the bathroom job? Move them onto the project." | Tape · v3 e-min | half-tiled shower wall, blank sticky note and a carpenter's pencil on a tile, grout bucket, raking work lamp | queued |
+| Feb 1 | 1 | Reel | Paper Trail | Project sharing (Pro) | "Partner at work, tiler on site: everyone sees the same task list." | Blueprint · v0 c-major | bathroom tiling in progress, grout float resting on a bucket, morning light | queued |
 | Feb 1 | 2 | Carousel | Season | Tasks (spring kickoff) | "Renovating in April? Get the quotes in February." | — | brick house front in late-winter frost, bare climbing rose, clear sky | queued |
-| Feb 1 | 3 | Reel | Behind the Wall | Photo timeline | "Bathroom floor up: photograph the waterproofing before the tiles cover it." | Tape · v1 a-major | floor membrane around a drain, top-down, cool tones | queued |
+| Feb 1 | 3 | Reel | Behind the Wall | Photo timeline | "Bathroom floor up: photograph the waterproofing before the tiles cover it." | Level · v5 c-min | floor membrane around a drain, top-down, cool tones | queued |
 | Feb 1 | 4 | Carousel | Before/After | Photo timeline | "Small bathroom, same footprint: before, during, after." | — | tiny bathroom, then terrazzo floor and a wall-hung basin, soft daylight | queued |
+| Feb 1 | 5 | Reel | Running Total | Budget vs actual (Pro) | "Garden office for the spring: budget against actual, before the overrun arrives." | Tape · v1 a-major | garden office shell lined in OSB, rain on the single window, workshop lamp, offcuts on the floor | queued |
 | Feb 8 | 1 | Reel | Running Total | Budget first | "Deck rebuild planned for May: the budget starts now." | Blueprint · v4 d-major | old weathered deck under light snow, grey sky, top-down | queued |
 | Feb 8 | 2 | Carousel | Price Tag | Share in from Safari, Amazon or IKEA | "Kitchen bits from three websites and the hardware store: one list, one total." | — | plain cardboard flat-packs in an empty kitchen, daylight | queued |
 | Feb 8 | 3 | Reel | In Order | Tasks per phase | "Windows replaced in March? What to do the week before the fitters come." | Level · v2 g-min | old sash windows with condensation, cold morning light | queued |
 | Feb 8 | 4 | Carousel | Paper Trail | Receipts + items | "Presidents' Day appliance sale: log the price, the shop and keep the receipt." | — | new appliance in plain packaging in a hallway, cool daylight | queued |
-| Feb 15 | 1 | Reel | Before/After | Side-by-side before/after | "Garden shed to home gym: before and after, side by side." | Tape · v3 e-min | shed interior, rubber floor tiles, low late-winter sun | queued |
+| Feb 8 | 5 | Reel | Behind the Wall | Photo timeline | "Underfloor heating going in? Photograph the pipe loops before the screed covers them." | Tape · v3 e-min | kitchen-diner floor, pipe loops clipped to insulation boards, top-down, flat cool daylight | queued |
+| Feb 15 | 1 | Reel | Before/After | Side-by-side before/after | "Garden shed to home gym: before and after, side by side." | Blueprint · v0 c-major | shed interior, rubber floor tiles, low late-winter sun | queued |
 | Feb 15 | 2 | Carousel | Running Total | Running total + contingency | "Halfway through the kitchen and the contingency is gone. Now what?" | — | kitchen subfloor with a rotten joist exposed, hard work light | queued |
-| Feb 15 | 3 | Reel | Paper Trail | PDF export (Pro) | "Selling the house this spring? Hand the buyer a PDF of the renovation." | Blueprint · v0 c-major | renovated front door and porch, potted bulbs, early-spring morning | queued |
+| Feb 15 | 3 | Reel | Paper Trail | PDF export (Pro) | "Selling the house this spring? Hand the buyer a PDF of the renovation." | Level · v5 c-min | renovated front door and porch, potted bulbs, early-spring morning | queued |
 | Feb 15 | 4 | Carousel | In Order | Tasks per phase | "Spring renovation: the 6 phases you can't skip." | — | brick house with scaffolding against a clear blue late-February sky | queued |
-| Feb 22 | 1 | Reel | Price Tag | Items with a price | "Bathroom fittings from five shops: every one on one list, with its price." | Level · v5 c-min | boxed taps and a shower head on a bare floor, spring light | queued |
+| Feb 15 | 5 | Reel | Price Tag | Items with a price, by phase | "Laundry room shelves: boards, brackets, screws. Each one adds its price to the total." | Tape · v1 a-major | small laundry room, bare wall with a pencil level line, pine boards leaning, cold window light, yellow tape measure | queued |
+| Feb 22 | 1 | Reel | Price Tag | Items with a price | "Bathroom fittings from five shops: every one on one list, with its price." | Blueprint · v4 d-major | boxed taps and a shower head on a bare floor, spring light | queued |
 | Feb 22 | 2 | Carousel | In Order | Tasks (timeline) | "How long a kitchen renovation takes, phase by phase." | — | kitchen during first-fix, open ceiling, cables hanging, neutral light | queued |
-| Feb 22 | 3 | Reel | Running Total | Running total | "Loft conversion, month two: is it still on budget?" | Tape · v1 a-major | new dormer timber frame with sky behind, clear morning light | queued |
+| Feb 22 | 3 | Reel | Running Total | Running total | "Loft conversion, month two: is it still on budget?" | Level · v2 g-min | new dormer timber frame with sky behind, clear morning light | queued |
 | Feb 22 | 4 | Carousel | Season | Budget first (outdoor) | "Patio for the summer: set the budget while it's still cold." | — | frosty garden, stacked paving slabs, pale low sun | queued |
+| Feb 22 | 5 | Reel | In Order | Tasks per phase | "New garden fence in the spring: posts, then panels, then stain." | Tape · v3 e-min | garden boundary with new posts in fresh concrete, a string line, muddy lawn, soft overcast spring light | queued |
 
 Plan totals (by week-of month): 71 posts — Oct 5, Nov 20, Dec 14, Jan 16,
 Feb 16. Reels 34, carousels 37. All `queued`.
@@ -420,13 +429,17 @@ Feb 16. Reels 34, carousels 37. All `queued`.
   in §8.
 - **Status** (spark#136): `queued` → `built <date> <postId>` (created,
   scheduled) → `posted <date> <postId>`. The nightly job builds the first
-  `queued` row whose week starts within 7 days, one row per night, and writes
+  `queued` row whose week has started (Week of <= today), one row per night,
+  within §4's `Feed posts per week` over any 7 days (spark#255), and writes
   its status here. Rows leave this table once their post is published
   (spark#138).
 - Extend the plan by ~4 weeks when fewer than 4 weeks of `queued` rows remain
   (next: March 2027 — the spring renovation season peak, Easter weekend
   projects, outdoor deck/patio builds), using the calendar hooks table; log it
   in §8.
+- Every planned week holds §4's `Feed posts per week` rows (fewer only where
+  §4's ramp sets a lower week), in §4's format mix; extend the plan with that
+  many rows per week.
 
 ## 7. 7-day review procedure
 
