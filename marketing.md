@@ -164,6 +164,21 @@ Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 
 
 ## 4. Cadence
 
+- **Feed posts per week: 5** — Robert, 2026-12-09: the steady rate from the week of
+  Dec 14, 3 reels + 2 carousels — reels lead on FB (Socialinsider); carousels keep the
+  saves. The ramp below sets lower weeks, never higher.
+- **Why 5** (research 2026-12-09, spark#255): Buffer's study of 2.1M Instagram feed
+  posts from 102K accounts, each account compared with itself: 3–5 posts/week is the
+  sweet spot — reach per post +12% and follower growth 2.2x against 1–2/week. 6–9/week
+  adds less per step (+18% reach) and asks for a new look every night, which §3/§5 make
+  the costly part. Facebook's "1–2 a day" advice is not measured; Socialinsider's FB data
+  has Reels leading engagement and link posts near zero. Every post goes to both IG and
+  FB, so 5 is the top of the measured sweet spot on IG and enough on FB.
+- **How it is enforced:** `marketing-post` refuses a 6th feed post in any 7 days
+  (rolling, not a calendar week), and the nightly job only takes a row whose week has
+  started. Weeks already planned with 4 rows: the next §7 review adds a 5th row to each
+  week from Dec 14 on, and new weeks get 5.
+
 - Owner decision 2026-10-15 (spark#140), on the shared-pipeline evidence used
   for the sister apps (Buffer ~2M-post study, Hootsuite, SocialCal).
 - Ramp:
@@ -172,20 +187,22 @@ Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 
   |---|---|
   | Oct 19 | 2 |
   | Oct 26 | 3 |
-  | From Nov 2 | steady 4/week (2 reels + 2 carousels) |
+  | Nov 2 – Dec 7 | 4/week (2 reels + 2 carousels) |
+  | Dec 14 | 5 |
   | Dec 21 and Dec 28 | 3 each (holiday weeks) |
+  | From Jan 4 | steady 5/week (3 reels + 2 carousels) |
 
 - Floor: never below 3/week at steady state.
-- Carousels and reels are 50/50: the brand record ranks carousels first for
-  this audience (checklists and budget breakdowns get saved) and reels as the
-  reach driver.
+- Reels lead 3:2 since 2026-12-09 (Socialinsider: Reels lead FB engagement); before,
+  50/50: the brand record ranks carousels first for this audience (checklists and
+  budget breakdowns get saved) and reels as the reach driver.
 - Consistency beats bursts: if a week can't be filled, spread posts out
   instead of batching.
 - Posting time: the brand record's auto-observed data says the audience is
   most active on Wednesdays, ~22:00 UTC (US evening). Start from 21:00–23:00
   UTC slots, at least one post per week on a Wednesday; the §7 review may move
   this.
-- Avoid FB link posts. The 20h gap allows ~8 posts/week, so 4 fits.
+- Avoid FB link posts. The 20h gap allows ~8 posts/week, so 5 fits.
 
 ## 5. Format playbook
 
