@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-10 (no post due - week of Dec 14 not started; next due row Dec 14 #5, Mon Dec 14)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-11 (no post due - week of Dec 14 not started; next due row Dec 14 #5, Mon Dec 14)
 
 ## 1. What this is & how it's updated
 
@@ -545,6 +545,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-08 | cmxf74pgb0013uw7rtn89xf0l "The paint code for the hallway. Where did you write it down?" (reel, Price Tag) | Postiz, 2026-12-16T22:00Z (Wednesday, Dec 14-20 week, free at build time; Dec 14 #1 6b16480b still "built" but in no schedule). 17.5 s (template grid; recent 16.5-20 s). footage-notes 0.85-2.65 s + 7.85-9.65 s (F&B burned 2.8 s/10.5 s; edge frames clean). Fresh shoot (s2/s3 re-rendered: brand text on tin). Machine PASS -14/-1.3. Tape + v1 a-major built-in bed. Terracotta putty/snow light (Dec 1 clash). IG 861/FB 1292 | built | plan_prune: removed published Dec 14 #2 (6b178d4c) |
 | 2026-12-09 | cmxfncysv001duw7reww4c9ow "Kitchen finished. Where's the day-one photo?" (carousel, Before/After) | Postiz 2026-12-16T22:00Z (Wed, Dec 14–20 week; schedule empty at build; last pub 2026-12-08T22:46Z). 9 slides (2 fresh photos + 7 text, poster). Look: 1920s galley, navy shaker/walnut/brass finished, warm under-cabinet strip, pre-dawn window, kettle steam; mint-laminate day-one twin, overcast. Vision-clean, 0 re-renders. IG 891, FB 868 + link/share, slides 1804/2048. Funnel 7d: 0 social landings, 2 store taps, 70 pv/67 vis (prev 58/48). Gate 1 pass; Claude 20261209-0535 PASS r2 | built | hook "10 photos" count dropped (fresh-shoot rule); "Dated photos…" unquoted in IG caption (claim sheet, not site); no --allow-similar |
 | 2026-12-10 | No §6 row due tonight - no post built | first open row is Dec 14 #5 (In Order reel, half bath under stairs); week of Dec 14 starts Mon Dec 14 and has not started - not due (next due row Dec 14 #5, due Mon Dec 14); schedule: 2 upcoming (cmxfncysv IG/FB 2026-12-16T22:00Z), no failed, none queued on the 12F platform; next allowed feed post 2026-12-10T05:00Z; funnel 7d: 0 social landings, 1 store tap, 75 pv / 72 vis (prev 56/53); §7 review not due (next Mon 2026-12-14) | - | none - plan_prune: nothing to remove |
+| 2026-12-11 | No §6 row due tonight - no post built | first open row is Dec 14 #5 (In Order reel, half bath under stairs); week of Dec 14 starts Mon Dec 14 - not due (next due row Dec 14 #5, Mon Dec 14); schedule: 1 upcoming post (Dec 14 #4 carousel, IG+FB 2026-12-16T22:00Z), no failed, none queued on 12F platform; next allowed feed post 2026-12-11T05:00Z; funnel 7d: 0 social landings, 0 store taps, 78 pv / 75 vis (prev 55/52); §7 review not due (next Mon 2026-12-14) | - | none - plan_prune: nothing to remove |
 
 ## 9. Open questions & watch items
 
