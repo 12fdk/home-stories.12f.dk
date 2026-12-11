@@ -1,0 +1,344 @@
+---
+// Dansk guide til renovering af badeværelse (#188). Searchers for "nyt
+// badeværelse" and "renovering af badeværelse" landed on the app use-case page
+// at pos ~34 with no clicks: they want a guide. This is that guide, and it links
+// to /da/use-cases/bathroom-remodel/ (and back). Every figure has a source in
+// the "Kilder" list; check them again before changing a number.
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const path = "/da/renovering-af-badevaerelse/";
+const url = new URL(path, Astro.site).href;
+const title = "Renovering af badeværelse: trin, pris og tidsplan (2026)";
+const description =
+  "Sådan renoverer du et badeværelse: rækkefølgen for håndværkerne, hvad et nyt bad koster i 2026, hvor lang tid det tager, og hvilke regler du skal kende.";
+const published = "2026-12-11";
+const image = "/stock/29.webp";
+const imageAlt =
+  "Et badeværelse midt i renoveringen med blottede vægstolper, nye rør og en væg, der er halvt flisebelagt";
+const ctaUrl = appStoreUrl("da-guide-badevaerelse", { storefront: "dk" });
+
+const steps = [
+  {
+    name: "Nedrivning",
+    text: "Det gamle badeværelse rives ned. Få tjekket, om den gamle fliseklæb indeholder asbest, før nogen begynder at hugge fliser af.",
+  },
+  {
+    name: "VVS: nye rør og afløb",
+    text: "VVS-installatøren lægger nye vandrør og afløb. Skal der ændres i kloakken under gulvet, skal en autoriseret kloakmester lave det.",
+  },
+  {
+    name: "El i væggene",
+    text: "Elinstallatøren trækker kabler i vægge og loft til lys, stikkontakter og ventilation.",
+  },
+  {
+    name: "Murer: gulv, vægge og vådrumssikring",
+    text: "Mureren armerer og støber gulvet med fald mod afløbet, pudser væggene og påfører vådrumsmembranen. Vandbåren gulvvarme lægges af VVS'eren, før gulvet støbes.",
+  },
+  {
+    name: "Tørretid",
+    text: "Støbt gulv, puds og membran skal være tørre, før der lægges fliser. Tørretiden står i produkternes datablade. Læg den ind i planen som sin egen post.",
+  },
+  {
+    name: "Fliser",
+    text: "Mureren sætter fliser på gulv og vægge.",
+  },
+  {
+    name: "El og VVS igen",
+    text: "Elektrikeren tilslutter elektrisk gulvvarme, hvis I har valgt det, og VVS'eren fører rør frem til radiator eller håndklædetørrer.",
+  },
+  {
+    name: "Montering af armaturer",
+    text: "VVS'eren monterer brusesæt, håndvask, toilet og afløbsriste. Elektrikeren sætter lamper op og tilslutter ventilationen.",
+  },
+  {
+    name: "Loft og maling",
+    text: "Tømreren laver loftet, og maleren maler de flader, der ikke er flisebelagt.",
+  },
+  {
+    name: "Fuger og aflevering",
+    text: "Silikonefuger i hjørner og rundt om afløbet kommer til sidst. Så holder I en afleveringsforretning, hvor I gennemgår arbejdet med håndværkerne.",
+  },
+];
+
+const faq = [
+  {
+    question: "Hvad koster et nyt badeværelse i 2026?",
+    answer:
+      "Bolius anslår 150.000-210.000 kr. for et nyt badeværelse på omkring 6 m², eller omkring 30.000-40.000 kr. pr. m² i et eksisterende hus. 3byggetilbuds Håndværkerindeks for 2. kvartal 2026 gav en median på 185.000 kr. ekskl. moms for en badeværelsesrenovering, 43 % mere end året før. Læg 15-25 % oveni til uforudsete udgifter.",
+  },
+  {
+    question: "Hvor lang tid tager det at renovere et badeværelse?",
+    answer:
+      "Selve arbejdet tager typisk omkring 6 uger ifølge Bolius. Tiden før, hvor I indhenter tilbud, vælger fliser og venter på håndværkerne, kommer oveni. Tørretid for gulv og vådrumsmembran og varer med lang leveringstid er det, der oftest forlænger projektet.",
+  },
+  {
+    question: "Hvad må jeg selv lave, når jeg renoverer badeværelset?",
+    answer:
+      "Vand, afløb og el kræver autorisation, så det skal laves af en autoriseret VVS-installatør og en autoriseret elinstallatør. Ændringer i kloakken kræver en autoriseret kloakmester. Nedrivning, maling og flisearbejde må du gerne selv lave, men vådrumssikringen skal overholde reglerne, og du har ikke en håndværkers forsikring bag dig, hvis noget går galt.",
+  },
+  {
+    question: "Kan jeg få håndværkerfradrag for et nyt badeværelse?",
+    answer:
+      "Kun for en del af arbejdet. Håndværkerfradraget er på op til 9.000 kr. pr. person i 2026 og gælder kun arbejdsløn, ikke materialer. Det dækker bestemte grønne arbejder, fx gulvvarmeslanger og rørføring, ventilation og udskiftning af kloakrør. Fliser og selve badeværelset står ikke på listen. Tjek skat.dk, før du regner med fradraget.",
+  },
+  {
+    question: "Kan jeg sætte nye fliser oven på de gamle?",
+    answer:
+      "Det gør renoveringen billigere, men de gamle fliser er også badeværelsets vådrumssikring. Bolius nævner netop det at lade fliserne sidde som en måde at spare på. Få en fagmand til at vurdere, om den gamle sikring og underlaget er i orden, før du vælger den løsning.",
+  },
+  {
+    question: "Hvordan klarer vi os uden bad og toilet i 6 uger?",
+    answer:
+      "Lav en aftale med naboer, familie eller et fitnesscenter om bad. Ofte kan håndværkerne sætte toilettet op igen efter arbejdstid. Alternativt kan I leje en midlertidig toilet- og bruseløsning eller en vogn med bad og toilet. Holder vognen på offentlig vej, kræver det tilladelse fra kommunen.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "da",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Sådan renoverer du et badeværelse, trin for trin",
+  inLanguage: "da",
+  totalTime: "P6W",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Bolius: Hvor meget koster et nyt badeværelse? (ajourført 8. maj 2025)",
+    url: "https://www.bolius.dk/hvor-meget-koster-et-nyt-badevaerelse-17458",
+  },
+  {
+    label: "Bolius: Køreplan for renovering af badeværelse (ajourført 6. februar 2024)",
+    url: "https://www.bolius.dk/koereplan-for-renovering-af-badevaerelse-17057",
+  },
+  {
+    label: "Bolius: Sådan gør du, når du ikke kan bruge toilet og bad (ajourført 2. juli 2021)",
+    url: "https://www.bolius.dk/renovering-af-badevaerelse-saadan-goer-du-naar-du-ikke-kan-bruge-toilet-og-bad-13889",
+  },
+  {
+    label: "3byggetilbud via Ritzau: Badeværelser bliver markant dyrere (15. juli 2026)",
+    url: "https://via.ritzau.dk/pressemeddelelse/15048607/badevaerelser-bliver-markant-dyrere-prisen-er-steget-43-procent-pa-et-ar?lang=da",
+  },
+  {
+    label: "Skattestyrelsen: Håndværkerfradrag",
+    url: "https://skat.dk/borger/fradrag/servicefradrag/haandvaerkerfradrag",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="da"
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["renovering af badeværelse", "nyt badeværelse"]}
+  breadcrumbs={[
+    { name: "Forside", path: "/da/" },
+    { name: "Renovering af badeværelse", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Brødkrumme" class="hs-soft mb-10 md:mb-16">
+        <a href="/da/" class="hover:underline">Forside</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Renovering af badeværelse</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Renovering af badeværelse: trin, pris og tidsplan
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Af Robert Jensen · <time datetime={published}>11. december 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Et nyt badeværelse på omkring 6 m² koster typisk 150.000-210.000 kr., og selve arbejdet tager omkring 6 uger.
+          Det svære er rækkefølgen: rør, el, støbning, vådrumssikring og tørretid skal være på plads, før den første flise
+          sættes op.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Badeværelset er det mindste rum i huset, men det er tit den mest komplicerede renovering. Der er mange fag på et
+          lille areal, flere af dem skal være autoriserede, og en fejl i vådrumssikringen viser sig først, når vandet er
+          løbet ind i konstruktionen. Denne guide gennemgår de fire ting, du skal have styr på, før nedrivningen begynder:
+          budgettet, tidsplanen, rækkefølgen og reglerne.
+        </p>
+
+        <h2 id="pris">Hvad koster et nyt badeværelse?</h2>
+        <p>
+          Bolius anslår, at et nyt eller renoveret badeværelse på omkring 6 m² koster 150.000-210.000 kr. Regnet pr.
+          kvadratmeter ligger et badeværelse i et eksisterende hus på omkring 30.000-40.000 kr. pr. m². Et badeværelse i en
+          ny tilbygning er lidt billigere, omkring 25.000-35.000 kr. pr. m² inklusive moms, fordi der ikke skal rives noget
+          ned først.
+        </p>
+        <p>
+          Priserne stiger. 3byggetilbuds Håndværkerindeks for 2. kvartal 2026, der bygger på 18.808 opgaver, gav en median
+          på 185.000 kr. ekskl. moms for en badeværelsesrenovering. Det er 43 % mere end i samme kvartal året før. Tallene
+          er gennemsnit på tværs af meget forskellige opgaver, så brug dem til at se, om dit tilbud er i den rigtige
+          størrelsesorden, ikke som en pris.
+        </p>
+        <p>Det er især disse ting, der flytter prisen:</p>
+        <ul>
+          <li><strong>Om installationerne flytter.</strong> Toilet, afløb og bruser på samme sted er billigst. Et nyt afløb kan kræve kloakarbejde under gulvet.</li>
+          <li><strong>Gulvet.</strong> Skal det gamle gulv brydes op og støbes om, er det mere arbejde end at bygge oven på et sundt underlag.</li>
+          <li><strong>Fliser og armaturer.</strong> Store fliser og indbyggede armaturer koster både mere i indkøb og mere i arbejdsløn.</li>
+          <li><strong>Det, I finder bag væggen.</strong> Gamle rør, råd eller asbest i fliseklæben bliver først synlige under nedrivningen.</li>
+        </ul>
+        <p>
+          Bolius anbefaler at sætte 15-25 % af projektets samlede pris af til uforudsete udgifter. På et badeværelse til
+          180.000 kr. er det 27.000-45.000 kr. Vil du regne din egen buffer ud, kan du bruge vores
+          <a href="/tools/budget-contingency-calculator/" hreflang="en">budgetberegner</a> (på engelsk, men den virker med kroner).
+        </p>
+
+        <h2 id="tid">Hvor lang tid tager det at renovere et badeværelse?</h2>
+        <p>
+          Selve arbejdet tager typisk omkring 6 uger, fra nedrivningen begynder, til badeværelset er afleveret. Det er
+          tiden på byggepladsen. Før den kommer tilbud, valg af fliser og armaturer og ventetid på håndværkerne, og den del
+          kan let tage lige så lang tid.
+        </p>
+        <p>Projektet bliver typisk forsinket af tre ting:</p>
+        <ul>
+          <li><strong>Tørretid.</strong> Et støbt gulv, puds og vådrumsmembran skal være tørre, før der sættes fliser. Tiden står i produkternes datablade, og den kan ikke presses.</li>
+          <li><strong>Leveringstid.</strong> Bestil fliser, brusevæg og møbler, før nedrivningen begynder. En flise med lang leveringstid kan stoppe hele projektet.</li>
+          <li><strong>Håndværkere, der venter på hinanden.</strong> Fagene arbejder i en fast rækkefølge. Bliver én forsinket, rykker alle efterfølgende.</li>
+        </ul>
+
+        <h2 id="raekkefoelge">Rækkefølgen: hvilke håndværkere kommer hvornår</h2>
+        <p>
+          Rækkefølgen herunder følger Bolius' køreplan for et nyt badeværelse. Tjek den med dine håndværkere, før I går i
+          gang, så alle ved, hvem der venter på hvem.
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Tag billeder af rør, gulvafløb, kabler og membran, før de forsvinder bag fliserne. Det er den dokumentation, du
+          har brug for, hvis der opstår en utæthed, eller når huset skal sælges.
+        </p>
+
+        <h2 id="regler">Regler og autorisation</h2>
+        <p>
+          Bygningsreglementet stiller strenge krav til materialer og opbygning i vådrum, og SBi-anvisning 252 om vådrum
+          beskriver de opbygninger og materialer, der lever op til kravene. I praksis betyder det:
+        </p>
+        <ul>
+          <li><strong>Vand og afløb</strong> skal laves af en autoriseret VVS-installatør.</li>
+          <li><strong>El</strong> skal laves af en autoriseret elinstallatør.</li>
+          <li><strong>Ændringer i kloakken</strong> skal laves af en autoriseret kloakmester.</li>
+          <li><strong>Nedrivning, flisearbejde og maling</strong> må du selv lave. Bolius råder dog til at lade professionelle lave det meste, måske bortset fra malerarbejdet, fordi det så er håndværkerens forsikring, der dækker fejl.</li>
+        </ul>
+        <p>
+          Bor du i ejerlejlighed eller andelsbolig, så tjek foreningens regler, før du bestiller håndværkere. Foreningen kan
+          have krav til, hvem der må arbejde på vådrum og installationer, og hvordan arbejdet skal dokumenteres.
+        </p>
+
+        <h2 id="fradrag">Kan du få håndværkerfradrag?</h2>
+        <p>
+          Kun for en lille del. Håndværkerfradraget er på op til 9.000 kr. pr. person i 2026 og gælder kun arbejdsløn.
+          Det dækker en liste af bestemte arbejder, bl.a. gulvvarmeslanger og rørføring, ventilation og udskiftning af
+          kloakrør. Fliser og et nyt badeværelse som helhed står ikke på listen. Bed håndværkeren om at skrive
+          arbejdslønnen for de fradragsberettigede arbejder for sig på fakturaen, og tjek listen på skat.dk.
+        </p>
+
+        <h2 id="uden-bad">Når I ikke kan bruge bad og toilet</h2>
+        <p>
+          Seks uger er lang tid uden badeværelse, hvis huset kun har ét. Aftal bad hos naboer, familie eller i et
+          fitnesscenter. Spørg håndværkerne, om toilettet kan sættes op igen efter arbejdstid. Ellers kan I leje en
+          midlertidig toilet- og bruseløsning eller en vogn med bad og toilet. Holder vognen på offentlig vej, skal
+          kommunen give tilladelse.
+        </p>
+
+        <h2 id="styr-paa-projektet">Hold styr på budget, opgaver og billeder</h2>
+        <p>
+          Et badeværelse har mange små poster: fliser i kvadratmeter, fliseklæb, fuge, armaturer og en faktura fra hvert
+          fag. Skriv hver udgift ned, den dag den kommer, så du altid ved, hvor meget af budgettet der er tilbage. Brug
+          <a href="/tools/tile-calculator/" hreflang="en">fliseberegneren</a> til at regne ud, hvor mange kasser fliser du
+          skal købe, og skriv flisens partinummer ned, så du kan købe flere i samme nuance.
+        </p>
+        <p>
+          Vi har lavet Home Stories til netop det. Se
+          <a href="/da/use-cases/bathroom-remodel/">hvordan du sætter et badeværelsesprojekt op i Home Stories</a>
+          med budget, opgaver i rækkefølge og billeder af alt det, fliserne skjuler.
+        </p>
+
+        <h2 id="kilder">Kilder</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Ofte stillede spørgsmål" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Planlæg badeværelset på din iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories er gratis på iPhone og iPad. Budget, opgaver, billeder, noter og dokumenter ligger i ét projekt, på
+          din egen enhed. Pro er et valgfrit engangskøb.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="da-guide-footer"
+          data-umami-event-slug="renovering-af-badevaerelse"
+          data-umami-event-lang="da"
+        >
+          Hent Home Stories gratis i App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

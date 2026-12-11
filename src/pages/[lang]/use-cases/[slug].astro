@@ -126,6 +126,11 @@ const howToSchema = {
       <div class="col-span-12 md:col-span-6">
         <div class="space-y-4" data-speakable data-reveal style="--d: 80ms">
           {useCase.intro.map((paragraph, i) => <p class={`m-0 max-w-[52ch] ${i === 0 ? "hs-lead" : ""}`}>{paragraph}</p>)}
+          {useCase.guide && (
+            <p class="m-0 max-w-[52ch]">
+              <a href={useCase.guide.href} class="hs-link">{useCase.guide.text}</a>
+            </p>
+          )}
         </div>
         <a
           href={ctaUrl}

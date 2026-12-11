@@ -137,7 +137,7 @@ By this point, several sub-trades should be converging:
 
 **Flooring:** If the floor is vinyl, laminate, or engineered wood, it's laid now. If it's tile, it may have started during the backsplash phase. Hardwood is usually laid before the cabinets go in (under-cabinet height), which is why the timeline above has it here rather than earlier. The material decides the schedule here more than anything else — [how long flooring takes to install](/blog/how-long-does-it-take-to-install-flooring/) breaks the difference down by type.
 
-**Paint:** Walls are painted now. The ceiling was painted during the drywall phase, but the walls get their finish coat after the cabinets are installed so you can cut a clean line where the cabinets meet the wall.
+**Paint:** Walls are painted now. The ceiling was painted during the drywall phase, but the walls get their finish coat after the cabinets are installed so you can cut a clean line where the cabinets meet the wall. The [paint calculator](/tools/paint-calculator/) works out the litres or gallons from the wall area, the coats and the coverage on the tin.
 
 **Appliances:** If they arrived, they're staged. If they didn't, they're not. The appliances that matter most right now are the range hood (needs ducting connected), the dishwasher (needs plumbing), and the fridge (needs a dedicated electrical circuit).
 
