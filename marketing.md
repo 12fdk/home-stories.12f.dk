@@ -443,26 +443,26 @@ Feb 16. Reels 34, carousels 37. All `queued`.
 
 ## 7. 7-day review procedure
 
-1. Every Monday, select posts with `status=published` published 7–13 days ago
-   that do not yet have a §8 learnings-log row (Appwrite db `marketing`, posts
-   collection, `appSlug=home-stories`). The 1-day grace covers posts
-   published on other weekdays.
-2. For each post, read the metrics `collect-metrics` wrote into the post doc:
-   reach, likes, comments, saves, shares (IG and FB). Note the doc's
-   last-collected time.
+1. Every night (no longer only Mondays), step 4 of the social job (`social_metrics.py report
+   --app home-stories --mark`) lists the posts whose 7-day Postiz results do
+   not yet have a §8 learnings-log row. Judge each once, the night it
+   appears; it is marked reviewed and not listed again.
+2. For each post, use the Postiz numbers the report gives (lifetime totals at
+   7 days): IG views/reach/likes/comments/saves/shares/reposts, FB
+   plays/reactions, and the post's reach vs the app's median.
 3. Read Umami (site `home-stories.12f.dk`) for the 7 days after publish:
    referrers `instagram.com` / `l.instagram.com` and `facebook.com` /
    `lm.facebook.com`, plus the `appstore-click` and `download` events. There
    is no `src` tag yet (§2), so record these as funnel context only; they are
    not tied to a single post.
-4. Compute **reach = IG reach + FB reach** and
-   **eng = likes + comments + saves + shares** (summed across both platforms).
+4. Use the report's **reach = IG reach + FB plays/views** and
+   **eng = likes + comments + saves + shares + reposts + reactions** (both platforms).
 5. Verdict:
    - **PASS**: reach ≥ 5, or saves ≥ 1, or shares ≥ 1.
    - **FAIL**: reach ≤ 1 and eng = 0.
    - **HOLD**: anything else.
-   - **NO-DATA**: metrics missing, or last-collected time > 24h old. Rerun
-     next week; do not judge the post.
+   - **NO-DATA**: the report shows no data for the post (missing in Postiz).
+     Do not judge the post.
 6. Actions:
    - PASS: keep the series + format; add one more post of that series (new
      room, new look) to §6 within 2 weeks.
@@ -480,8 +480,11 @@ Feb 16. Reels 34, carousels 37. All `queued`.
 8. Append one row per post to §8, using this template:
 
    ```
-   | YYYY-MM-DD | <post id> "<hook>" (<format>, <series>) | IG r/l/c/s/sh · FB r/l/c/s/sh · Umami 7d ig/fb referrals, store taps | PASS/HOLD/FAIL/NO-DATA | <change made, or "none"> |
+   | YYYY-MM-DD | <post id> "<hook>" (<format>, <series>) | reach/eng/saves/shares, x median · IG reach · FB plays · Umami 7d ig/fb referrals, store taps | PASS/HOLD/FAIL/NO-DATA | <change made, or "none"> |
    ```
+
+   Once a week Claude writes a dated "What works" block at the top of §8
+   (`<!-- what-works: DATE -->`); never edit or remove it by hand.
 
 ## 8. Learnings log
 
