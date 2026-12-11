@@ -1,19 +1,19 @@
 ---
-title: "Best Home Improvement Apps 2026: 6 Actually Worth Installing"
+title: "Best Home Improvement Apps 2026: 6 Compared Side by Side"
 
-description: "Best home improvement apps 2026 — six iPhone apps that are actively maintained and actually useful for real projects."
+description: "Best home improvement apps 2026: six iPhone apps compared in one table by job, price, rating and last update, re-checked on the App Store in December."
 
 lede: "There is no single best home improvement app, because a renovation isn't a single job. Finding a contractor, measuring a room, designing a layout, and keeping the budget honest while the dust flies are four different problems, and the apps that are brilliant at one are usually hopeless at the others. Here are six iPhone apps worth your home screen in 2026 — checked against the App Store, not copied from other lists."
 keyword: "best home improvement apps 2026"
 cover: "/stock/02.webp"
 coverAlt: "Stacks of wood-look flooring planks and ceramic tile samples leaning on a bare concrete floor, with a phone lying face-down"
 publishDate: 2026-07-13
-updatedDate: 2026-10-06
+updatedDate: 2026-12-11
 author: "Robert Jensen"
 tags: ["apps", "tools", "planning", "reviews"]
 tldr:
   - "<strong>Pick by job, not by score.</strong> A renovation has four distinct phases — inspiration, measurement, design, and execution — and no app is good at all four. Installing the right two beats installing six."
-  - "<strong>Houzz for ideas and finding a pro</strong> (4.8★, 322k ratings), <strong>Polycam for measuring</strong> with the LiDAR scanner already in your iPhone, and <strong>magicplan</strong> if you need a floor plan a builder will take seriously."
+  - "<strong>Houzz for ideas and finding a pro</strong> (4.8★, 325k ratings), <strong>Polycam for measuring</strong> with the LiDAR scanner already in your iPhone, and <strong>magicplan</strong> if you need a floor plan a builder will take seriously."
   - "<strong>Planner 5D</strong> is the friendliest way to try a layout before you commit to knocking a wall down. <strong>Buildertrend</strong> matters only if your contractor uses it — but if they do, ask for portal access."
   - "<strong>Check the 'last updated' date before you trust a round-up.</strong> HomeZada is recommended almost everywhere, yet its iPhone app hasn't been updated since May 2022 and averages 2.9 stars. We left it off, and we explain why."
   - "<strong>Disclosure: Home Stories is our app.</strong> It's on this list because none of the other five do the day-to-day job of logging costs, photos and receipts on-site — and that's the part that actually goes wrong. It's <a href='https://apps.apple.com/app/id6754754960?ct=blog-best-home-improvement-apps&pt=127521693&mt=8'>free on the App Store</a>."
@@ -21,7 +21,7 @@ faq:
   - question: "What is the best app for home renovation in 2026?"
     answer: "There isn't one, and any list that gives you a single answer is selling something. Renovation splits into four jobs that need different tools: gathering ideas and hiring a professional (Houzz), measuring rooms and producing floor plans (Polycam or magicplan), designing and visualising a layout (Planner 5D), and running the project day-to-day once work starts — tracking costs, photos, receipts and tasks (a phone-first tracker like Home Stories). Most homeowners genuinely need two of these, not six. Work out which phase you're actually in and install for that."
   - question: "Is HomeZada still a good app?"
-    answer: "The web product is still actively sold, but the iPhone app is hard to recommend in 2026. As of July 2026 the HomeZada Mobile app on the US App Store has not shipped an update since May 2022 and averages roughly 2.9 stars across only around 44 ratings — well below every other app on this list. It appears on nearly every 'best renovation apps' round-up, which is a good illustration of how rarely those lists are actually checked. If the whole-home document vault is what you want, use it on the web and set your expectations for mobile accordingly."
+    answer: "The web product is still actively sold, but the iPhone app is hard to recommend in 2026. As of December 2026 the HomeZada Mobile app on the US App Store has not shipped an update since May 2022 and averages roughly 2.9 stars across only around 44 ratings — well below every other app on this list. It appears on nearly every 'best renovation apps' round-up, which is a good illustration of how rarely those lists are actually checked. If the whole-home document vault is what you want, use it on the web and set your expectations for mobile accordingly."
   - question: "Are there free home improvement apps for iPhone?"
     answer: "Yes — every app on this list is free to download, though most sell a subscription or a paid tier for advanced features. Houzz and Planner 5D are free to browse and design with, Polycam has a capable free tier for scanning, magicplan is free to try but priced for professionals, and Home Stories is free with an optional one-off Home Stories Pro unlock. Be a little careful with 'free': the pro-facing tools (magicplan, Buildertrend) are built around subscriptions that make sense for a contractor billing clients and much less sense for a one-off homeowner project."
   - question: "Do I need an app to renovate my house?"
@@ -40,7 +40,7 @@ Search for the best home improvement apps and you'll get a dozen lists that are 
 
 Here's how you can tell: **HomeZada appears on nearly every one of those lists.** Its iPhone app has not shipped an update since May 2022, and it averages 2.9 stars. Four years of iOS releases have come and gone. Nobody writing those round-ups opened the App Store.
 
-So this list is built differently. Every app below was checked against the App Store in July 2026 — rating, review count, and last update date. And it's organised by *job*, because that's the thing the round-ups get most wrong. A renovation isn't one task. It's four, they happen in sequence, and no app is good at all of them.
+So this list is built differently. Every app below was re-checked against the US App Store on 11 December 2026 — rating, review count, minimum iOS version and last update date. And it's organised by *job*, because that's the thing the round-ups get most wrong. A renovation isn't one task. It's four, they happen in sequence, and no app is good at all of them.
 
 ![Stripped unfinished pine floorboards in a sunbeam, with a tape measure and a carpenter's pencil resting on them](/stock/10.webp)
 
@@ -57,11 +57,51 @@ Jobs 1 to 3 happen at a desk, over a few weeks, and they're *fun*. Job 4 happens
 
 Keep that in mind as you read, because it tells you which one you actually need.
 
+
+## The six apps compared
+
+The short version, before the detail. Ratings, rating counts, the minimum iOS version and the last update date come from the US App Store on 11 December 2026.
+
+| App | Best for | Price model | Rating (US) | Needs | Last update |
+|---|---|---|---|---|---|
+| **Houzz** | Ideas, finding a pro | Free | 4.8★ (325k) | iOS 17+ | Oct 2026 |
+| **Polycam** | Scanning a room with LiDAR | Free tier, paid plan | 4.6★ (44k) | iOS 18+ | Dec 2026 |
+| **magicplan** | Floor plans a pro will accept | Free to try, subscription | 4.7★ (41k) | iOS 16.4+ | Dec 2026 |
+| **Planner 5D** | Trying a layout in 2D/3D | Free tier, paid plan | 4.4★ (43k) | iOS 18+ | Dec 2026 |
+| **Buildertrend** | Your contractor's schedule and portal | Free app, contractor pays | 4.5★ (5.1k) | iOS 18+ | Dec 2026 |
+| **Our app** (no. 6 below) | Costs, photos and receipts during the work | Free, optional one-off Pro | Too few ratings yet | iOS 17+ | Nov 2026 |
+| *HomeZada Mobile* (not recommended) | — | Free app, paid web plans | 2.9★ (44) | iOS 12+ | May 2022 |
+
+And what each one actually does, by the job you need done:
+
+| Job | Houzz | Polycam | magicplan | Planner 5D | Buildertrend | Our app |
+|---|---|---|---|---|---|---|
+| Inspiration photos | ✓ | | | | | |
+| Find and hire a professional | ✓ | | | | | |
+| Measure an existing room | | ✓ | ✓ | | | |
+| Floor plan with dimensions | | ✓ | ✓ | ✓ | | |
+| Try a layout in 3D | ✓ (AR) | | | ✓ | | |
+| Contractor schedule and change orders | | | | | ✓ (portal) | |
+| Your own running budget and receipts | | | | | | ✓ |
+| Dated photos of the work in progress | | | | | | ✓ |
+
+Read the second table by column and the pattern is plain: the first four columns are all about the weeks before work starts. That is the point the rest of this article makes in detail.
+
+## How we picked and checked them
+
+Three rules, applied to every app that shows up on the common round-ups:
+
+1. **Updated in the last twelve months.** iOS changes every year. An app that has not shipped an update in that time is a risk on a project that runs for months.
+2. **A rating you can trust.** Thousands of ratings, not dozens, and an average above 4 stars.
+3. **Useful to a homeowner, not only to a firm.** Professional tools are on the list only where a homeowner gets value from them without paying (Buildertrend's client portal).
+
+The numbers in this article were first checked in July 2026 and re-checked on 11 December 2026. Between the two checks, Polycam and Planner 5D raised their minimum to iOS 18, and every rating count went up. HomeZada Mobile did not change at all.
+
 ---
 
 ## 1. Houzz — for ideas and finding a professional
 
-**Free · 4.8★ (322,000+ ratings) · iOS 17+**
+**Free · 4.8★ (325,000+ ratings) · iOS 17+**
 
 Houzz is the giant, and it earns it. Twenty-five million-plus photos of real interiors, organised well enough that you can actually find the thing in your head, and a directory of home improvement professionals deep enough that in most regions you'll find someone local. The "View in My Room 3D" feature drops products into your space in AR, and "Visual Match" lets you point at a photo and find the product in it.
 
@@ -73,7 +113,7 @@ Houzz is the giant, and it earns it. Twenty-five million-plus photos of real int
 
 ## 2. Polycam — for measuring, using the scanner already in your phone
 
-**Free tier · 4.7★ (42,000+ ratings) · iOS 17+**
+**Free tier · 4.6★ (44,000+ ratings) · iOS 18+**
 
 If your iPhone is a Pro model, it has a LiDAR scanner in it, and Polycam is the most approachable way to actually use it. Walk around a room, and you get a 3D scan and a usable floor plan with dimensions — in a couple of minutes, with no tripod, no laser measure, and no crawling behind the sofa with a tape.
 
@@ -81,13 +121,13 @@ If your iPhone is a Pro model, it has a LiDAR scanner in it, and Polycam is the 
 
 **Where it stops being useful:** it captures reality, it doesn't help you change it. There's no budgeting, no scheduling, no design.
 
-**Install it if:** you have a LiDAR-capable iPhone and any room you'll need measurements for. It takes ten minutes to learn and it's free to try.
+**Install it if:** you have a LiDAR-capable iPhone and any room you'll need measurements for. It takes ten minutes to learn and it's free to try. Once you have the dimensions, the free [paint](/tools/paint-calculator/), [flooring](/tools/flooring-calculator/) and [tile](/tools/tile-calculator/) calculators turn them into tins, packs and boxes.
 
 ## 3. magicplan — for a floor plan a builder will take seriously
 
-**Free to try, subscription for real use · 4.7★ (40,000+ ratings) · iOS 15.1+**
+**Free to try, subscription for real use · 4.7★ (41,000+ ratings) · iOS 16.4+**
 
-magicplan is what Polycam becomes when the output has to survive contact with a professional. It's built for remodelers, restoration contractors and insurance adjusters: measured floor plans, structured room-by-room data, and estimates generated off the plan. It is actively maintained — the last update landed days before this was published.
+magicplan is what Polycam becomes when the output has to survive contact with a professional. It's built for remodelers, restoration contractors and insurance adjusters: measured floor plans, structured room-by-room data, and estimates generated off the plan. It is actively maintained — the latest update shipped in December 2026.
 
 **What it's genuinely best at:** producing a document other people will accept. If you need a plan to hand to a builder, an architect, or an insurer, this is a step up from a homeowner scan.
 
@@ -97,7 +137,7 @@ magicplan is what Polycam becomes when the output has to survive contact with a 
 
 ## 4. Planner 5D — for trying a layout before you commit
 
-**Free tier · 4.4★ (38,000+ ratings) · iOS 17+**
+**Free tier · 4.4★ (43,000+ ratings) · iOS 18+**
 
 Planner 5D is the most forgiving of the design tools. Draw the room, drop in furniture and finishes, and look at it in 2D or 3D without learning CAD. The AI-assisted design features have got noticeably better, and the learning curve is gentle enough that you'll actually finish something — which is not true of the more powerful alternatives.
 
@@ -109,7 +149,7 @@ Planner 5D is the most forgiving of the design tools. Draw the room, drop in fur
 
 ## 5. Buildertrend — but only if your contractor already uses it
 
-**Free app, contractor pays · 4.5★ (4,900+ ratings) · iOS 18+**
+**Free app, contractor pays · 4.5★ (5,100+ ratings) · iOS 18+**
 
 Buildertrend is professional construction management — schedules, change orders, invoicing, client communication. You don't buy it; your contractor does. What matters to *you* is that it has a **client portal**, and a lot of homeowners never think to ask for access to it.
 
@@ -123,7 +163,7 @@ Buildertrend is professional construction management — schedules, change order
 
 **HomeZada** turns up on almost every list of this kind, usually described as a comprehensive home management platform — documents, maintenance, improvement budgets, whole-home inventory. The concept is genuinely good, and the web product is still actively sold.
 
-But as of July 2026, the HomeZada Mobile app on the App Store **hasn't been updated since May 2022** and averages **2.9 stars from around 44 ratings**. Every other app on this list is in the 4.4–4.8 range with tens of thousands of ratings and shipped an update within the last month.
+But as of December 2026, the HomeZada Mobile app on the App Store **hasn't been updated since May 2022** and averages **2.9 stars from around 44 ratings**. Every other app on this list is in the 4.4–4.8 range with thousands to hundreds of thousands of ratings, and every one of them shipped an update in the last three months.
 
 We're pointing this out for two reasons. It's a real answer to a real question — people ask whether HomeZada is worth it. And it's a decent test to apply to any list you read, including this one: **open the App Store and look at the last update date.** It takes ten seconds and it invalidates a surprising amount of what's written about software.
 
@@ -151,6 +191,14 @@ It deliberately does *less* than most apps here. It won't design your kitchen or
 
 ---
 
+## How to choose, in three questions
+
+**1. Has work started?** If not, you need the top of the market: ideas, measurements and a layout. If it has, those apps have already done their job, and what you need is a record of what is being spent and decided.
+
+**2. Who will use the output?** A plan for yourself can come from a free scan. A plan for an architect, a builder or an insurer is worth paying for once, which is where magicplan earns its price.
+
+**3. Is the app still maintained?** Open its App Store page and look at the version history. If the last update is more than a year old, assume the app will get worse on each new iOS version, not better.
+
 ## What to actually install
 
 Building your own tracker in a notes tool? Read [Notion for home renovation](/blog/notion-for-home-renovation/) before you invest a weekend in a template.
@@ -171,7 +219,7 @@ Most people need **two**: one from the top half of that table, and one from the 
 
 Install for the phase you're actually in. And when work starts, make sure *something* is keeping score — because the renovation will keep spending your money whether or not anyone is writing it down.
 
-*App Store ratings, review counts and update dates were checked on the US App Store in July 2026 and will drift over time. The one number worth re-checking yourself is the last-updated date.*
+*App Store ratings, review counts and update dates were checked on the US App Store on 11 December 2026 (first checked July 2026) and will drift over time. The one number worth re-checking yourself is the last-updated date.*
 
 ## Sources and further reading
 

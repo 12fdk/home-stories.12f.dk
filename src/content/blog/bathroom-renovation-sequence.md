@@ -48,7 +48,7 @@ The sequence is well-known: tear everything out, run the new infrastructure, sea
 
 Before you swing a hammer, order the long-lead items. The shower enclosure, custom mirrors, specialty tile, or a specific vanity — the things that take weeks to arrive need to be on order before demolition starts.
 
-If you've specified a tile that takes twelve weeks to arrive, order it the day you sign the contract. Also confirm your permits are sorted if your local rules require them.
+If you've specified a tile that takes twelve weeks to arrive, order it the day you sign the contract. The [tile calculator](/tools/tile-calculator/) gives the number of boxes, with a waste allowance, so the whole order comes from one batch. Also confirm your permits are sorted if your local rules require them.
 
 ### Phase 2: Demolition and disposal
 

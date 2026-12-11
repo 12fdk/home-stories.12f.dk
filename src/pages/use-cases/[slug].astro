@@ -6,6 +6,7 @@ import FaqSection from "../../components/blog/FaqSection.astro";
 import { allUseCases, useCases } from "../../data/useCases";
 import { appStoreUrl, useCaseCampaign } from "../../utils/appStoreLink.mjs";
 import { useCaseAlternates } from "../../i18n/useCases";
+import { tools } from "../../data/tools";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => isPublished(data));
@@ -43,6 +44,8 @@ const related = (useCase.related ?? [])
   .map((slug) => useCases.find((item) => item.slug === slug))
   .filter((item): item is (typeof useCases)[number] => Boolean(item));
 const ctaUrl = appStoreUrl(useCaseCampaign(useCase.slug), { ppid: useCase.cppId });
+// Calculators that list this use case link back here; link to them in return (#188).
+const pageTools = tools.filter((tool) => tool.useCases.includes(useCase.slug));
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -233,6 +236,20 @@ const howToSchema = {
             ))
           }
         </ul>
+        {
+          pageTools.length > 0 && (
+            <>
+              <h2 class="hs-lead m-0 mt-10 font-semibold">Free calculators</h2>
+              <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
+                {pageTools.map((tool) => (
+                  <li class="m-0">
+                    <a href={`/tools/${tool.slug}/`} class="hs-link">{tool.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </aside>
 
       <aside class="hs-signal col-span-12 self-start p-7 sm:p-10 md:col-span-7">

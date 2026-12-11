@@ -92,7 +92,7 @@ Write it down. One place. With dates. Paint codes, fixture model numbers, tile s
 
 ## Step seven: set up a budget that you'll actually look at
 
-Not a dream budget. An honest one. List every Bucket A and B item with a number — your best guess, even if it's rough — and add a contingency line. The contingency isn't "in case things go wrong." It's "because things *will* go wrong."
+Not a dream budget. An honest one. List every Bucket A and B item with a number — your best guess, even if it's rough — and add a contingency line (the [contingency calculator](/tools/budget-contingency-calculator/) sizes it for the age of the house). The contingency isn't "in case things go wrong." It's "because things *will* go wrong."
 
 Track what you've committed (signed a quote, placed an order) separately from what you've actually spent. That gap is where most first-time renovators get surprised. A [budget template](/blog/renovation-budget-template/) or simple spreadsheet works. Check it weekly. The act of looking at it is what prevents small purchases from becoming a silent drain.
 

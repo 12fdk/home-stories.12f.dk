@@ -159,6 +159,21 @@ const appSchema = {
       </section>
     </div>
 
+    {
+      tool.explainer && (
+        <div class="mt-20 max-w-[72ch] space-y-12 md:mt-28">
+          {tool.explainer.map((section) => (
+            <section>
+              <h2 class="hs-lead m-0 font-semibold">{section.heading}</h2>
+              {section.body.map((paragraph) => (
+                <p class="m-0 mt-4">{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </div>
+      )
+    }
+
     <div class="max-w-[72ch]">
       <FaqSection items={tool.faq.map(({ q, a }) => ({ question: q, answer: a }))} />
     </div>

@@ -102,6 +102,10 @@ const da: UseCaseLocaleFile = {
         { q: "Er Home Stories gratis til ét badeværelse?", a: "Ja. Projekter, emner, billeder, noter, dokumenter og opgaver er gratis uden begrænsning. Pro er et valgfrit engangskøb til grafen, påmindelser, PDF-eksport, iCloud-synkronisering og deling." },
       ],
       howToName: "Sådan sætter du et badeværelsesprojekt op i Home Stories",
+      guide: {
+        href: "/da/renovering-af-badevaerelse/",
+        text: "Læs guiden: renovering af badeværelse trin for trin, med pris og tidsplan",
+      },
     },
     {
       slug: "fixer-upper",
