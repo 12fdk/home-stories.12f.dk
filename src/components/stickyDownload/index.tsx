@@ -44,6 +44,7 @@ function HomeSticky() {
 
   return (
     <div
+      data-track-area="sticky"
       aria-hidden={!show}
       className={`fixed inset-x-0 bottom-0 z-50 bg-graphite p-3 transition-all duration-300 md:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
@@ -121,6 +122,7 @@ function BlogSticky() {
 
   return (
     <div
+      data-track-area="sticky"
       aria-hidden={!show}
       className={`fixed inset-x-0 bottom-0 z-50 bg-graphite px-3 py-2 text-mist transition-all duration-300 md:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"

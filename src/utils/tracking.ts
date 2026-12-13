@@ -18,6 +18,11 @@
  * stamped at click time by the layout — so the shared chrome (navbar, sticky,
  * app-banner) can be split blog vs. homepage without a separate surface name.
  */
+// Everything that is not an App Store click or a download (outbound and
+// internal links, language switches, FAQ opens, calculators, scroll depth,
+// engaged time, 404s), and the `lang` and `page` properties stamped onto these
+// two events at click time, comes from public/js/track.js — a copy of the same
+// file provaro.12f.dk runs, so the events compare across sites.
 export const APP_STORE_CLICK_EVENT = "appstore-click";
 
 export type AppStoreSurface =

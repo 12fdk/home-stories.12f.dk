@@ -283,6 +283,7 @@ const articleSchema = {
       // stamped after that, so a delegated binding would silently miss them.
       document.querySelectorAll('a[href*="apps.apple.com/app/id"]').forEach((link) => {
         if (link.hasAttribute("data-umami-event")) return; // a CTA card/box — already counted
+        link.setAttribute("data-track-bound", ""); // counted here, not again by /js/track.js
         link.addEventListener("click", () => {
           if (window.umami && typeof window.umami.track === "function") {
             window.umami.track("appstore-click", {
@@ -290,6 +291,8 @@ const articleSchema = {
               slug,
               path: location.pathname,
               "page-type": "blog-post",
+              lang: (document.documentElement.lang || "en").toLowerCase(),
+              page: location.pathname,
             });
           }
         });
@@ -301,10 +304,17 @@ const articleSchema = {
       // file. Untracked, they would be invisible. #119
       document.querySelectorAll('a[href^="/downloads/"]').forEach((link) => {
         if (link.hasAttribute("data-umami-event")) return; // the transitional CTA
+        link.setAttribute("data-track-bound", ""); // counted here, not again by /js/track.js
         link.addEventListener("click", () => {
           if (window.umami && typeof window.umami.track === "function") {
             const file = link.getAttribute("href").split("/").pop();
-            window.umami.track("download", { surface: "blog-prose", file, slug });
+            window.umami.track("download", {
+              surface: "blog-prose",
+              file,
+              slug,
+              lang: (document.documentElement.lang || "en").toLowerCase(),
+              page: location.pathname,
+            });
           }
         });
       });
