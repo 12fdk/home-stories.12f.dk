@@ -1,0 +1,23 @@
+---
+// /de/rechner/<slug>/: the native de calculator pages (#194). The paths
+// are fixed in src/data/toolsLocal/de.ts; other pages link to them.
+import LocalToolPage from "../../../components/tools/LocalToolPage.astro";
+import { localToolPages, type LocalToolPage as Page } from "../../../data/toolsLocal";
+
+export function getStaticPaths() {
+  const prefix = "/de/rechner/";
+  return localToolPages
+    .filter((page) => page.lang === "de")
+    .map((page) => {
+      const slug = page.path.slice(prefix.length).replace(/\/$/, "");
+      if (!page.path.startsWith(prefix) || !page.path.endsWith("/") || !slug || slug.includes("/")) {
+        throw new Error(`${page.path} must be ${prefix}<slug>/`);
+      }
+      return { params: { slug }, props: { page } };
+    });
+}
+
+const { page } = Astro.props as { page: Page };
+---
+
+<LocalToolPage page={page} />

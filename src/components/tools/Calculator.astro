@@ -1,64 +1,138 @@
 ---
 /**
- * One calculator form, built from a Tool in src/data/tools.ts. The first
- * result is computed here at build time with the same functions the browser
- * uses, so the page shows real numbers before any script runs and nothing
- * moves when it does. #162
+ * One calculator form, built from a ToolForm (a Tool in src/data/tools.ts, or
+ * a language's form from src/data/toolsLocal/). The first result is computed
+ * here at build time with the same functions the browser uses, so the page
+ * shows real numbers before any script runs and nothing moves when it does.
+ * #162, #194
+ *
+ * Pages use it through /tools/[slug].astro and the local calculator pages;
+ * other pages embed it through ToolEmbed.astro, which documents the props.
  */
-import type { Tool, ToolField } from "../../data/tools";
-import { CALCULATORS, UNITS } from "../../utils/calculators.mjs";
+import type { ToolField, ToolForm, ToolLang, Dim } from "../../data/tools";
+import { toolUi } from "../../data/toolsLocal";
+import { CALCULATORS, UNITS, toMetric, fromMetric, round } from "../../utils/calculators.mjs";
+
+type System = "metric" | "imperial";
 
 interface Props {
-  tool: Tool;
+  form: ToolForm;
+  /** Language of the labels around the fields and of the number format. */
+  lang?: ToolLang;
+  /** Unit system to start in. Omitted: the visitor's saved choice or the
+   *  browser language decides (imperial for en-US), as on /tools/. */
+  units?: System;
+  /** Show the metric/imperial switch. Default: on for English, off otherwise. */
+  unitSwitch?: boolean;
+  /** ISO 4217 code ("EUR", "USD", "DKK"): money fields and results show it.
+   *  Omitted: plain numbers in whatever currency the visitor thinks in. */
+  currency?: string;
+  /** Starting values by field name, in the `units` system (metric when
+   *  omitted). Fields not named keep the form's own. */
+  values?: Record<string, number>;
+  /** Prefix for element ids; give each form on a page its own. */
+  id?: string;
 }
 
-const { tool } = Astro.props;
-const id = (name: string) => `${tool.calc}-${name}`;
-const fields: ToolField[] = tool.fieldsets.flatMap((set) => set.fields);
+const { form, lang = "en", units, currency, values = {}, id: prefix = form.calc } = Astro.props;
+const unitSwitch = Astro.props.unitSwitch ?? lang === "en";
+const ui = toolUi(lang);
+const system: System = units ?? "metric";
+const id = (name: string) => `${prefix}-${name}`;
+const fields: ToolField[] = form.fieldsets.flatMap((set) => set.fields);
 const hasUnits = fields.some((f) => f.dim);
+const decimal = new Intl.NumberFormat(ui.numberLocale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".";
+const currencySymbol = currency
+  ? new Intl.NumberFormat(ui.numberLocale, { style: "currency", currency, currencyDisplay: "narrowSymbol" })
+      .formatToParts(0)
+      .find((p) => p.type === "currency")?.value ?? currency
+  : "";
+const textInputs = lang !== "en";
 
-// Build-time result, metric.
+for (const name of Object.keys(values)) {
+  if (!fields.some((f) => f.name === name)) throw new Error(`Calculator ${form.calc}: no field "${name}" for values`);
+}
+
+/** Starting value of a field in both systems. */
+function start(f: ToolField): Record<System, number> {
+  const given = values[f.name];
+  const dim = f.dim;
+  if (given !== undefined) {
+    if (!dim) return { metric: given, imperial: given };
+    return system === "metric"
+      ? { metric: given, imperial: round(fromMetric(given, dim, "imperial"), UNITS[dim].digits.imperial) }
+      : { metric: toMetric(given, dim, "imperial"), imperial: given };
+  }
+  if (!dim) return { metric: f.metric, imperial: f.metric };
+  return {
+    metric: f.metric,
+    imperial: f.imperial ?? round(fromMetric(f.metric, dim, "imperial"), UNITS[dim].digits.imperial),
+  };
+}
+const starts = new Map(fields.map((f) => [f.name, start(f)]));
+
+// Build-time result, from the metric starting values.
 const input: Record<string, unknown> = Object.fromEntries(
-  fields.map((f) => [f.name, f.checkbox ? Boolean(f.metric) : f.metric]),
+  fields.map((f) => [f.name, f.checkbox ? Boolean(f.metric) : starts.get(f.name)!.metric]),
 );
-if (tool.calc === "budget") {
+if (form.calc === "budget") {
   input.lines = ["materials", "labour", "fees", "other"].map((k) => input[k]);
 }
-const result = (CALCULATORS as Record<string, (i: any) => Record<string, number> | null>)[tool.calc](input);
+const result = (CALCULATORS as Record<string, (i: any) => Record<string, number> | null>)[form.calc](input);
 
-const nf = (value: number, digits: number) =>
-  new Intl.NumberFormat("en-US", { maximumFractionDigits: digits }).format(value);
-const show = (name: string, dim?: string, count?: boolean) => {
-  const v = result?.[name];
+const nf = (value: number, digits: number, grouping = true) =>
+  new Intl.NumberFormat(ui.numberLocale, { maximumFractionDigits: digits, useGrouping: grouping }).format(value);
+const money = (value: number) =>
+  currency
+    ? new Intl.NumberFormat(ui.numberLocale, { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(value)
+    : nf(value, 2);
+const unitOf = (dim: Dim) => (dim === "price" ? currencySymbol : "") + UNITS[dim][system];
+const showOne = (v: number | undefined, o: { dim?: Dim; count?: boolean; money?: boolean }) => {
   if (typeof v !== "number") return "—";
-  if (count) return nf(v, 0);
-  if (dim) return `${nf(v, 2)} ${UNITS[dim as keyof typeof UNITS].metric}`;
+  if (o.count) return nf(v, 0);
+  if (o.dim) return `${nf(fromMetric(v, o.dim, system), 2)} ${unitOf(o.dim)}`;
+  if (o.money) return money(v);
   return nf(v, 2);
 };
-const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "");
+const show = (o: ToolForm["outputs"][number]) => {
+  if (!result) return "—";
+  const a = showOne(result[o.name], o);
+  return o.to ? `${a}${ui.rangeSep}${showOne(result[o.to], o)}` : a;
+};
+const unitLabel = (f: ToolField) => (f.dim ? unitOf(f.dim) : f.money ? currencySymbol : f.suffix ?? "");
+const inputValue = (n: number) => (textInputs ? nf(n, 6, false) : String(n));
 ---
 
 <form
   class="hs-calc"
-  data-calc={tool.calc}
+  data-calc={form.calc}
   data-units-key="hs-tools-units"
+  data-system={system}
+  data-units-auto={units ? undefined : "1"}
+  data-locale={ui.numberLocale}
+  data-decimal={decimal}
+  data-currency={currency}
+  data-currency-symbol={currencySymbol}
+  data-range-sep={ui.rangeSep}
+  data-msg-invalid={ui.invalid}
+  data-msg-zero={ui.zero}
   aria-labelledby={id("title")}
   novalidate
 >
-  <h2 id={id("title")} class="sr-only">{tool.label}</h2>
+  <h2 id={id("title")} class="sr-only">{form.label}</h2>
 
   {
-    hasUnits && (
+    hasUnits && unitSwitch && (
       <fieldset class="hs-calc__units">
-        <legend class="hs-calc__legend">Units</legend>
+        <legend class="hs-calc__legend">{ui.units}</legend>
         <div class="hs-calc__seg">
           <label>
-            <input type="radio" name="units" value="metric" checked />
-            <span>Metric (m, cm, L)</span>
+            <input type="radio" name="units" value="metric" checked={system === "metric"} />
+            <span>{ui.metric}</span>
           </label>
           <label>
-            <input type="radio" name="units" value="imperial" />
-            <span>Imperial (ft, in, US gal)</span>
+            <input type="radio" name="units" value="imperial" checked={system === "imperial"} />
+            <span>{ui.imperial}</span>
           </label>
         </div>
       </fieldset>
@@ -68,7 +142,7 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
   <div class="hs-calc__body">
     <div class="hs-calc__inputs">
       {
-        tool.fieldsets.map((set) => (
+        form.fieldsets.map((set) => (
           <fieldset class="hs-calc__set">
             <legend class="hs-calc__legend">{set.legend}</legend>
             {set.fields.map((f) =>
@@ -84,21 +158,22 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
                   </label>
                   <div class="hs-calc__control">
                     <input
-                      type="number"
+                      type={textInputs ? "text" : "number"}
                       inputmode="decimal"
+                      autocomplete="off"
                       id={id(f.name)}
                       name={f.name}
-                      value={f.metric}
-                      min="0"
-                      step={f.step ?? "any"}
+                      value={inputValue(starts.get(f.name)![system])}
+                      min={textInputs ? undefined : "0"}
+                      step={textInputs ? undefined : (f.step ?? "any")}
                       data-dim={f.dim}
-                      data-metric={f.metric}
-                      data-imperial={f.imperial ?? ""}
-                      aria-describedby={[f.hint ? id(`${f.name}-hint`) : "", f.dim || f.suffix ? id(`${f.name}-unit`) : ""]
+                      data-start-metric={starts.get(f.name)!.metric}
+                      data-start-imperial={starts.get(f.name)!.imperial}
+                      aria-describedby={[f.hint ? id(`${f.name}-hint`) : "", unitLabel(f) ? id(`${f.name}-unit`) : ""]
                         .filter(Boolean)
                         .join(" ") || undefined}
                     />
-                    {(f.dim || f.suffix) && (
+                    {unitLabel(f) && (
                       <span class="hs-calc__unit" id={id(`${f.name}-unit`)} data-unit-for={f.dim}>
                         {unitLabel(f)}
                       </span>
@@ -110,14 +185,14 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
                     </p>
                   )}
                   {f.presets && (
-                    <div class="hs-calc__presets" role="group" aria-label={`${f.label} presets`}>
+                    <div class="hs-calc__presets" role="group" aria-label={ui.presets.replace("{label}", f.label)}>
                       {f.presets.map((p) => (
                         <button
                           type="button"
                           class="hs-calc__preset"
                           data-preset-for={f.name}
                           data-value={p.value}
-                          aria-pressed={p.value === f.metric ? "true" : "false"}
+                          aria-pressed={p.value === starts.get(f.name)!.metric ? "true" : "false"}
                         >
                           {p.label}
                         </button>
@@ -133,10 +208,10 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
     </div>
 
     <section class="hs-calc__results" aria-labelledby={id("results")}>
-      <h3 id={id("results")} class="hs-calc__legend">Result</h3>
+      <h3 id={id("results")} class="hs-calc__legend">{ui.result}</h3>
       <dl class="m-0" aria-live="polite" aria-atomic="false">
         {
-          tool.outputs.map((o) => (
+          form.outputs.map((o) => (
             <div class={`hs-calc__row ${o.main ? "hs-calc__row--main" : ""}`}>
               <dt>{o.label}</dt>
               <dd>
@@ -145,8 +220,10 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
                   for={fields.map((f) => id(f.name)).join(" ")}
                   data-dim={o.dim}
                   data-count={o.count ? "1" : undefined}
+                  data-money={o.money ? "1" : undefined}
+                  data-to={o.to}
                 >
-                  {show(o.name, o.dim, o.count)}
+                  {show(o)}
                 </output>
               </dd>
             </div>
@@ -154,19 +231,16 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
         }
       </dl>
       <p class="hs-calc__status" role="status" data-status></p>
-      <button type="reset" class="hs-calc__reset">Reset to the starting values</button>
+      <button type="reset" class="hs-calc__reset">{ui.reset}</button>
     </section>
   </div>
 </form>
 
 <script>
-  import { CALCULATORS, UNITS, toMetric, fromMetric, round } from "../../utils/calculators.mjs";
+  import { CALCULATORS, UNITS, toMetric, fromMetric, round, parseLocaleNumber } from "../../utils/calculators.mjs";
 
   type System = "metric" | "imperial";
   type Dim = keyof typeof UNITS;
-
-  const fmt = (value: number, digits: number) =>
-    new Intl.NumberFormat(undefined, { maximumFractionDigits: digits }).format(value);
 
   function preferredSystem(form: HTMLFormElement): System {
     try {
@@ -182,23 +256,40 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
 
   function setup(form: HTMLFormElement) {
     const calc = CALCULATORS[form.dataset.calc as keyof typeof CALCULATORS];
-    const numbers = [...form.querySelectorAll<HTMLInputElement>('input[type="number"]')];
+    const locale = form.dataset.locale || undefined;
+    const decimal = form.dataset.decimal ?? ".";
+    const currency = form.dataset.currency;
+    const symbol = form.dataset.currencySymbol ?? "";
+    const rangeSep = form.dataset.rangeSep ?? " – ";
+    const numbers = [...form.querySelectorAll<HTMLInputElement>('input[inputmode="decimal"]')];
     const checks = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
     const outputs = [...form.querySelectorAll<HTMLOutputElement>("output")];
     const status = form.querySelector<HTMLElement>("[data-status]")!;
     const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-preset-for]")];
-    let system: System = "metric";
+    let system: System = form.dataset.system === "imperial" ? "imperial" : "metric";
 
-    const unitOf = (dim: Dim) => UNITS[dim][system];
-    const digitsOf = (dim: Dim) => UNITS[dim].digits[system];
-
-    function startValue(input: HTMLInputElement, sys: System): number {
-      const metric = Number(input.dataset.metric);
-      const dim = input.dataset.dim as Dim | undefined;
-      if (sys === "metric" || !dim) return metric;
-      if (input.dataset.imperial) return Number(input.dataset.imperial);
-      return round(fromMetric(metric, dim, "imperial"), UNITS[dim].digits.imperial);
-    }
+    const fmt = (value: number, digits: number) =>
+      new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+    const money = (value: number) =>
+      currency
+        ? new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(value)
+        : fmt(value, 2);
+    const unitOf = (dim: Dim) => (dim === "price" ? symbol : "") + UNITS[dim][system];
+    const read = (input: HTMLInputElement) => parseLocaleNumber(input.value, decimal);
+    const write = (input: HTMLInputElement, n: number) => {
+      input.value =
+        input.type === "number"
+          ? String(n)
+          : new Intl.NumberFormat(locale, { maximumFractionDigits: 6, useGrouping: false }).format(n);
+    };
+    // Preset values are metric; a field with a unit shows them in the current system.
+    const presetValue = (b: HTMLButtonElement, target: HTMLInputElement) => {
+      const v = Number(b.dataset.value);
+      const dim = target.dataset.dim as Dim | undefined;
+      return dim && system === "imperial" ? round(fromMetric(v, dim, system), UNITS[dim].digits.imperial) : v;
+    };
+    const startValue = (input: HTMLInputElement, sys: System) =>
+      Number(sys === "imperial" ? input.dataset.startImperial : input.dataset.startMetric);
 
     function labelUnits() {
       form.querySelectorAll<HTMLElement>("[data-unit-for]").forEach((el) => {
@@ -207,12 +298,20 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
       });
     }
 
+    function show(out: HTMLOutputElement, v: unknown) {
+      if (typeof v !== "number") return "—";
+      const dim = out.dataset.dim as Dim | undefined;
+      if (out.dataset.count) return fmt(v, 0);
+      if (dim) return `${fmt(fromMetric(v, dim, system), 2)} ${unitOf(dim)}`;
+      if (out.dataset.money) return money(v);
+      return fmt(v, 2);
+    }
+
     function update() {
       const values: Record<string, unknown> = {};
       let bad = 0;
       for (const input of numbers) {
-        const raw = input.value.trim();
-        const n = raw === "" ? NaN : Number(raw);
+        const n = read(input);
         const invalid = !Number.isFinite(n) || n < 0;
         input.setAttribute("aria-invalid", String(invalid));
         if (invalid) bad++;
@@ -226,22 +325,18 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
       const result = bad ? null : (calc as (i: unknown) => Record<string, number> | null)(values);
 
       for (const out of outputs) {
-        const v = result?.[out.name];
-        const dim = out.dataset.dim as Dim | undefined;
-        if (typeof v !== "number") out.textContent = "—";
-        else if (out.dataset.count) out.textContent = fmt(v, 0);
-        else if (dim) out.textContent = `${fmt(fromMetric(v, dim, system), 2)} ${unitOf(dim)}`;
-        else out.textContent = fmt(v, 2);
+        if (!result) {
+          out.textContent = "—";
+          continue;
+        }
+        const a = show(out, result[out.name]);
+        out.textContent = out.dataset.to ? `${a}${rangeSep}${show(out, result[out.dataset.to])}` : a;
       }
-      status.textContent = bad
-        ? "Enter a number of zero or more in every field."
-        : result
-          ? ""
-          : "Coverage, tile size, box size and pack size must be more than zero.";
+      status.textContent = bad ? form.dataset.msgInvalid ?? "" : result ? "" : form.dataset.msgZero ?? "";
 
       for (const b of presets) {
         const target = form.elements.namedItem(b.dataset.presetFor!) as HTMLInputElement;
-        b.setAttribute("aria-pressed", String(Number(target.value) === Number(b.dataset.value)));
+        b.setAttribute("aria-pressed", String(read(target) === presetValue(b, target)));
       }
     }
 
@@ -251,13 +346,13 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
         const dim = input.dataset.dim as Dim | undefined;
         if (!dim) continue;
         if (!convert) {
-          input.value = String(startValue(input, next));
+          write(input, startValue(input, next));
           continue;
         }
-        const n = Number(input.value);
-        if (input.value.trim() === "" || !Number.isFinite(n)) continue;
+        const n = read(input);
+        if (!Number.isFinite(n)) continue;
         const metric = toMetric(n, dim, system);
-        input.value = String(round(fromMetric(metric, dim, next), UNITS[dim].digits[next]));
+        write(input, round(fromMetric(metric, dim, next), UNITS[dim].digits[next]));
       }
       system = next;
       labelUnits();
@@ -282,22 +377,25 @@ const unitLabel = (f: ToolField) => (f.dim ? UNITS[f.dim].metric : f.suffix ?? "
     form.addEventListener("submit", (e) => e.preventDefault());
     form.addEventListener("reset", (e) => {
       e.preventDefault();
-      for (const input of numbers) input.value = String(startValue(input, system));
+      for (const input of numbers) write(input, startValue(input, system));
       for (const c of checks) c.checked = c.defaultChecked;
       update();
     });
     for (const b of presets) {
       b.addEventListener("click", () => {
         const target = form.elements.namedItem(b.dataset.presetFor!) as HTMLInputElement;
-        target.value = b.dataset.value!;
+        write(target, presetValue(b, target));
         update();
       });
     }
 
-    const initial = preferredSystem(form);
-    const radio = form.querySelector<HTMLInputElement>(`input[name="units"][value="${initial}"]`);
-    if (radio) radio.checked = true;
-    if (radio) switchTo(initial, false);
+    // Only a form without a fixed unit system follows the visitor's choice.
+    const radios = form.querySelectorAll<HTMLInputElement>('input[name="units"]');
+    if (form.dataset.unitsAuto && radios.length) {
+      const initial = preferredSystem(form);
+      radios.forEach((r) => (r.checked = r.value === initial));
+      switchTo(initial, false);
+    }
     update();
   }
 

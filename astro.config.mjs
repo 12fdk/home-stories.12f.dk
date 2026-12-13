@@ -6,6 +6,25 @@ import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import { rehypeImageAttrs } from "./src/plugins/rehype-image-attrs.mjs";
 import { rehypeInlineCta } from "./src/plugins/rehype-inline-cta.mjs";
+import { toolAlternates, toolHubAlternates, localToolPages } from "./src/data/toolsLocal/index.ts";
+
+/**
+ * hreflang sets of the calculator pages, by absolute URL (#194). The local
+ * calculators have their own paths (/de/rechner/…), so the sitemap's i18n
+ * option can't pair them with /tools/; serialize() sets the same links the
+ * pages carry in <head>.
+ */
+function sitemapToolLinks() {
+  const map = new Map();
+  for (const slug of new Set(localToolPages.map((p) => p.tool))) {
+    const links = toolAlternates(slug);
+    for (const l of links) if (l.hreflang !== "x-default") map.set(l.href, links);
+  }
+  const hubs = toolHubAlternates();
+  for (const l of hubs) if (l.hreflang !== "x-default") map.set(l.href, hubs);
+  return map;
+}
+const TOOL_LINKS = sitemapToolLinks();
 
 const SITE = "https://home-stories.12f.dk";
 const BLOG_DIR = "src/content/blog";
@@ -111,6 +130,9 @@ export default defineConfig({
           item.priority = 0.3;
           item.changefreq = "yearly";
         }
+
+        const toolLinks = TOOL_LINKS.get(item.url);
+        if (toolLinks) item.links = toolLinks.map((l) => ({ url: l.href, lang: l.hreflang }));
 
         const posts = blogLastmod();
         const lastmod = posts.get(item.url);

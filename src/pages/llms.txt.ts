@@ -4,6 +4,7 @@ import { isPublished } from "../utils/posts";
 import { useCases } from "../data/useCases";
 import { features } from "../data/features";
 import { tools } from "../data/tools";
+import { localToolLocales, localToolPages } from "../data/toolsLocal";
 import { templates, templateFiles } from "../data/templates";
 import { comparisons } from "../data/comparisons";
 import { localizedUseCases, useCaseHref, useCaseHubHref, useCaseLocaleCodes } from "../i18n/useCases";
@@ -49,6 +50,12 @@ export const GET: APIRoute = async () => {
     `### Calculators (${tools.length})`,
     "",
     ...tools.map((t) => `- [${t.label}](${SITE}/tools/${t.slug}/): ${t.metaDescription}`),
+    ...localToolLocales.flatMap((l) => [
+      "",
+      `#### Calculators in ${l.lang} (${SITE}${l.hub!.path})`,
+      "",
+      ...localToolPages.filter((p) => p.lang === l.lang).map((p) => `- [${p.label}](${SITE}${p.path}): ${p.metaDescription}`),
+    ]),
     "",
     `### Printable templates (${templates.length})`,
     "",
