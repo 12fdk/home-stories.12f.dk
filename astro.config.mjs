@@ -7,24 +7,26 @@ import sitemap from "@astrojs/sitemap";
 import { rehypeImageAttrs } from "./src/plugins/rehype-image-attrs.mjs";
 import { rehypeInlineCta } from "./src/plugins/rehype-inline-cta.mjs";
 import { toolAlternates, toolHubAlternates, localToolPages } from "./src/data/toolsLocal/index.ts";
+import { costGuideAlternates, costGuidePages } from "./src/data/costGuideSets.ts";
 
 /**
- * hreflang sets of the calculator pages, by absolute URL (#194). The local
- * calculators have their own paths (/de/rechner/…), so the sitemap's i18n
- * option can't pair them with /tools/; serialize() sets the same links the
- * pages carry in <head>.
+ * hreflang sets that the sitemap's i18n option can't build, by absolute URL.
+ * It pairs pages only by locale prefix (/de/x/ with /x/), but the local
+ * calculators (#194) and the cost guides (#192) have their own paths in every
+ * language (/de/rechner/…, /it/ristrutturazione-bagno/). serialize() sets the
+ * same links the pages carry in <head>, from the same data.
  */
-function sitemapToolLinks() {
+function sitemapHreflangLinks() {
   const map = new Map();
-  for (const slug of new Set(localToolPages.map((p) => p.tool))) {
-    const links = toolAlternates(slug);
+  const add = (links) => {
     for (const l of links) if (l.hreflang !== "x-default") map.set(l.href, links);
-  }
-  const hubs = toolHubAlternates();
-  for (const l of hubs) if (l.hreflang !== "x-default") map.set(l.href, hubs);
+  };
+  for (const slug of new Set(localToolPages.map((p) => p.tool))) add(toolAlternates(slug));
+  add(toolHubAlternates());
+  for (const topic of new Set(costGuidePages.map((p) => p.topic))) add(costGuideAlternates(topic));
   return map;
 }
-const TOOL_LINKS = sitemapToolLinks();
+const HREFLANG_LINKS = sitemapHreflangLinks();
 
 const SITE = "https://home-stories.12f.dk";
 const BLOG_DIR = "src/content/blog";
@@ -102,8 +104,10 @@ export default defineConfig({
     sitemap({
       changefreq: "weekly",
       priority: 0.7,
-      // Emit xhtml:link hreflang alternates. Only the homepage exists in every
-      // locale; blog and legal pages are English-only and stay self-referential.
+      // Emit xhtml:link hreflang alternates for pages that share a path across
+      // locale prefixes (the homepage, /<lang>/use-cases/). Blog and legal
+      // pages are English-only and stay self-referential. Calculators and cost
+      // guides get theirs in serialize() (HREFLANG_LINKS).
       i18n: {
         defaultLocale: "en",
         locales: {
@@ -131,8 +135,14 @@ export default defineConfig({
           item.changefreq = "yearly";
         }
 
-        const toolLinks = TOOL_LINKS.get(item.url);
-        if (toolLinks) item.links = toolLinks.map((l) => ({ url: l.href, lang: l.hreflang }));
+        const hreflangLinks = HREFLANG_LINKS.get(item.url);
+        if (hreflangLinks) item.links = hreflangLinks.map((l) => ({ url: l.href, lang: l.hreflang }));
+        // The i18n option leaves out x-default; the pages' <head> has it
+        // (English), so the sitemap says the same.
+        const en = item.links?.find((l) => l.lang === "en");
+        if (en && !item.links.some((l) => l.lang === "x-default")) {
+          item.links = [...item.links, { url: en.url, lang: "x-default" }];
+        }
 
         const posts = blogLastmod();
         const lastmod = posts.get(item.url);

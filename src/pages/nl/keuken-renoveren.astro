@@ -10,14 +10,14 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
-import { nlGuides } from "../../data/localGuides/nl";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const guide = nlGuides.find((g) => g.slug === "keuken-renoveren")!;
+const guide = costGuidePage("kitchen", "nl");
 const path = guide.path;
 const url = new URL(path, Astro.site).href;
-const title = guide.metaTitle;
-const description = guide.metaDescription;
-const published = guide.published;
+const title = guide.title;
+const description = guide.description;
+const published = "2026-12-13";
 const image = "/stock/06.webp";
 const imageAlt = "Een keuken met nieuwe witte kasten en een stenen werkblad, de vloer nog niet af";
 const ctaUrl = appStoreUrl("nl-guide-keuken", { storefront: "nl" });
@@ -172,7 +172,7 @@ const sources = [
   ogImage={image}
   canonicalPath={path}
   lang="nl"
-  alternates={guide.alternates}
+  alternates={costGuideAlternates(guide.topic)}
   articleSchema={articleSchema}
   extraSchema={[howToSchema]}
   publishedTime={new Date(published).toISOString()}
@@ -195,7 +195,7 @@ const sources = [
 
       <header class="hs-grid gap-y-6">
         <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
-          {guide.h1}
+          Keuken renoveren of een nieuwe keuken: wat kost het?
         </h1>
         <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
           Door Robert Jensen · <time datetime={published}>13 december 2026</time>
@@ -206,7 +206,7 @@ const sources = [
         </p>
       </header>
 
-      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
         <img
           src={image}
           alt={imageAlt}

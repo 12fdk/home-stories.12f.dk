@@ -11,14 +11,14 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
-import { nlGuides } from "../../data/localGuides/nl";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const guide = nlGuides.find((g) => g.slug === "badkamer-renoveren")!;
+const guide = costGuidePage("bathroom", "nl");
 const path = guide.path;
 const url = new URL(path, Astro.site).href;
-const title = guide.metaTitle;
-const description = guide.metaDescription;
-const published = guide.published;
+const title = guide.title;
+const description = guide.description;
+const published = "2026-12-13";
 const image = "/stock/29.webp";
 const imageAlt =
   "Een badkamer midden in de verbouwing, met open wandstijlen, nieuwe leidingen en een half betegelde muur";
@@ -178,7 +178,7 @@ const sources = [
   ogImage={image}
   canonicalPath={path}
   lang="nl"
-  alternates={guide.alternates}
+  alternates={costGuideAlternates(guide.topic)}
   articleSchema={articleSchema}
   extraSchema={[howToSchema]}
   publishedTime={new Date(published).toISOString()}
@@ -201,7 +201,7 @@ const sources = [
 
       <header class="hs-grid gap-y-6">
         <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
-          {guide.h1}
+          Badkamer renoveren: kosten, stappenplan en planning
         </h1>
         <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
           Door Robert Jensen · <time datetime={published}>13 december 2026</time>
@@ -213,7 +213,7 @@ const sources = [
         </p>
       </header>
 
-      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
         <img
           src={image}
           alt={imageAlt}

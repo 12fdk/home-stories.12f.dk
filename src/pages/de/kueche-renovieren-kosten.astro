@@ -10,25 +10,19 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/de/kueche-renovieren-kosten/";
+const guide = costGuidePage("kitchen", "de");
+const path = guide.path;
+// hreflang: every kitchen guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("kitchen");
 const url = new URL(path, Astro.site).href;
-const title = "Küche renovieren: Kosten 2026, Rechner und Ablauf";
-const description =
-  "Was kostet es, die Küche zu renovieren? Preise 2026 für Fronten, Arbeitsplatte und neue Einbauküche, ein Kostenrechner pro m², die Reihenfolge der Gewerke und Regeln.";
+const title = guide.title;
+const description = guide.description;
 const published = "2026-12-13";
 const image = "/stock/06.webp";
 const imageAlt = "Eine Küche mit neuen weißen Schränken und Arbeitsplatten aus Stein, der Boden noch nicht fertig";
 const ctaUrl = appStoreUrl("de-guide-kueche", { storefront: "de" });
-
-const site = (p: string) => new URL(p, Astro.site).href;
-const alternates = [
-  { hreflang: "it", href: site("/it/ristrutturazione-cucina/") },
-  { hreflang: "nl", href: site("/nl/keuken-renoveren/") },
-  { hreflang: "de", href: site(path) },
-  { hreflang: "en", href: site("/guides/kitchen-remodel-cost/") },
-  { hreflang: "x-default", href: site("/guides/kitchen-remodel-cost/") },
-];
 
 const steps = [
   {
@@ -213,7 +207,7 @@ const sources = [
         </p>
       </header>
 
-      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
         <img
           src={image}
           alt={imageAlt}

@@ -10,12 +10,15 @@
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/da/renovering-af-badevaerelse/";
+const guide = costGuidePage("bathroom", "da");
+const path = guide.path;
+// hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
-const title = "Renovering af badeværelse: hvad koster et nyt badeværelse? (2026)";
-const description =
-  "Hvad koster et nyt badeværelse i 2026? Se prisen pr. m², rækkefølgen for håndværkerne, hvor lang tid renoveringen tager, og reglerne for vådrum.";
+const title = guide.title;
+const description = guide.description;
 const published = "2026-12-11";
 const modified = "2026-12-13";
 const image = "/stock/29.webp";
@@ -161,6 +164,7 @@ const sources = [
   ogImage={image}
   canonicalPath={path}
   lang="da"
+  alternates={alternates}
   articleSchema={articleSchema}
   extraSchema={[howToSchema]}
   publishedTime={new Date(published).toISOString()}
@@ -195,7 +199,7 @@ const sources = [
         </p>
       </header>
 
-      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
         <img
           src={image}
           alt={imageAlt}

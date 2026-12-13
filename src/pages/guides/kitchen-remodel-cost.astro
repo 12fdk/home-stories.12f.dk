@@ -14,27 +14,20 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/guides/kitchen-remodel-cost/";
+const guide = costGuidePage("kitchen", "en");
+const path = guide.path;
+// hreflang: every kitchen guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("kitchen");
 const url = new URL(path, Astro.site).href;
-const title = "Kitchen Remodel Cost in 2026: Price per Sq Ft + Calculator";
+const title = guide.title;
 const h1 = "How much does a kitchen remodel cost in 2026?";
-const description =
-  "What a kitchen remodel costs in 2026: national medians, cost by kitchen size, cabinets per linear foot, where the money goes, permits, and a calculator.";
+const description = guide.description;
 const published = "2026-12-13";
 const image = "/stock/16.webp";
 const imageAlt = "A kitchen mid-remodel with the wall framing open, an unfinished countertop and tools on the floor";
 const ctaUrl = appStoreUrl("us-guide-kitchen-cost", { storefront: "us" });
-
-// hreflang: the kitchen guides of #195–#198 are alternates of each other.
-// There is no Danish kitchen guide.
-const alternates = [
-  { hreflang: "en", href: url },
-  { hreflang: "it", href: new URL("/it/ristrutturazione-cucina/", Astro.site).href },
-  { hreflang: "nl", href: new URL("/nl/keuken-renoveren/", Astro.site).href },
-  { hreflang: "de", href: new URL("/de/kueche-renovieren-kosten/", Astro.site).href },
-  { hreflang: "x-default", href: url },
-];
 
 // Calculator start values. Block Renovation prices a mid-range remodel of a
 // medium (100–200 sq ft) kitchen at $35,000–$65,000; at 150 sq ft that is
@@ -193,7 +186,7 @@ const sources = [
         </p>
       </header>
 
-      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
         <img
           src={image}
           alt={imageAlt}

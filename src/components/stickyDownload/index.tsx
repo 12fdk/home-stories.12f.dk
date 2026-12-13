@@ -91,9 +91,17 @@ function BlogSticky() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // Hide while any real CTA is on screen — the mid-article card, the end
-    // box, the app banner, the footer. One ask at a time.
+    // box, the app banner, the footer. One ask at a time. Only blog posts mark
+    // their cards with data-cta-id; the cost guides, use cases, tools,
+    // features and comparisons end in their own App Store button, which the
+    // bar used to cover on phones (#192). So any in-page App Store link counts,
+    // except the navbar's (always in view, hidden or not) and the bar's own.
     const targets = document.querySelectorAll(
-      '[data-cta-id], footer, a[data-umami-event-surface="app-banner"]',
+      [
+        "[data-cta-id]",
+        "footer",
+        'a[data-umami-event="appstore-click"]:not([data-umami-event-surface^="navbar"]):not([data-umami-event-surface="sticky"])',
+      ].join(", "),
     );
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {

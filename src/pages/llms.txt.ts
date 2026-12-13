@@ -8,16 +8,17 @@ import { localToolLocales, localToolPages } from "../data/toolsLocal";
 import { templates, templateFiles } from "../data/templates";
 import { comparisons } from "../data/comparisons";
 import { localizedUseCases, useCaseHref, useCaseHubHref, useCaseLocaleCodes } from "../i18n/useCases";
+import { COST_GUIDE_LANG_NAMES, costGuidePages, type CostGuideTopic } from "../data/costGuideSets";
 import preamble from "../data/llms-preamble.md?raw";
 
-// Native cost guides per language (#192): every src/data/localGuides/<lang>.ts
-// exports arrays of { path, metaTitle, metaDescription }.
-type GuideEntry = { path: string; metaTitle: string; metaDescription: string };
-const localGuides: GuideEntry[] = Object.values(
-  import.meta.glob<Record<string, unknown>>("../data/localGuides/*.ts", { eager: true }),
-).flatMap((mod) => Object.values(mod).filter(Array.isArray).flat() as GuideEntry[]);
 
 const SITE = "https://home-stories.12f.dk";
+
+// The cost guides of #192, listed once, by room (src/data/costGuideSets.ts).
+const COST_GUIDE_TOPICS: { topic: CostGuideTopic; heading: string }[] = [
+  { topic: "bathroom", heading: "Bathroom" },
+  { topic: "kitchen", heading: "Kitchen" },
+];
 
 /**
  * llms.txt, generated rather than hand-maintained.
@@ -54,6 +55,20 @@ export const GET: APIRoute = async () => {
     `- Printable templates (PDF, A4 and US Letter, no signup): ${SITE}/templates/`,
     `- RSS feed: ${SITE}/rss.xml`,
     "",
+    `### Cost guides (${costGuidePages.length})`,
+    "",
+    "What a bathroom or kitchen renovation costs, one guide per country with that",
+    "country's prices, trades, rules and sources, and a cost calculator. The guides",
+    "for one room are language versions of each other (hreflang), not translations.",
+    ...COST_GUIDE_TOPICS.flatMap(({ topic, heading }) => [
+      "",
+      `#### ${heading}`,
+      "",
+      ...costGuidePages
+        .filter((g) => g.topic === topic)
+        .map((g) => `- [${g.title}](${SITE}${g.path}), in ${COST_GUIDE_LANG_NAMES[g.lang]}: ${g.description}`),
+    ]),
+    "",
     `### Calculators (${tools.length})`,
     "",
     ...tools.map((t) => `- [${t.label}](${SITE}/tools/${t.slug}/): ${t.metaDescription}`),
@@ -62,8 +77,6 @@ export const GET: APIRoute = async () => {
       `#### Calculators in ${l.lang} (${SITE}${l.hub!.path})`,
       "",
       ...localToolPages.filter((p) => p.lang === l.lang).map((p) => `- [${p.label}](${SITE}${p.path}): ${p.metaDescription}`),
-      // The language's cost guides, from the hub's `guides` list (#195).
-      ...(l.hub!.guides?.links ?? []).map((g) => `- [${g.label}](${SITE}${g.path}): ${g.summary}`),
     ]),
     "",
     `### Printable templates (${templates.length})`,
@@ -82,10 +95,6 @@ export const GET: APIRoute = async () => {
       "",
       ...localizedUseCases(code).map((u) => `- [${u.label}](${SITE}${useCaseHref(code, u.slug)}): ${u.metaDescription}`),
     ]),
-    "",
-    `### Local cost guides (${localGuides.length})`,
-    "",
-    ...localGuides.map((g) => `- [${g.metaTitle}](${SITE}${g.path}): ${g.metaDescription}`),
     "",
     `### Features (${features.length})`,
     "",

@@ -13,6 +13,8 @@ import {
   round,
   cost,
   parseLocaleNumber,
+  formatNumber,
+  formatMoney,
 } from "../src/utils/calculators.mjs";
 
 const close = (actual, expected, eps = 1e-6) =>
@@ -167,4 +169,25 @@ test("parseLocaleNumber reads comma and dot decimals (#194)", () => {
   assert.ok(Number.isNaN(parseLocaleNumber("", ",")));
   assert.ok(Number.isNaN(parseLocaleNumber("abc", ".")));
   assert.ok(Number.isNaN(parseLocaleNumber("1.5.5", ",")));
+});
+
+// Intl puts a no-break space (U+00A0 or U+202F) before "€"; compare with plain spaces.
+const plain = (s) => s.replace(/[\u00a0\u202f]/g, " ");
+
+test("formatMoney groups 4-digit amounts in every language (#192)", () => {
+  assert.equal(plain(formatMoney(4000, "it-IT", "EUR")), "4.000 €");
+  assert.equal(plain(formatMoney(4000, "de-DE", "EUR")), "4.000 €");
+  assert.equal(plain(formatMoney(4000, "nl-NL", "EUR")), "€ 4.000");
+  assert.equal(plain(formatMoney(4000, "da-DK", "DKK")), "4.000 kr.");
+  assert.equal(plain(formatMoney(4000, "en-US", "USD")), "$4,000");
+  assert.equal(plain(formatMoney(12500.4, "it-IT", "EUR")), "12.500 €");
+  assert.equal(plain(formatMoney(950, "it-IT", "EUR")), "950 €");
+});
+
+test("formatNumber groups 4-digit numbers and keeps the decimals (#192)", () => {
+  assert.equal(formatNumber(1234.5, "it-IT"), "1.234,5");
+  assert.equal(formatNumber(1234.5, "de-DE"), "1.234,5");
+  assert.equal(formatNumber(1234.5, "en-US"), "1,234.5");
+  assert.equal(formatNumber(12.345, "nl-NL"), "12,35");
+  assert.equal(formatNumber(7, "it-IT", 0), "7");
 });

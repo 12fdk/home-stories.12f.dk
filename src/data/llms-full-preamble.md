@@ -117,8 +117,7 @@ The app is new and has one published review. Nothing here is written by us.
 - Hiring and managing contractors: https://home-stories.12f.dk/guides/hiring-contractors/
 - Timelines and sequencing: https://home-stories.12f.dk/guides/renovation-timelines/
 - Apps and tools: https://home-stories.12f.dk/guides/renovation-apps/
-- Bathroom remodel cost (US, 2026, calculator): https://home-stories.12f.dk/guides/bathroom-remodel-cost/
-- Kitchen remodel cost (US, 2026, calculator): https://home-stories.12f.dk/guides/kitchen-remodel-cost/
+- Bathroom and kitchen cost guides, one per country (US, Denmark, Germany, Italy, Netherlands), each with a calculator: listed in section 12
 - All guides: https://home-stories.12f.dk/guides/
 - Use cases (kitchen, bathroom, garage, garden, rental, house flipping and more): https://home-stories.12f.dk/use-cases/
 - Features (iPad, time tracking, widgets, offline and no account; sharing, iCloud sync and PDF export, Pro): https://home-stories.12f.dk/features/
