@@ -10,8 +10,11 @@
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/da/renovering-af-badevaerelse/";
+const path = costGuidePage("bathroom", "da").path;
+// hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
 const title = "Renovering af badeværelse: hvad koster et nyt badeværelse? (2026)";
 const description =
@@ -161,6 +164,7 @@ const sources = [
   ogImage={image}
   canonicalPath={path}
   lang="da"
+  alternates={alternates}
   articleSchema={articleSchema}
   extraSchema={[howToSchema]}
   publishedTime={new Date(published).toISOString()}

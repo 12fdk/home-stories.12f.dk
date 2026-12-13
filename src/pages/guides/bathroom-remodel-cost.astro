@@ -15,8 +15,11 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/guides/bathroom-remodel-cost/";
+const path = costGuidePage("bathroom", "en").path;
+// hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
 const title = "Bathroom Remodel Cost in 2026: Price per Sq Ft + Calculator";
 const h1 = "How much does a bathroom remodel cost in 2026?";
@@ -26,16 +29,6 @@ const published = "2026-12-13";
 const image = "/stock/17.webp";
 const imageAlt = "A bathroom mid-remodel with the wall framing open, new plumbing pipes in the studs and tools on the floor";
 const ctaUrl = appStoreUrl("us-guide-bathroom-cost", { storefront: "us" });
-
-// hreflang: the bathroom guides of #195–#198 are alternates of each other.
-const alternates = [
-  { hreflang: "en", href: url },
-  { hreflang: "da", href: new URL("/da/renovering-af-badevaerelse/", Astro.site).href },
-  { hreflang: "it", href: new URL("/it/ristrutturazione-bagno/", Astro.site).href },
-  { hreflang: "nl", href: new URL("/nl/badkamer-renoveren/", Astro.site).href },
-  { hreflang: "de", href: new URL("/de/badsanierung-kosten/", Astro.site).href },
-  { hreflang: "x-default", href: url },
-];
 
 // Calculator start values. A 40 sq ft full bath (5 × 8 ft) sits in Block
 // Renovation's 35–50 sq ft guest/hall bath row, $10,000–$25,000; divided by

@@ -11,6 +11,7 @@ import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { nlGuides } from "../../data/localGuides/nl";
+import { costGuideAlternates } from "../../data/costGuideSets";
 
 const guide = nlGuides.find((g) => g.slug === "keuken-renoveren")!;
 const path = guide.path;
@@ -172,7 +173,7 @@ const sources = [
   ogImage={image}
   canonicalPath={path}
   lang="nl"
-  alternates={guide.alternates}
+  alternates={costGuideAlternates("kitchen")}
   articleSchema={articleSchema}
   extraSchema={[howToSchema]}
   publishedTime={new Date(published).toISOString()}

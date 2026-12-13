@@ -9,8 +9,11 @@ import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/de/badsanierung-kosten/";
+const path = costGuidePage("bathroom", "de").path;
+// hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
 const title = "Badsanierung Kosten 2026: Preise pro m², Rechner und Ablauf";
 const description =
@@ -20,16 +23,6 @@ const image = "/stock/29.webp";
 const imageAlt =
   "Ein Bad mitten in der Sanierung: offene Wandständer, neue Leitungen und eine Wand, die zur Hälfte gefliest ist";
 const ctaUrl = appStoreUrl("de-guide-badsanierung", { storefront: "de" });
-
-const site = (p: string) => new URL(p, Astro.site).href;
-const alternates = [
-  { hreflang: "da", href: site("/da/renovering-af-badevaerelse/") },
-  { hreflang: "it", href: site("/it/ristrutturazione-bagno/") },
-  { hreflang: "nl", href: site("/nl/badkamer-renoveren/") },
-  { hreflang: "de", href: site(path) },
-  { hreflang: "en", href: site("/guides/bathroom-remodel-cost/") },
-  { hreflang: "x-default", href: site("/guides/bathroom-remodel-cost/") },
-];
 
 // Aroundhome, Badezimmer Preise & Kosten (aktualisiert 18.02.2026).
 const sizes = [

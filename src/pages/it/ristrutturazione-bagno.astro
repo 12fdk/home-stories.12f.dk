@@ -4,13 +4,15 @@
 // adds costi, prezzi, tutto compreso, detrazione) and "quanto costa rifare un
 // bagno" (the top completion of "quanto costa rifare", 2026-12-13). Every figure
 // has a source in the "Fonti" list; check them again before changing a number.
-// Alternates: the bathroom guides of #192 (da, it, nl, de, en-US).
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = "/it/ristrutturazione-bagno/";
+const path = costGuidePage("bathroom", "it").path;
+// hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
 const title = "Ristrutturazione bagno: costi 2026 al m², fasi e bonus";
 const description =
@@ -20,15 +22,6 @@ const image = "/stock/31.webp";
 const imageAlt =
   "Una vasca da bagno bianca nuova in un bagno in ristrutturazione, con i montanti di legno e i tubi di rame ancora a vista nella parete";
 const ctaUrl = appStoreUrl("it-guida-ristrutturazione-bagno", { storefront: "it" });
-
-const alternates = [
-  { hreflang: "da", href: new URL("/da/renovering-af-badevaerelse/", Astro.site).href },
-  { hreflang: "it", href: url },
-  { hreflang: "nl", href: new URL("/nl/badkamer-renoveren/", Astro.site).href },
-  { hreflang: "de", href: new URL("/de/badsanierung-kosten/", Astro.site).href },
-  { hreflang: "en-US", href: new URL("/guides/bathroom-remodel-cost/", Astro.site).href },
-  { hreflang: "x-default", href: new URL("/guides/bathroom-remodel-cost/", Astro.site).href },
-];
 
 // Calculator defaults. Price per m²: La tua Casa dei Sogni (agosto 2026),
 // 800-1.500 €/m² IVA esclusa. Margin: Velux and Edilizia.com advise 10-15 %.
