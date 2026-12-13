@@ -1,0 +1,414 @@
+---
+// Guida italiana alla ristrutturazione del bagno (#195, part of #192). Written
+// for the Italian search, not translated: "ristrutturazione bagno" (autocomplete
+// adds costi, prezzi, tutto compreso, detrazione) and "quanto costa rifare un
+// bagno" (the top completion of "quanto costa rifare", 2026-12-13). Every figure
+// has a source in the "Fonti" list; check them again before changing a number.
+// Alternates: the bathroom guides of #192 (da, it, nl, de, en-US).
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const path = "/it/ristrutturazione-bagno/";
+const url = new URL(path, Astro.site).href;
+const title = "Ristrutturazione bagno: costi 2026 al m², fasi e bonus";
+const description =
+  "Quanto costa rifare un bagno nel 2026: prezzi al metro quadro e per dimensione, le voci del preventivo, l'ordine dei lavori, CILA, impianti a norma e detrazione del 50%.";
+const published = "2026-12-13";
+const image = "/stock/31.webp";
+const imageAlt =
+  "Una vasca da bagno bianca nuova in un bagno in ristrutturazione, con i montanti di legno e i tubi di rame ancora a vista nella parete";
+const ctaUrl = appStoreUrl("it-guida-ristrutturazione-bagno", { storefront: "it" });
+
+const alternates = [
+  { hreflang: "da", href: new URL("/da/renovering-af-badevaerelse/", Astro.site).href },
+  { hreflang: "it", href: url },
+  { hreflang: "nl", href: new URL("/nl/badkamer-renoveren/", Astro.site).href },
+  { hreflang: "de", href: new URL("/de/badsanierung-kosten/", Astro.site).href },
+  { hreflang: "en-US", href: new URL("/guides/bathroom-remodel-cost/", Astro.site).href },
+  { hreflang: "x-default", href: new URL("/guides/bathroom-remodel-cost/", Astro.site).href },
+];
+
+// Calculator defaults. Price per m²: La tua Casa dei Sogni (agosto 2026),
+// 800-1.500 €/m² IVA esclusa. Margin: Velux and Edilizia.com advise 10-15 %.
+const calc = { area: 5, priceLow: 800, priceHigh: 1500, contingencyPct: 10 };
+
+const steps = [
+  {
+    name: "Sopralluogo, preventivi e pratica",
+    text: "Fate vedere il bagno ad almeno due imprese e chiedete preventivi divisi per voce. Se si spostano scarichi, pareti o impianti, il tecnico valuta se serve la CILA e la deposita in Comune prima dell'inizio dei lavori.",
+  },
+  {
+    name: "Smontaggio e demolizioni",
+    text: "Si smontano sanitari, mobile e box doccia, si tolgono piastrelle e, se serve, il vecchio massetto. Le macerie vanno smaltite in discarica autorizzata: chiedete che lo smaltimento sia scritto nel preventivo.",
+  },
+  {
+    name: "Tracce e impianti",
+    text: "L'idraulico rifà adduzione e scarichi, l'elettricista porta i cavi per luci, prese e aspiratore. È il momento di decidere dove vanno lavabo, WC, doccia e lavatrice: dopo costa molto di più.",
+  },
+  {
+    name: "Massetto e intonaci",
+    text: "Si chiudono le tracce, si rifà il massetto con la pendenza verso lo scarico della doccia e si sistemano le pareti. Il massetto deve asciugare prima della posa: i tempi sono sulla scheda tecnica del prodotto.",
+  },
+  {
+    name: "Impermeabilizzazione",
+    text: "Nella zona doccia si stende la guaina impermeabilizzante su pavimento e pareti, con le bandelle negli angoli e intorno allo scarico. Fotografatela prima che sparisca sotto le piastrelle.",
+  },
+  {
+    name: "Posa di pavimento e rivestimento",
+    text: "Il piastrellista posa pavimento e rivestimento e fa le fughe.",
+  },
+  {
+    name: "Sanitari, doccia e rubinetteria",
+    text: "L'idraulico monta WC, bidet, lavabo, piatto doccia o vasca, rubinetti e box doccia. Il mobile e lo specchio arrivano insieme.",
+  },
+  {
+    name: "Finiture e collaudo",
+    text: "Tinteggiatura delle parti non piastrellate, accessori, siliconature e pulizia. Alla fine ogni installatore consegna la dichiarazione di conformità del proprio impianto, e se c'era la CILA il tecnico comunica la fine dei lavori.",
+  },
+];
+
+const faq = [
+  {
+    question: "Quanto costa rifare un bagno nel 2026?",
+    answer:
+      "Per un bagno completo le guide italiane indicano 800-1.500 € al metro quadro, IVA esclusa (La tua Casa dei Sogni, agosto 2026). Cronoshare dà come media nazionale 3.000-10.000 € e, per un bagno di 4-6 m², 4.000-7.000 €. Aggiungete il 10-15% per gli imprevisti.",
+  },
+  {
+    question: "Quanto costa ristrutturare un bagno di 4 m²?",
+    answer:
+      "Cronoshare indica 2.500-5.000 € per un bagno piccolo di 2-4 m². La tua Casa dei Sogni parte da circa 4.000 € chiavi in mano per un bagno di circa 4 m² e arriva a 7.000 € con sanitari di fascia alta. Al metro quadro un bagno piccolo costa di più, perché demolizioni e impianti costano quasi uguale.",
+  },
+  {
+    question: "Quanto tempo ci vuole per rifare un bagno?",
+    answer:
+      "Il cantiere vero e proprio dura circa 7-12 giorni lavorativi secondo La tua Casa dei Sogni, mentre Ristrutturalo indica 3-5 settimane per un rifacimento completo. A questo si aggiungono i preventivi, la scelta dei materiali e i tempi di consegna, che spesso durano quanto i lavori.",
+  },
+  {
+    question: "Per rifare il bagno serve la CILA?",
+    answer:
+      "Dipende dai lavori. Cambiare piastrelle e sanitari, anche con gli scarichi, è edilizia libera secondo il Glossario unico del 2018. Un rifacimento completo con impianti nuovi, o lo spostamento di pareti e scarichi, è di solito manutenzione straordinaria e richiede la CILA firmata da un tecnico. Le regole del vostro Comune e della vostra Regione possono cambiare il risultato: chiedete al tecnico prima di iniziare.",
+  },
+  {
+    question: "Rifare il bagno è detraibile nel 2026?",
+    answer:
+      "Sì, se è manutenzione straordinaria. Per le spese del 2026 la detrazione è del 50% sull'abitazione principale e del 36% sugli altri immobili, su un massimo di 96.000 € per unità, in 10 rate annuali. La sola manutenzione ordinaria su un appartamento, come cambiare le piastrelle, non dà diritto alla detrazione. Pagate con bonifico parlante.",
+  },
+  {
+    question: "Si possono posare piastrelle nuove sopra le vecchie?",
+    answer:
+      "Si può, se le vecchie sono ben aderenti e il pavimento regge lo spessore in più: si risparmiano demolizione e smaltimento, che La tua Casa dei Sogni stima in 800-1.400 €. Ma gli impianti restano quelli vecchi, quindi conviene solo se tubi e scarichi sono in buono stato.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "it",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Come ristrutturare un bagno, fase per fase",
+  inLanguage: "it",
+  estimatedCost: {
+    "@type": "MonetaryAmount",
+    currency: "EUR",
+    minValue: calc.area * calc.priceLow,
+    maxValue: calc.area * calc.priceHigh,
+  },
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "La tua Casa dei Sogni: Quanto costa rifare il bagno? Prezzi e voci di spesa 2026 (18 agosto 2026)",
+    url: "https://www.latuacasadeisogni.com/news/costo-rifacimento-bagno-prezzi-voci-spesa",
+  },
+  {
+    label: "Cronoshare: Quanto costa ristrutturare un bagno? (1 gennaio 2026)",
+    url: "https://www.cronoshare.it/quanto-costa/ristrutturare-bagno",
+  },
+  {
+    label: "Ristrutturalo: Costo ristrutturazione bagno 2026 (maggio 2026, aggiornato a novembre 2026)",
+    url: "https://ristrutturalo.it/costo-ristrutturazione-bagno-2026/",
+  },
+  {
+    label: "Velux Magazine: Costo ristrutturazione cucina (27 febbraio 2025), per il margine del 10-15%",
+    url: "https://www.velux.it/magazine/costo-ristrutturazione-cucina",
+  },
+  {
+    label: "Edilizia.com: Quanto costa ristrutturare la cucina nel 2026 (14 settembre 2026), per il margine del 10-15%",
+    url: "https://www.edilizia.com/guide/quanto-costa-ristrutturare-cucina-impianti-opere-finiture-preventivo/",
+  },
+  {
+    label: "Agenzia delle Entrate: Ristrutturazioni edilizie, che cos'è (aliquote 2026 e 2027)",
+    url: "https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrristredil36/schinfodetrristredil36",
+  },
+  {
+    label: "Agenzia delle Entrate: Tutte le agevolazioni della dichiarazione 2026, recupero del patrimonio edilizio (PDF)",
+    url: "https://www.agenziaentrate.gov.it/portale/documents/20143/10186910/Recupero_patrimonio_edilizio.pdf/e35fb9b9-8b03-55a9-363d-ef20618276da",
+  },
+  {
+    label: "Regione Emilia-Romagna: Glossario unico delle opere in edilizia libera (D.M. 2 marzo 2018)",
+    url: "https://territorio.regione.emilia-romagna.it/codice-territorio/disciplina-regionale/edilizia/glossario",
+  },
+  {
+    label: "Studio Madera: Ristrutturazione bagno, CILA per manutenzione straordinaria o ordinaria",
+    url: "https://www.studiomadera.it/news/686-bagno-cila-straordinaria",
+  },
+  {
+    label: "D.M. 22 gennaio 2008, n. 37: installazione degli impianti (testo)",
+    url: "https://www.bosettiegatti.eu/info/norme/statali/2008_0037.htm",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="it"
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["ristrutturazione bagno", "quanto costa rifare un bagno", "ristrutturazione bagno costi"]}
+  breadcrumbs={[
+    { name: "Home", path: "/it/" },
+    { name: "Ristrutturazione bagno", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Percorso di navigazione" class="hs-soft mb-10 md:mb-16">
+        <a href="/it/" class="hover:underline">Home</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Ristrutturazione bagno</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Ristrutturazione bagno: quanto costa, in che ordine si fa e quali permessi servono
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Di Robert Jensen · <time datetime={published}>13 dicembre 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Rifare completamente un bagno costa in media 800-1.500 € al metro quadro più IVA: per un bagno di 4-6 m² vuol
+          dire circa 4.000-7.000 €. La parte difficile non è il prezzo, è l'ordine dei lavori: impianti, massetto e
+          impermeabilizzazione devono essere a posto prima della prima piastrella.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Il bagno è la stanza più piccola della casa, ma è quella con più mestieri per metro quadro: muratore, idraulico,
+          elettricista, piastrellista, a volte un tecnico per la pratica in Comune. Questa guida mette in fila le quattro
+          cose da sapere prima di chiamare l'impresa: quanto costa, quanto dura, in che ordine si lavora e quali regole e
+          bonus valgono nel 2026.
+        </p>
+
+        <h2 id="costi">Quanto costa rifare un bagno nel 2026</h2>
+        <p>
+          Per un rifacimento completo, con demolizioni, impianti, materiali, sanitari e manodopera, La tua Casa dei Sogni
+          indica in media 800-1.500 € al metro quadro, IVA esclusa. Per le ristrutturazioni l'IVA è di solito al 10%. Il
+          prezzo al metro quadro scende man mano che il bagno si allarga, perché demolizione, scarichi e impianti costano
+          quasi uguale in 4 o in 8 m².
+        </p>
+        <p>Le cifre per dimensione che Cronoshare indica come media nazionale nel 2026:</p>
+        <ul>
+          <li><strong>Bagno piccolo, 2-4 m²:</strong> 2.500-5.000 €.</li>
+          <li><strong>Bagno medio, 4-6 m²:</strong> 4.000-7.000 €.</li>
+          <li><strong>Bagno grande, 6-12 m²:</strong> 6.000-12.000 €, di più con materiali di pregio.</li>
+        </ul>
+        <p>
+          Anche la città conta. Sempre secondo Cronoshare, a Roma si spendono in media 3.000-5.000 €, a Milano e Torino
+          fino a 6.000 €, a Napoli 2.000-4.500 €. Sono medie su lavori molto diversi tra loro: usatele per capire se un
+          preventivo è nell'ordine di grandezza giusto, non come prezzo.
+        </p>
+
+        <ToolEmbed
+          tool="cost"
+          lang="it"
+          currency="EUR"
+          values={calc}
+          heading="Calcola il costo del tuo bagno"
+          headingLevel={3}
+        />
+        <p class="text-base">
+          Il calcolatore parte da 5 m² e dall'intervallo di 800-1.500 € al m² (IVA esclusa), con un margine del 10%.
+          Cambiate i metri quadri e i prezzi con quelli dei vostri preventivi.
+        </p>
+
+        <h3>Le voci del preventivo</h3>
+        <p>
+          Un preventivo serio divide il lavoro per voce. Le cifre indicative di La tua Casa dei Sogni (IVA esclusa) per un
+          bagno medio:
+        </p>
+        <ul>
+          <li><strong>Demolizione e smaltimento:</strong> 800-1.400 €, circa il 15-20% del preventivo.</li>
+          <li><strong>Impianto idraulico:</strong> 180-250 € a punto acqua, e un bagno ne ha di solito 4-5.</li>
+          <li><strong>Opere murarie (massetto e intonaco):</strong> 600-1.000 €.</li>
+          <li><strong>Posa delle piastrelle:</strong> 30-55 € al m², oltre 60 € al m² per i grandi formati.</li>
+          <li><strong>Materiali (sanitari, piatto doccia, rubinetteria):</strong> 1.500-4.500 €.</li>
+        </ul>
+        <p>
+          Spostare lo scarico del WC costa 500-800 € in più. È uno dei motivi per cui il bagno più economico è quello che
+          lascia sanitari e doccia dove sono. Per capire quante scatole di piastrelle comprare usate il
+          <a href="/it/calcolatori/calcolo-pavimento/">calcolatore del pavimento</a>, e per le pareti non piastrellate il
+          <a href="/it/calcolatori/calcolo-pittura-pareti/">calcolo della pittura</a>.
+        </p>
+
+        <h3>Tenete da parte un margine</h3>
+        <p>
+          Quello che c'è dietro le piastrelle si vede solo dopo la demolizione: tubi in ferro arrugginiti, uno scarico con
+          la pendenza sbagliata, un massetto da rifare. Le guide ai costi di Velux ed Edilizia.com consigliano un margine
+          del 10-15% per gli imprevisti. Su un bagno da 7.000 € sono 700-1.050 €.
+        </p>
+
+        <h2 id="tempi">Quanto tempo ci vuole</h2>
+        <p>
+          La tua Casa dei Sogni stima 7-12 giorni lavorativi di cantiere. Ristrutturalo, per un rifacimento completo,
+          indica 3-5 settimane, e ricorda che un massetto tradizionale ha bisogno di circa 7 giorni per asciugare prima
+          della posa. La differenza sta quasi tutta nei tempi morti: un artigiano che aspetta l'altro, una consegna in
+          ritardo, il massetto che non è ancora asciutto.
+        </p>
+        <p>Per non allungare i tempi:</p>
+        <ul>
+          <li><strong>Ordinate i materiali prima di demolire.</strong> Piastrelle, piatto doccia e mobile su misura possono richiedere settimane.</li>
+          <li><strong>Mettete le date per iscritto.</strong> Un calendario condiviso con l'impresa dice chi entra in cantiere e quando.</li>
+          <li><strong>Organizzatevi senza bagno.</strong> Se in casa c'è un solo bagno, chiedete all'impresa di rimontare il WC a fine giornata finché possibile.</li>
+        </ul>
+
+        <h2 id="fasi">Le fasi dei lavori, in ordine</h2>
+        <p>
+          L'ordine qui sotto segue quello che Ristrutturalo ed Edilizia.com descrivono per un rifacimento completo.
+          Ripassatelo con l'impresa prima di iniziare, così ognuno sa chi aspetta chi.
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Fotografate tubi, scarichi, cavi e guaina prima che vengano coperti. Sono le foto che vi servono se un giorno c'è
+          una perdita, o quando venderete la casa.
+        </p>
+
+        <h2 id="permessi">Permessi: edilizia libera o CILA</h2>
+        <p>
+          Il Glossario unico dell'edilizia libera (D.M. 2 marzo 2018) elenca i lavori che non richiedono alcun titolo
+          edilizio. Ci rientrano la sostituzione di pavimenti e rivestimenti e la sostituzione degli apparecchi sanitari e
+          degli impianti di scarico. Se rifate il bagno lasciando tutto al suo posto, di norma non serve nessuna pratica.
+        </p>
+        <p>
+          Un rifacimento completo, con demolizione, impianti nuovi e magari una parete o uno scarico spostati, viene invece
+          trattato di solito come manutenzione straordinaria: serve la CILA, la Comunicazione di inizio lavori asseverata,
+          firmata da un architetto, un ingegnere o un geometra. Le Regioni e i Comuni possono avere regole proprie, quindi
+          chiedete al tecnico prima di iniziare. In condominio controllate anche il regolamento: alcuni chiedono di
+          avvisare l'amministratore o fissano gli orari dei lavori rumorosi.
+        </p>
+
+        <h3>Impianti a norma</h3>
+        <p>
+          Il D.M. 37/2008 stabilisce che gli impianti elettrici, idrici e sanitari e del gas devono essere installati da
+          imprese abilitate. A fine lavori ogni impresa rilascia la dichiarazione di conformità del proprio impianto.
+          Conservatela insieme alla CILA: è il documento che vi chiederanno il notaio, l'assicurazione o il prossimo
+          idraulico.
+        </p>
+
+        <h2 id="bonus">Detrazione del 50%: quando spetta</h2>
+        <p>
+          Per le spese sostenute nel 2026, la detrazione per le ristrutturazioni edilizie è del 50% sull'abitazione
+          principale e del 36% sugli altri immobili, su una spesa massima di 96.000 € per unità immobiliare, da
+          recuperare in 10 rate annuali. Per le spese del 2027 l'Agenzia delle Entrate indica oggi aliquote più basse:
+          36% sull'abitazione principale e 30% sugli altri immobili.
+        </p>
+        <p>
+          Sul singolo appartamento la detrazione spetta per la manutenzione straordinaria, non per quella ordinaria.
+          Cambiare solo piastrelle e sanitari è manutenzione ordinaria; la realizzazione e l'integrazione dei servizi
+          igienico-sanitari, con impianti nuovi, è manutenzione straordinaria. Pagate ogni fattura con bonifico parlante
+          (causale, codice fiscale di chi detrae, partita IVA dell'impresa), altrimenti la detrazione si perde. Il
+          confine tra i due casi non è sempre netto: chiedete al tecnico o al CAF prima di contare sullo sconto.
+        </p>
+
+        <h2 id="organizzazione">Tenete sotto controllo spese, lavori e foto</h2>
+        <p>
+          Un bagno ha tante voci piccole: piastrelle a metro quadro, colla, fughe, sanitari, e una fattura per ogni
+          artigiano. Segnate ogni spesa il giorno in cui arriva, così sapete sempre quanto resta del budget e avete pronte
+          le fatture per la detrazione. Annotate anche il lotto delle piastrelle, per ricomprarle nella stessa tonalità.
+        </p>
+        <p>
+          Abbiamo creato Home Stories proprio per questo: un progetto per il bagno con budget, lavori in ordine e le foto di
+          tutto ciò che sparisce dietro le piastrelle. Rifate anche la cucina? Leggete la guida
+          <a href="/it/ristrutturazione-cucina/">ristrutturazione cucina: costi, fasi e bonus</a>.
+        </p>
+
+        <h2 id="fonti">Fonti</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Domande frequenti" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Organizza il bagno sul tuo iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories è gratuita su iPhone e iPad. Budget, lavori, foto, note e documenti stanno in un unico progetto, sul
+          tuo dispositivo. Pro è un acquisto facoltativo, da pagare una volta sola.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="it-guide-footer"
+          data-umami-event-slug="ristrutturazione-bagno"
+          data-umami-event-lang="it"
+        >
+          Scarica Home Stories gratis dall'App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

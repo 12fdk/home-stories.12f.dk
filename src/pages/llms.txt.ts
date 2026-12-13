@@ -55,6 +55,8 @@ export const GET: APIRoute = async () => {
       `#### Calculators in ${l.lang} (${SITE}${l.hub!.path})`,
       "",
       ...localToolPages.filter((p) => p.lang === l.lang).map((p) => `- [${p.label}](${SITE}${p.path}): ${p.metaDescription}`),
+      // The language's cost guides, from the hub's `guides` list (#195).
+      ...(l.hub!.guides?.links ?? []).map((g) => `- [${g.label}](${SITE}${g.path}): ${g.summary}`),
     ]),
     "",
     `### Printable templates (${templates.length})`,

@@ -403,6 +403,21 @@ export const it: ToolLocale = {
       "Due calcolatori per le domande che arrivano prima di ogni acquisto: quante confezioni di pavimento ordinare e quanti litri di pittura servono per una stanza.",
       "Ogni pagina mostra la formula, un esempio di calcolo e le fonti dei valori di partenza. I valori si possono cambiare, e il calcolo resta nel tuo browser.",
     ],
+    guides: {
+      heading: "Guide ai costi",
+      links: [
+        {
+          label: "Ristrutturazione bagno: costi 2026, fasi e permessi",
+          path: "/it/ristrutturazione-bagno/",
+          summary: "Quanto costa rifare un bagno al metro quadro, le voci del preventivo, CILA e detrazione del 50%, con il calcolatore dei costi.",
+        },
+        {
+          label: "Ristrutturazione cucina: costi 2026, fasi e bonus mobili",
+          path: "/it/ristrutturazione-cucina/",
+          summary: "Quanto costa rifare la cucina, dagli impianti ai mobili, l'ordine dei lavori, il gas a norma e il bonus mobili, con il calcolatore dei costi.",
+        },
+      ],
+    },
   },
   pages: [flooringPage, paintPage],
 };
