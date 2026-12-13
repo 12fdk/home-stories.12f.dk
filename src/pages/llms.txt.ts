@@ -10,6 +10,13 @@ import { comparisons } from "../data/comparisons";
 import { localizedUseCases, useCaseHref, useCaseHubHref, useCaseLocaleCodes } from "../i18n/useCases";
 import preamble from "../data/llms-preamble.md?raw";
 
+// Native cost guides per language (#192): every src/data/localGuides/<lang>.ts
+// exports arrays of { path, metaTitle, metaDescription }.
+type GuideEntry = { path: string; metaTitle: string; metaDescription: string };
+const localGuides: GuideEntry[] = Object.values(
+  import.meta.glob<Record<string, unknown>>("../data/localGuides/*.ts", { eager: true }),
+).flatMap((mod) => Object.values(mod).filter(Array.isArray).flat() as GuideEntry[]);
+
 const SITE = "https://home-stories.12f.dk";
 
 /**
@@ -75,6 +82,10 @@ export const GET: APIRoute = async () => {
       "",
       ...localizedUseCases(code).map((u) => `- [${u.label}](${SITE}${useCaseHref(code, u.slug)}): ${u.metaDescription}`),
     ]),
+    "",
+    `### Local cost guides (${localGuides.length})`,
+    "",
+    ...localGuides.map((g) => `- [${g.metaTitle}](${SITE}${g.path}): ${g.metaDescription}`),
     "",
     `### Features (${features.length})`,
     "",

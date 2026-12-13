@@ -1,0 +1,388 @@
+---
+// Küche renovieren: Kosten (#197, part of #192). Written for the German search
+// "Küche renovieren Kosten" (autocomplete: "… rechner", "… pro qm", "küche
+// komplett renovieren kosten"); "Küchenrenovierung Kosten" is the smaller
+// variant. German prices, trades, rules and sources, not a translation. Every
+// figure has a source in the "Quellen" list; check them again before changing a
+// number. The calculator covers the room (floor, walls, pipes and cables) with
+// Schwäbisch Hall's €/m² range; the kitchen units come on top (AMK average).
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const path = "/de/kueche-renovieren-kosten/";
+const url = new URL(path, Astro.site).href;
+const title = "Küche renovieren: Kosten 2026, Rechner und Ablauf";
+const description =
+  "Was kostet es, die Küche zu renovieren? Preise 2026 für Fronten, Arbeitsplatte und neue Einbauküche, ein Kostenrechner pro m², die Reihenfolge der Gewerke und Regeln.";
+const published = "2026-12-13";
+const image = "/stock/06.webp";
+const imageAlt = "Eine Küche mit neuen weißen Schränken und Arbeitsplatten aus Stein, der Boden noch nicht fertig";
+const ctaUrl = appStoreUrl("de-guide-kueche", { storefront: "de" });
+
+const site = (p: string) => new URL(p, Astro.site).href;
+const alternates = [
+  { hreflang: "it", href: site("/it/ristrutturazione-cucina/") },
+  { hreflang: "nl", href: site("/nl/keuken-renoveren/") },
+  { hreflang: "de", href: site(path) },
+  { hreflang: "en", href: site("/guides/kitchen-remodel-cost/") },
+  { hreflang: "x-default", href: site("/guides/kitchen-remodel-cost/") },
+];
+
+const steps = [
+  {
+    name: "Planen und messen",
+    text: "Grundriss, Lage von Wasser, Abwasser und Strom, Fenster und Heizkörper. Das Küchenstudio misst den Raum auf, bevor es plant.",
+  },
+  {
+    name: "Bestellen",
+    text: "Schränke, Geräte, Spüle und Armatur bestellen, bevor die alte Küche rauskommt. Die Lieferzeit bestimmt den Starttermin.",
+  },
+  {
+    name: "Alte Küche ausbauen",
+    text: "Geräte abklemmen, Schränke abbauen, alte Fliesen am Fliesenspiegel abschlagen. In Häusern von vor dem 31. Oktober 1993 vorher klären, ob der Fliesenkleber Asbest enthält.",
+  },
+  {
+    name: "Rohinstallation Wasser und Abwasser",
+    text: "Der Installateur legt die Anschlüsse für Spüle und Geschirrspüler dorthin, wo sie in der neuen Planung sitzen.",
+  },
+  {
+    name: "Rohinstallation Elektro",
+    text: "Der Elektriker legt die Anschlüsse für Kochfeld, Backofen, Geschirrspüler und Dunstabzug und die Steckdosen über der Arbeitsplatte.",
+  },
+  {
+    name: "Wände und Boden",
+    text: "Putz ausbessern, streichen, den neuen Boden verlegen. Liegt der Boden unter den Schränken durch, kommt er vor der Küche.",
+  },
+  {
+    name: "Schränke montieren",
+    text: "Der Küchenmonteur stellt die Unterschränke, richtet sie aus und hängt die Oberschränke.",
+  },
+  {
+    name: "Arbeitsplatte aufmessen und montieren",
+    text: "Eine Arbeitsplatte aus Stein oder Keramik wird erst aufgemessen, wenn die Unterschränke stehen. Dann folgt die Montage mit den Ausschnitten für Spüle und Kochfeld.",
+  },
+  {
+    name: "Nischenrückwand",
+    text: "Fliesen, Glas oder eine Platte zwischen Arbeitsplatte und Oberschränken.",
+  },
+  {
+    name: "Anschlüsse und Abnahme",
+    text: "Installateur und Elektriker schließen Spüle, Geräte und Licht an. Danach geht ihr die Küche mit dem Studio durch und haltet Mängel schriftlich fest.",
+  },
+];
+
+const faq = [
+  {
+    question: "Was kostet es, eine Küche zu renovieren?",
+    answer:
+      "Das hängt davon ab, wie viel neu wird. Eine neue Einbauküche kostete im Küchenfachhandel Anfang 2026 im Schnitt 12.404 € (AMK). Eine umfassende Renovierung des Raums beginnt laut Schwäbisch Hall bei rund 5.000 €. Wer nur Fronten folieren lässt, zahlt nach Portalangaben 60 bis 150 € pro Front.",
+  },
+  {
+    question: "Was kostet eine Küchenrenovierung pro m²?",
+    answer:
+      "Für Boden, Wände und Leitungen im Raum rechnet die Bausparkasse Schwäbisch Hall mit BKI-Preisen: mindestens rund 500 € pro m², bei einer umfassenden Renovierung mit neuem Putz und neuen Stromleitungen rund 1.200 € pro m². Schränke, Arbeitsplatte und Geräte kommen dazu.",
+  },
+  {
+    question: "Lohnt es sich, nur die Fronten zu tauschen?",
+    answer:
+      "Wenn Korpusse, Scharniere, Schubladen und Anschlüsse noch gut sind, oft ja. Fronten nach Maß kosten als Material etwa 70 bis 346 € pro m². Für zwölf Fronten von 60 × 80 cm sind das rund 400 bis 2.000 € ohne Montage. Die neuen Fronten müssen aber zu den Maßen der alten Schränke passen.",
+  },
+  {
+    question: "Was kostet eine neue Arbeitsplatte?",
+    answer:
+      "Schichtstoff kostet als Material etwa 17 bis 46 € pro laufendem Meter, Massivholz 45 bis 165 €. Für den Austausch durch einen Fachbetrieb nennt Aroundhome 150 bis 400 € pro laufendem Meter, ohne die Platte selbst.",
+  },
+  {
+    question: "Kann ich die Küchenrenovierung von der Steuer absetzen?",
+    answer:
+      "Den Arbeitslohn. Nach § 35a Abs. 3 EStG sinkt die Einkommensteuer um 20 % der Arbeitskosten für Renovierung und Modernisierung, höchstens um 1.200 € im Jahr. Material und Geräte zählen nicht. Du brauchst eine Rechnung, auf der der Arbeitslohn getrennt steht, und musst überweisen.",
+  },
+  {
+    question: "Darf ich Herd und Spüle selbst anschließen?",
+    answer:
+      "Arbeiten an der elektrischen Anlage darf außer dem Netzbetreiber nur ein eingetragener Elektrofachbetrieb machen (§ 13 NAV), neue Leitungen am Trinkwassernetz nur ein Betrieb aus dem Installateurverzeichnis des Wasserversorgers (§ 12 AVBWasserV). Neue Anschlüsse und neue Leitungen gehören deshalb in die Hand von Elektriker und Installateur.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "de",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Küche renovieren Schritt für Schritt: die Reihenfolge der Gewerke",
+  inLanguage: "de",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "AMK: Wirtschaftspressekonferenz 2026 – Küchenbranche entwickelt sich stabil (03.06.2026)",
+    url: "https://www.amk.de/pressemeldung/amk-wirtschaftspressekonferenz-2026-kuechenbranche-entwickelt-sich-stabil-in-herausforderndem-umfeld/",
+  },
+  {
+    label: "Bausparkasse Schwäbisch Hall: Renovierungskosten beim Haus (BKI-Preise, Stand 3. Quartal 2026)",
+    url: "https://www.schwaebisch-hall.de/kosten-bauen-sanieren/kosten-sanieren-renovieren.html",
+  },
+  {
+    label: "Küchenliebhaber: Küche renovieren – Kosten für Fronten und Arbeitsplatte (Juni 2026)",
+    url: "https://kuechenliebhaber.de/ratgeber/kueche-renovieren",
+  },
+  {
+    label: "kreditimmo.de: Hauskauf und Sanierung – Kosten, Puffer, Förderung (Stand Juni 2026)",
+    url: "https://kreditimmo.de/blog/hauskauf-sanierung-kosten-puffer-foerderung",
+  },
+  {
+    label: "§ 35a EStG: Steuerermäßigung für Handwerkerleistungen",
+    url: "https://www.gesetze-im-internet.de/estg/__35a.html",
+  },
+  {
+    label: "§ 12 AVBWasserV: Kundenanlage",
+    url: "https://www.gesetze-im-internet.de/avbwasserv/__12.html",
+  },
+  {
+    label: "§ 13 NAV: Elektrische Anlage",
+    url: "https://www.gesetze-im-internet.de/nav/__13.html",
+  },
+  {
+    label: "Verbraucherzentrale: Asbest – gefährlich und immer noch aktuell (Stand 01.12.2026)",
+    url: "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/wohnen/asbest-gefaehrlich-und-immer-noch-aktuell-48383",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="de"
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["Küche renovieren Kosten", "Küchenrenovierung Kosten"]}
+  breadcrumbs={[
+    { name: "Startseite", path: "/de/" },
+    { name: "Küche renovieren: Kosten", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Brotkrümelnavigation" class="hs-soft mb-10 md:mb-16">
+        <a href="/de/" class="hover:underline">Startseite</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Küche renovieren: Kosten</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Küche renovieren: Kosten, Rechner und Ablauf
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Von Robert Jensen · <time datetime={published}>13. Dezember 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Eine neue Einbauküche kostete Anfang 2026 im Schnitt 12.404 €. Für Boden, Wände und Leitungen im Raum kommen
+          500 bis 1.200 € pro m² dazu. Wer nur Fronten und Arbeitsplatte tauscht, kommt mit einem Bruchteil davon aus.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Die Kosten einer Küchenrenovierung liegen weiter auseinander als bei jedem anderen Raum. Neue Fronten auf alten
+          Schränken kosten einige hundert Euro, eine neue Küche mit Geräten, neuem Boden und neuen Leitungen ein
+          Vielfaches davon. Dieser Ratgeber trennt die zwei großen Posten, den Raum und die Küchenmöbel, und zeigt, in
+          welcher Reihenfolge die Gewerke kommen.
+        </p>
+
+        <h2 id="was-kostet">Was kostet es, eine Küche zu renovieren?</h2>
+        <p>Grob gibt es drei Wege, mit sehr unterschiedlichen Kosten:</p>
+        <ul>
+          <li><strong>Auffrischen:</strong> Fronten folieren, lackieren oder tauschen, eine neue Arbeitsplatte. Die Schränke und die Anschlüsse bleiben.</li>
+          <li><strong>Den Raum renovieren:</strong> neuer Boden, neuer Putz und Anstrich, neue Leitungen. Laut der Bausparkasse Schwäbisch Hall beginnt eine umfassende Küchenrenovierung bei rund 5.000 €.</li>
+          <li><strong>Neue Einbauküche:</strong> Nach der Arbeitsgemeinschaft Die Moderne Küche (AMK) lag der durchschnittliche Küchenpreis im Küchenfachhandel 2025 bei 12.177 € und in den ersten beiden Monaten 2026 bei 12.404 €.</li>
+        </ul>
+        <p>
+          Die AMK-Zahl ist ein Durchschnitt über alle Küchen, die über Möbel- und Küchenfachhandel verkauft wurden, von der
+          kleinen Zeile bis zur großen Wohnküche. Ob dein Angebot passt, hängt an Länge, Geräten und Material.
+        </p>
+
+        <h2 id="kosten-pro-qm">Küche renovieren: Kosten pro m²</h2>
+        <p>
+          Für die Arbeiten am Raum selbst rechnet Schwäbisch Hall mit Preisen des Baukosteninformationszentrums Deutscher
+          Architektenkammern (BKI, netto). Die Mindestsumme für eine Renovierung liegt bei <strong>rund 500 € pro m²</strong>:
+          neue Wände, neuer Boden, Fliesen. Kommen Putz, neue Stromleitungen oder neue Heizkörper dazu, steigen die Kosten
+          auf <strong>rund 1.200 € pro m²</strong>. Einzelne Posten nach BKI:
+        </p>
+        <ul>
+          <li>Alte Fliesen samt Estrich entfernen: etwa 88 € pro m²</li>
+          <li>Fliesen: etwa 135 € (einfach), 185 € (mittel) oder 235 € pro m² (hochwertig)</li>
+          <li>Laminat 10 mm: etwa 110 € pro m², Fertigparkett Buche etwa 195 € pro m²</li>
+          <li>Wände mit Dispersionsfarbe streichen: etwa 13 € pro m²</li>
+        </ul>
+        <p>
+          Die Küchenmöbel stecken in diesen Quadratmeterpreisen nicht. Rechne sie getrennt, mit dem Angebot des
+          Küchenstudios oder dem AMK-Durchschnitt als Anhaltspunkt.
+        </p>
+
+        <h2 id="rechner">Rechner: Was kostet die Renovierung deiner Küche?</h2>
+        <p>
+          Der Rechner schätzt die Arbeiten am Raum: Boden, Wände und Leitungen. Er startet mit der Spanne von Schwäbisch
+          Hall (500 bis 1.200 € pro m²) und 15 % Puffer. Trag die Grundfläche deiner Küche ein und zähl das Angebot für
+          Schränke, Arbeitsplatte und Geräte dazu.
+        </p>
+      </div>
+
+      <ToolEmbed
+        tool="cost"
+        lang="de"
+        currency="EUR"
+        values={{ area: 10, priceLow: 500, priceHigh: 1200, contingencyPct: 15 }}
+      />
+
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <h2 id="fronten-arbeitsplatte">Fronten und Arbeitsplatte: die günstige Renovierung</h2>
+        <p>
+          Sind Korpusse, Scharniere, Schubladen und Anschlüsse noch in Ordnung, reicht oft ein neues Gesicht. Der Ratgeber
+          Küchenliebhaber hat 2026 Preise gesammelt:
+        </p>
+        <ul>
+          <li><strong>Fronten nach Maß:</strong> 70 bis 346 € pro m² Material. Zwölf Fronten von 60 × 80 cm kosten so rund 400 bis 2.000 €, ohne Montage.</li>
+          <li><strong>Fronten folieren lassen:</strong> 60 bis 150 € pro Front, bei 16 Fronten also 960 bis 2.400 €.</li>
+          <li><strong>Arbeitsplatte als Material:</strong> Schichtstoff 17 bis 46 €, Massivholz 45 bis 165 € pro laufendem Meter.</li>
+          <li><strong>Arbeitsplatte tauschen lassen:</strong> 150 bis 400 € pro laufendem Meter ohne die Platte (Angabe von Aroundhome).</li>
+        </ul>
+        <p>
+          Neue Fronten müssen zu den Maßen der alten Schränke passen. Prüf das, bevor du bestellst, sonst wird aus der
+          günstigen Lösung doch eine neue Küche.
+        </p>
+
+        <h2 id="puffer">Puffer für Unvorhergesehenes</h2>
+        <p>
+          Hinter der alten Küche zeigt sich oft erst beim Ausbau, was fehlt: eine feuchte Wand hinter der Spüle, alte
+          Leitungen, ein schiefer Boden. Für Bestandsimmobilien empfiehlt das Finanzierungsportal kreditimmo.de einen
+          Puffer von 10 bis 20 % zusätzlich zum geplanten Budget. Den Puffer fürs ganze Projekt kannst du mit dem
+          <a href="/tools/budget-contingency-calculator/" hreflang="en">Budgetrechner</a> (auf Englisch, rechnet aber mit
+          Euro) durchspielen.
+        </p>
+
+        <h2 id="ablauf">Ablauf: Welches Gewerk kommt wann?</h2>
+        <p>
+          Die Reihenfolge zählt so viel wie das Geld. Wasser, Abwasser und Strom müssen liegen, bevor die Schränke kommen,
+          und die Arbeitsplatte wird erst aufgemessen, wenn die Unterschränke stehen.
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Fotografiere die neuen Leitungen und Anschlussdosen, bevor die Schränke davor stehen. Dann weißt du später, wo
+          du nicht bohren darfst.
+        </p>
+
+        <h2 id="regeln">Regeln: Was du selbst machen darfst</h2>
+        <ul>
+          <li><strong>Strom:</strong> Arbeiten an der elektrischen Anlage darf außer dem Netzbetreiber nur ein Betrieb machen, der in einem Installateurverzeichnis eingetragen ist (§ 13 NAV).</li>
+          <li><strong>Wasser:</strong> Neue Leitungen am Trinkwassernetz legt der Wasserversorger oder ein Installationsbetrieb aus seinem Installateurverzeichnis (§ 12 AVBWasserV).</li>
+          <li><strong>Asbest:</strong> In Gebäuden, die vor dem 31. Oktober 1993 gebaut wurden, können Fliesenkleber, Putz und Spachtelmasse Asbest enthalten. Die Verbraucherzentrale rät, eine Asbesterkundung mit dem Auftragnehmer abzustimmen, bevor der alte Fliesenspiegel abgeschlagen wird.</li>
+          <li><strong>Ausbau, Malern, Schränke aufbauen:</strong> Das darfst du selbst.</li>
+        </ul>
+        <p>
+          Gehört die Einbauküche zur Mietwohnung, sprich vorher mit dem Vermieter. In einer Eigentumswohnung sprich mit der
+          Hausverwaltung, wenn Leitungen verlegt werden.
+        </p>
+
+        <h2 id="steuer">Handwerkerkosten von der Steuer absetzen</h2>
+        <p>
+          Nach § 35a Abs. 3 EStG sinkt die Einkommensteuer um 20 % der Arbeitskosten für Renovierung, Erhaltung und
+          Modernisierung, höchstens um 1.200 € im Jahr. Material, Schränke und Geräte zählen nicht. Voraussetzung sind eine
+          Rechnung und eine Überweisung auf das Konto des Betriebs. Bitte Küchenstudio, Elektriker und Installateur,
+          Montage und Arbeitslohn auf der Rechnung getrennt vom Material auszuweisen.
+        </p>
+
+        <h2 id="im-blick">Budget, Aufgaben und Fotos im Blick behalten</h2>
+        <p>
+          Eine Küche hat mehr Einzelposten als jeder andere Raum: Schränke, Arbeitsplatte, Geräte, Spüle, Armatur, Licht und
+          die Rechnungen von drei oder vier Gewerken. Schreib jede Ausgabe am selben Tag auf, dann stimmt die Summe immer.
+          Wie viel Farbe du für die Wände brauchst, rechnet der
+          <a href="/de/rechner/wandfarbe-rechner/">Wandfarbe-Rechner</a> aus, die Menge für einen neuen Boden der
+          <a href="/de/rechner/bodenbelag-rechner/">Bodenbelag-Rechner</a>.
+        </p>
+        <p>
+          Dafür haben wir Home Stories gebaut. So richtest du
+          <a href="/de/use-cases/kitchen-renovation/">eine Küchenrenovierung in Home Stories</a> ein, mit jedem Produkt samt
+          Preis, den Gewerken als Aufgaben und Fotos vorher und nachher. Steht auch das Bad an, lies
+          <a href="/de/badsanierung-kosten/">Badsanierung: Kosten pro m²</a>.
+        </p>
+
+        <h2 id="quellen">Quellen</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Häufige Fragen" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Plan die neue Küche auf dem iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories ist kostenlos für iPhone und iPad. Budget, Aufgaben, Fotos, Notizen und Dokumente liegen in einem
+          Projekt, auf deinem eigenen Gerät. Pro ist ein optionaler Einmalkauf.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="de-guide-footer"
+          data-umami-event-slug="kueche-renovieren-kosten"
+          data-umami-event-lang="de"
+        >
+          Home Stories kostenlos im App Store laden
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

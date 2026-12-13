@@ -71,15 +71,15 @@ const da: UseCaseLocaleFile = {
     },
     {
       slug: "bathroom-remodel",
-      label: "Nyt badeværelse",
-      h1: "Nyt badeværelse: planlæg renoveringen fra nedrivning til sidste flise",
-      metaTitle: "Renovering af badeværelse – plan og budget | Home Stories",
+      label: "Badeværelse",
+      h1: "App til renovering af badeværelse: planlæg og hold styr på projektet",
+      metaTitle: "App til renovering af badeværelse | Home Stories",
       metaDescription:
-        "Planlæg et nyt badeværelse på iPhone og iPad: fliser, armaturer og arbejdsløn på ét budget, membran og tørretid som opgaver, og billeder af rørene.",
+        "Planlæg badeværelset i en gratis app til iPhone og iPad: fliser og arbejdsløn på ét budget, tørretiden som opgave og billeder af rørene, før væggen lukkes.",
       imageAlt: "Et nyt hvidt badekar i et badeværelse under renovering, med blottede træstolper og kobberrør i væggen",
       intro: [
-        "Et badeværelse er et lille rum med en lang rækkefølge. Nedrivning, VVS, gulvvarme, vådrumsmembran, tørretid, fliser og montering skal ske i den rigtige orden, og det meste af prisen er arbejde, du ikke kan se, når fliserne sidder.",
-        "I Home Stories ligger fliser, armaturer og arbejdsløn på ét budget, og rækkefølgen ligger som opgaver. Den vigtigste vane er et billede af hvert rør og af membranen, før væggen lukkes. Det er det billede, du får brug for om fem år, eller den dag huset skal sælges.",
+        "Home Stories er en gratis app til renovering af badeværelse på iPhone og iPad. Fliser, armaturer og arbejdsløn ligger på ét budget, rækkefølgen ligger som opgaver med datoer, og billeder, tilbud og garantibeviser ligger i samme projekt.",
+        "Et badeværelse er et lille rum med en lang rækkefølge: nedrivning, VVS, gulvvarme, vådrumsmembran, tørretid, fliser og montering. Når hvert trin er en opgave, kan du se, hvem der venter på hvem. Den vigtigste vane er et billede af hvert rør og af membranen, før væggen lukkes. Det er det billede, du får brug for om fem år, eller den dag huset skal sælges.",
       ],
       track: [
         { title: "Det, der forsvinder bag fliserne", body: "Rørføringen, vådrumsmembranen, gulvafløbet og kablerne til gulvvarmen. Tag billederne samme dag, så ligger de på tidslinjen med dato." },
@@ -104,7 +104,7 @@ const da: UseCaseLocaleFile = {
       howToName: "Sådan sætter du et badeværelsesprojekt op i Home Stories",
       guide: {
         href: "/da/renovering-af-badevaerelse/",
-        text: "Læs guiden: renovering af badeværelse trin for trin, med pris og tidsplan",
+        text: "Hvad koster et nyt badeværelse? Se trin, pris og tidsplan i guiden",
       },
     },
     {

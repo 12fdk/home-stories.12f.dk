@@ -1,0 +1,430 @@
+---
+// Badsanierung Kosten (#197, part of #192). Written for the German search
+// "Badsanierung Kosten" (autocomplete: "… pro qm", "… rechner", "… 6 qm") and
+// its variant "Bad renovieren Kosten". Not a translation of the Danish guide:
+// German prices, trades, rules and sources. Every figure has a source in the
+// "Quellen" list; check them again before changing a number. The cost
+// calculator starts with Aroundhome's €/m² range (Feb 2026).
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const path = "/de/badsanierung-kosten/";
+const url = new URL(path, Astro.site).href;
+const title = "Badsanierung Kosten 2026: Preise pro m², Rechner und Ablauf";
+const description =
+  "Was kostet eine Badsanierung 2026? Preise pro m² und für 4 bis 10 m², ein Kostenrechner mit Puffer, die Reihenfolge der Gewerke, Dauer, Regeln und Zuschüsse.";
+const published = "2026-12-13";
+const image = "/stock/29.webp";
+const imageAlt =
+  "Ein Bad mitten in der Sanierung: offene Wandständer, neue Leitungen und eine Wand, die zur Hälfte gefliest ist";
+const ctaUrl = appStoreUrl("de-guide-badsanierung", { storefront: "de" });
+
+const site = (p: string) => new URL(p, Astro.site).href;
+const alternates = [
+  { hreflang: "da", href: site("/da/renovering-af-badevaerelse/") },
+  { hreflang: "it", href: site("/it/ristrutturazione-bagno/") },
+  { hreflang: "nl", href: site("/nl/badkamer-renoveren/") },
+  { hreflang: "de", href: site(path) },
+  { hreflang: "en", href: site("/guides/bathroom-remodel-cost/") },
+  { hreflang: "x-default", href: site("/guides/bathroom-remodel-cost/") },
+];
+
+// Aroundhome, Badezimmer Preise & Kosten (aktualisiert 18.02.2026).
+const sizes = [
+  { m2: 4, range: "4.800–14.000 €" },
+  { m2: 5, range: "6.000–17.500 €" },
+  { m2: 6, range: "7.200–21.000 €" },
+  { m2: 8, range: "9.600–28.000 €" },
+  { m2: 10, range: "12.000–35.000 €" },
+];
+
+const steps = [
+  {
+    name: "Bestand aufnehmen und Angebote einholen",
+    text: "Maße, Lage von Wasser, Abwasser und Strom, Zustand von Estrich und Wänden. Ist das Haus vor dem 31. Oktober 1993 gebaut, klär vor dem Abbruch, ob Fliesenkleber, Putz oder Spachtelmasse Asbest enthalten.",
+  },
+  {
+    name: "Rückbau",
+    text: "Alte Fliesen, Sanitärobjekte und Leitungen kommen raus. Abbruch und Entsorgung sind ein eigener Posten im Angebot.",
+  },
+  {
+    name: "Rohinstallation Sanitär",
+    text: "Der Installateur verlegt neue Wasser- und Abwasserleitungen und setzt Vorwandelemente für WC und Waschtisch.",
+  },
+  {
+    name: "Rohinstallation Elektro",
+    text: "Der Elektriker zieht Leitungen für Licht, Steckdosen, Lüfter und eine elektrische Fußbodenheizung, wenn eine geplant ist.",
+  },
+  {
+    name: "Estrich, gegebenenfalls mit Fußbodenheizung",
+    text: "Der neue Estrich kommt mit Gefälle zum Ablauf. Eine wassergeführte Fußbodenheizung wird vorher verlegt.",
+  },
+  {
+    name: "Trockenzeit",
+    text: "Estrich und Abdichtung brauchen zusammen etwa vier bis sechs Wochen. Erst wenn die Restfeuchte stimmt, darf gefliest werden. Plan diese Zeit als eigenen Schritt ein.",
+  },
+  {
+    name: "Abdichtung nach DIN 18534",
+    text: "Boden und Spritzwasserbereiche werden abgedichtet, Dusch- oder Badewanne mit eingebunden. Fotografiere die fertige Abdichtung, bevor sie unter den Fliesen verschwindet.",
+  },
+  {
+    name: "Fliesen",
+    text: "Der Fliesenleger verlegt Boden- und Wandfliesen und verfugt.",
+  },
+  {
+    name: "Endmontage",
+    text: "WC, Waschtisch, Armaturen, Duschabtrennung, Leuchten und Lüfter werden montiert und angeschlossen.",
+  },
+  {
+    name: "Silikonfugen und Abnahme",
+    text: "Silikonfugen in Ecken und Anschlüssen kommen zum Schluss. Danach geht ihr das Bad mit den Handwerkern durch und haltet Mängel schriftlich fest.",
+  },
+];
+
+const faq = [
+  {
+    question: "Was kostet eine Badsanierung pro m²?",
+    answer:
+      "Aroundhome nennt für ein neues Bad inklusive Handwerkerkosten im Schnitt 1.200 € pro m² bei Standardausstattung, 2.000 € bei gehobener und etwa 3.500 € bei Luxusausstattung. Die Bausparkasse Schwäbisch Hall rechnet mit 900 bis 3.500 € pro m² und mit rund 3.000 bis 5.000 € pro m², wenn ein Profi den kompletten Umbau aus einer Hand macht.",
+  },
+  {
+    question: "Was kostet ein 6-qm-Bad?",
+    answer:
+      "Aroundhome nennt für 6 m² etwa 7.200 bis 21.000 €. Macht ein Fachbetrieb alles aus einer Hand, landest du nach den Zahlen von Schwäbisch Hall (3.000 bis 5.000 € pro m²) eher bei 18.000 bis 30.000 €. Plan zusätzlich 10 bis 20 % Puffer ein.",
+  },
+  {
+    question: "Wie lange dauert eine Badsanierung?",
+    answer:
+      "Die reine Bauzeit liegt laut my-home.de meist bei drei bis sechs Wochen. Mit den Trockenzeiten für Estrich und Abdichtung solltest du vom Rückbau bis zur Fertigstellung mit acht bis zwölf Wochen rechnen.",
+  },
+  {
+    question: "Kann ich die Badsanierung von der Steuer absetzen?",
+    answer:
+      "Den Arbeitslohn ja. Nach § 35a Abs. 3 EStG sinkt die Einkommensteuer um 20 % der Arbeitskosten, höchstens um 1.200 € im Jahr. Material zählt nicht. Du brauchst eine Rechnung und musst auf das Konto des Betriebs überweisen. Für Arbeiten, die mit einem zinsverbilligten Kredit oder steuerfreien Zuschuss gefördert werden, gilt die Ermäßigung nicht.",
+  },
+  {
+    question: "Gibt es Zuschüsse für ein barrierefreies Bad?",
+    answer:
+      "Bei einem Pflegegrad zahlt die Pflegekasse für wohnumfeldverbessernde Maßnahmen bis zu 4.180 € je Maßnahme (§ 40 Abs. 4 SGB XI). Die KfW fördert altersgerechtes Umbauen mit dem Kredit 159, bis zu 50.000 € je Wohneinheit. Stell den Antrag vor Beginn der Arbeiten.",
+  },
+  {
+    question: "Was darf ich bei der Badsanierung selbst machen?",
+    answer:
+      "Rückbau, Malerarbeiten und, wenn du es kannst, Fliesen. Neue Wasserleitungen dürfen nur der Wasserversorger oder ein Betrieb aus seinem Installateurverzeichnis legen (§ 12 AVBWasserV), Elektroarbeiten nur ein beim Netzbetreiber eingetragener Elektrofachbetrieb (§ 13 NAV). In Häusern, die vor dem 31. Oktober 1993 gebaut wurden, kann Fliesenkleber Asbest enthalten. Dann gehört das Abschlagen der Fliesen in die Hände einer Fachfirma.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "de",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Badsanierung Schritt für Schritt: die Reihenfolge der Gewerke",
+  inLanguage: "de",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Aroundhome: Kosten für Badsanierung und neue Badezimmer (aktualisiert 18.02.2026)",
+    url: "https://www.aroundhome.de/badezimmer/preise-kosten/",
+  },
+  {
+    label: "Bausparkasse Schwäbisch Hall: Badsanierung – Kosten (BKI-Preise, aktualisiert 04.09.2025)",
+    url: "https://www.schwaebisch-hall.de/kosten-bauen-sanieren/kosten-sanieren-renovieren/badsanierung-kosten.html",
+  },
+  {
+    label: "my-home.de: Badezimmer-Sanierung (Stand 2026)",
+    url: "https://my-home.de/immobilien-lexikon/badezimmer-sanierung/",
+  },
+  {
+    label: "kreditimmo.de: Hauskauf und Sanierung – Kosten, Puffer, Förderung (Stand Juni 2026)",
+    url: "https://kreditimmo.de/blog/hauskauf-sanierung-kosten-puffer-foerderung",
+  },
+  {
+    label: "§ 35a EStG: Steuerermäßigung für Handwerkerleistungen",
+    url: "https://www.gesetze-im-internet.de/estg/__35a.html",
+  },
+  {
+    label: "§ 40 SGB XI: Pflegehilfsmittel und wohnumfeldverbessernde Maßnahmen",
+    url: "https://www.gesetze-im-internet.de/sgb_11/__40.html",
+  },
+  {
+    label: "§ 12 AVBWasserV: Kundenanlage",
+    url: "https://www.gesetze-im-internet.de/avbwasserv/__12.html",
+  },
+  {
+    label: "§ 13 NAV: Elektrische Anlage",
+    url: "https://www.gesetze-im-internet.de/nav/__13.html",
+  },
+  {
+    label: "Verbraucherzentrale: Asbest – gefährlich und immer noch aktuell (Stand 01.12.2026)",
+    url: "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/wohnen/asbest-gefaehrlich-und-immer-noch-aktuell-48383",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="de"
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["Badsanierung Kosten", "Bad renovieren Kosten"]}
+  breadcrumbs={[
+    { name: "Startseite", path: "/de/" },
+    { name: "Badsanierung Kosten", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Brotkrümelnavigation" class="hs-soft mb-10 md:mb-16">
+        <a href="/de/" class="hover:underline">Startseite</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Badsanierung Kosten</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Badsanierung Kosten: Preise pro m², Rechner und Ablauf
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Von Robert Jensen · <time datetime={published}>13. Dezember 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Eine Badsanierung kostet 2026 meist 1.200 bis 3.500 € pro m², für ein 6-m²-Bad also etwa 7.200 bis 21.000 €.
+          Vom Rückbau bis zum fertigen Bad vergehen mit Trockenzeiten acht bis zwölf Wochen.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Das Bad ist der kleinste Raum im Haus und trotzdem oft die teuerste Renovierung pro Quadratmeter. Auf wenigen
+          Quadratmetern arbeiten Installateur, Elektriker, Estrichleger und Fliesenleger nacheinander, und rund 60 % der
+          Kosten sind Arbeitslohn. Dieser Ratgeber zeigt, womit du pro m² rechnen musst, was ein Bad deiner Größe kostet,
+          in welcher Reihenfolge die Gewerke kommen und welche Regeln und Zuschüsse es gibt.
+        </p>
+
+        <h2 id="kosten-pro-qm">Badsanierung Kosten pro m²</h2>
+        <p>
+          Das Vergleichsportal Aroundhome nennt für ein neues Bad inklusive Handwerkerkosten im Schnitt
+          <strong>1.200 € pro m²</strong> bei Standardausstattung, <strong>2.000 € pro m²</strong> bei gehobener und etwa
+          <strong>3.500 € pro m²</strong> bei Luxusausstattung (Stand Februar 2026).
+        </p>
+        <p>
+          Die Bausparkasse Schwäbisch Hall rechnet mit Preisen des Baukosteninformationszentrums Deutscher
+          Architektenkammern (BKI) und kommt im Schnitt auf <strong>900 bis 3.500 € pro m²</strong>. Macht ein Fachbetrieb
+          den kompletten Umbau aus einer Hand, setzt sie
+          <strong>rund 3.000 bis 5.000 € pro m²</strong> an. Für Demontage und Entsorgung allein nennt sie im Schnitt
+          350 € pro m².
+        </p>
+
+        <h2 id="kosten-nach-groesse">Was kostet ein Bad mit 4, 6, 8 oder 10 m²?</h2>
+        <p>Aroundhome rechnet seine Spanne auf typische Badgrößen hoch, inklusive Handwerkerkosten:</p>
+        <div class="not-prose my-8 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-base">
+            <thead>
+              <tr class="border-b-2 border-current">
+                <th scope="col" class="py-2 pr-6 font-semibold">Badgröße</th>
+                <th scope="col" class="py-2 font-semibold">Gesamtkosten</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sizes.map((s) => (
+                <tr class="border-b border-current/20">
+                  <td class="py-2 pr-6">{s.m2} m²</td>
+                  <td class="py-2 tabular-nums">{s.range}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Die Tabelle rechnet Fläche mal Preis. Abbruch, Leitungen, Abdichtung und Anschlüsse fallen aber auch in einem
+          4-m²-Bad an, deshalb liegt ein kleines Bad eher am oberen Ende der Spanne. Nimm die Tabelle als Rahmen, um ein
+          Angebot einzuordnen, nicht als Festpreis.
+        </p>
+
+        <h2 id="rechner">Rechner: Was kostet deine Badsanierung?</h2>
+        <p>
+          Trag die Grundfläche deines Bads ein. Der Rechner startet mit der Spanne von Aroundhome (1.200 bis 3.500 € pro
+          m²) und 15 % Puffer. Lässt du alles von einem Fachbetrieb aus einer Hand machen, setz 3.000 und 5.000 € ein.
+        </p>
+      </div>
+
+      <ToolEmbed
+        tool="cost"
+        lang="de"
+        currency="EUR"
+        values={{ area: 6, priceLow: 1200, priceHigh: 3500, contingencyPct: 15 }}
+      />
+
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <h2 id="kostentreiber">Was den Preis nach oben treibt</h2>
+        <ul>
+          <li><strong>Neue Leitungen und ein verlegter Grundriss.</strong> Bleiben WC, Dusche und Waschtisch an ihrem Platz, ist das am günstigsten. Wandert der Abfluss, wird es schnell teurer.</li>
+          <li><strong>Der Estrich.</strong> Muss er nur ausgeglichen oder ausgebessert werden, nennt Aroundhome 20 bis 50 € pro m² extra. Ein ganz neuer Estrich mit Gefälle ist deutlich mehr Arbeit.</li>
+          <li><strong>Fliesen.</strong> Nach den BKI-Preisen, die Schwäbisch Hall nennt, kosten Fliesen etwa 135 € pro m² in einfacher, 185 € in mittlerer und 235 € in hoher Qualität (netto, Material und Arbeit).</li>
+          <li><strong>Sanitärobjekte.</strong> Ein wandhängendes WC liegt nach BKI bei etwa 1.195 € pro Stück, eine Badewanne 170 × 80 cm bei etwa 2.045 € (netto).</li>
+          <li><strong>Was hinter den Fliesen steckt.</strong> Alte Leitungen, feuchte Wände oder Asbest im Kleber zeigen sich oft erst beim Abbruch.</li>
+        </ul>
+        <p>
+          Schwäbisch Hall rechnet mit 45 bis 70 € pro Handwerkerstunde. Weil der Arbeitslohn rund 60 % der Kosten
+          ausmacht, spart Eigenleistung beim Rückbau und Streichen echtes Geld, bei Leitungen und Abdichtung aber nicht.
+        </p>
+        <p>
+          <strong>Plan einen Puffer ein.</strong> Für Bestandsimmobilien empfiehlt das Finanzierungsportal kreditimmo.de
+          10 bis 20 % zusätzlich zum geplanten Budget. Bei einem Bad für 15.000 € sind das 1.500 bis 3.000 €. Den Puffer
+          für das ganze Projekt kannst du mit dem
+          <a href="/tools/budget-contingency-calculator/" hreflang="en">Budgetrechner</a> (auf Englisch, rechnet aber mit
+          Euro) durchspielen.
+        </p>
+
+        <h2 id="dauer">Wie lange dauert eine Badsanierung?</h2>
+        <p>
+          Laut my-home.de liegt die reine Bauzeit meist bei drei bis sechs Wochen. Dazu kommen Trockenzeiten für Estrich und
+          Abdichtung von vier bis sechs Wochen. Vom Rückbau bis zum fertigen Bad solltest du also mit acht bis zwölf
+          Wochen rechnen. Planung, Angebote und Lieferzeiten für Fliesen und Sanitärobjekte kommen davor.
+        </p>
+        <p>
+          Bestell Fliesen, Duschwand und Waschtisch, bevor der Rückbau beginnt. Eine Fliese mit langer Lieferzeit hält
+          sonst alle Gewerke auf, die nach dem Fliesenleger kommen.
+        </p>
+
+        <h2 id="ablauf">Ablauf: Welches Gewerk kommt wann?</h2>
+        <p>
+          Die Reihenfolge ist bei fast jeder Badsanierung gleich. Sprich sie vorher mit allen Betrieben ab, damit jeder
+          weiß, auf wen er wartet.
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Fotografiere Leitungen, Ablauf, Kabel und Abdichtung, bevor sie hinter Fliesen verschwinden. Nach my-home.de kann
+          bei fehlender oder unsachgemäßer Abdichtung der Versicherungsschutz im Schadensfall entfallen. Die Fotos sind
+          dann dein Nachweis.
+        </p>
+
+        <h2 id="regeln">Regeln: Was du selbst machen darfst</h2>
+        <ul>
+          <li><strong>Wasser und Abwasser:</strong> Neue Leitungen am Trinkwassernetz dürfen nur der Wasserversorger oder ein Installationsbetrieb aus seinem Installateurverzeichnis legen (§ 12 AVBWasserV).</li>
+          <li><strong>Strom:</strong> Arbeiten an der elektrischen Anlage darf außer dem Netzbetreiber nur ein Betrieb machen, der in einem Installateurverzeichnis eingetragen ist (§ 13 NAV).</li>
+          <li><strong>Abdichtung:</strong> Nassbereiche werden nach DIN 18534 abgedichtet.</li>
+          <li><strong>Asbest:</strong> Seit dem 31. Oktober 1993 ist Asbest in Deutschland verboten. In älteren Gebäuden können Fliesenkleber, Putz und Spachtelmasse Asbest enthalten. Die Verbraucherzentrale rät, vor der Renovierung eine Asbesterkundung mit dem Auftragnehmer abzustimmen. Fliesen auf asbesthaltigem Kleber schlägt eine Fachfirma ab, nicht du.</li>
+          <li><strong>Rückbau, Malern, Fliesen:</strong> Das darfst du selbst. Für deine eigenen Fehler haftet aber keine Versicherung eines Betriebs.</li>
+        </ul>
+        <p>
+          In einer Mietwohnung oder Eigentumswohnung sprich vorher mit dem Vermieter oder der Hausverwaltung. Leitungen und
+          Abdichtung betreffen oft auch die Nachbarn.
+        </p>
+
+        <h2 id="steuer-foerderung">Steuer und Zuschüsse</h2>
+        <p>
+          <strong>Handwerkerleistungen (§ 35a EStG):</strong> 20 % der Arbeitskosten gehen direkt von der Einkommensteuer
+          ab, höchstens 1.200 € im Jahr. Material zählt nicht. Voraussetzung sind eine Rechnung und eine Überweisung auf
+          das Konto des Betriebs, keine Barzahlung. Bitte die Betriebe, Arbeitslohn und Material auf der Rechnung getrennt
+          auszuweisen. Für Maßnahmen, die mit einem zinsverbilligten Kredit oder einem steuerfreien Zuschuss gefördert
+          werden, gibt es die Ermäßigung nicht.
+        </p>
+        <p>
+          <strong>Pflegekasse:</strong> Bei einem Pflegegrad zahlt sie für wohnumfeldverbessernde Maßnahmen, etwa eine
+          bodengleiche Dusche, bis zu 4.180 € je Maßnahme (§ 40 Abs. 4 SGB XI).
+        </p>
+        <p>
+          <strong>KfW:</strong> Für einen barrierereduzierenden Umbau gibt es den KfW-Kredit 159, bis zu 50.000 € je
+          Wohneinheit. Der Antrag muss vor Beginn der Arbeiten gestellt werden, und ein Fachunternehmen muss den Einbau
+          machen.
+        </p>
+
+        <h2 id="im-blick">Budget, Aufgaben und Fotos im Blick behalten</h2>
+        <p>
+          Ein Bad hat viele kleine Posten: Fliesen nach Quadratmeter, Kleber, Fugenmörtel, Armaturen und eine Rechnung pro
+          Gewerk. Schreib jede Ausgabe am selben Tag auf, dann weißt du immer, wie viel vom Budget noch übrig ist. Für die
+          Wände rechnet der <a href="/de/rechner/wandfarbe-rechner/">Wandfarbe-Rechner</a> aus, wie viel Farbe du brauchst,
+          und wenn das Bad einen Vorraum mit Vinyl oder Laminat hat, hilft der
+          <a href="/de/rechner/bodenbelag-rechner/">Bodenbelag-Rechner</a>. Die Fliesenmenge rechnet der
+          <a href="/tools/tile-calculator/" hreflang="en">Fliesenrechner</a> (auf Englisch) aus.
+        </p>
+        <p>
+          Dafür haben wir Home Stories gebaut. So richtest du
+          <a href="/de/use-cases/bathroom-remodel/">eine Badsanierung in Home Stories</a> ein, mit Budget, Aufgaben in der
+          richtigen Reihenfolge und Fotos von allem, was hinter den Fliesen verschwindet. Planst du auch die Küche, lies
+          <a href="/de/kueche-renovieren-kosten/">Küche renovieren: Kosten</a>.
+        </p>
+
+        <h2 id="quellen">Quellen</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Häufige Fragen" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Plan die Badsanierung auf dem iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories ist kostenlos für iPhone und iPad. Budget, Aufgaben, Fotos, Notizen und Dokumente liegen in einem
+          Projekt, auf deinem eigenen Gerät. Pro ist ein optionaler Einmalkauf.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="de-guide-footer"
+          data-umami-event-slug="badsanierung-kosten"
+          data-umami-event-lang="de"
+        >
+          Home Stories kostenlos im App Store laden
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>
