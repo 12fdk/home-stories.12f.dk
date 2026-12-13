@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import { isPublished } from "../../utils/posts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { guides } from "../../data/guides";
+import { costGuides } from "../../data/costGuides";
 import { SITE_CAMPAIGN, appStoreUrl } from "../../utils/appStoreLink.mjs";
 
 export async function getStaticPaths() {
@@ -144,6 +145,13 @@ const itemListSchema = {
         <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
           {
             siblings.map((item) => (
+              <li class="m-0">
+                <a href={`/guides/${item.slug}/`} class="hs-link">{item.h1}</a>
+              </li>
+            ))
+          }
+          {
+            costGuides.map((item) => (
               <li class="m-0">
                 <a href={`/guides/${item.slug}/`} class="hs-link">{item.h1}</a>
               </li>

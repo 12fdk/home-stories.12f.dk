@@ -45,6 +45,9 @@ export interface UseCase {
   publishDate?: string;
   /** App Store custom product page id, sent as `ppid`. See docs/custom-product-pages.md. */
   cppId?: string;
+  /** The cost guide for this room, linked under the intro. The cost query
+   *  belongs to the guide; this page stays on the app (#198). */
+  guide?: { href: string; text: string };
 }
 
 const baseUseCases: UseCase[] = [
@@ -86,6 +89,10 @@ const baseUseCases: UseCase[] = [
       "kitchen-renovation-timeline",
       "how-to-budget-a-home-renovation",
     ],
+    guide: {
+      href: "/guides/kitchen-remodel-cost/",
+      text: "What does a kitchen remodel cost? US prices per square foot, with a calculator",
+    },
   },
   {
     slug: "bathroom-remodel",
@@ -125,6 +132,10 @@ const baseUseCases: UseCase[] = [
       "bathroom-renovation-sequence",
       "what-to-track-during-a-renovation",
     ],
+    guide: {
+      href: "/guides/bathroom-remodel-cost/",
+      text: "What does a bathroom remodel cost? US prices per square foot, with a calculator",
+    },
   },
   {
     slug: "loft-conversion",
