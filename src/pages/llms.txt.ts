@@ -10,6 +10,13 @@ import { comparisons } from "../data/comparisons";
 import { localizedUseCases, useCaseHref, useCaseHubHref, useCaseLocaleCodes } from "../i18n/useCases";
 import preamble from "../data/llms-preamble.md?raw";
 
+// Native cost guides per language (#192): every src/data/localGuides/<lang>.ts
+// exports arrays of { path, metaTitle, metaDescription }.
+type GuideEntry = { path: string; metaTitle: string; metaDescription: string };
+const localGuides: GuideEntry[] = Object.values(
+  import.meta.glob<Record<string, unknown>>("../data/localGuides/*.ts", { eager: true }),
+).flatMap((mod) => Object.values(mod).filter(Array.isArray).flat() as GuideEntry[]);
+
 const SITE = "https://home-stories.12f.dk";
 
 /**
@@ -74,10 +81,9 @@ export const GET: APIRoute = async () => {
       ...localizedUseCases(code).map((u) => `- [${u.label}](${SITE}${useCaseHref(code, u.slug)}): ${u.metaDescription}`),
     ]),
     "",
-    "#### Cost guides in de (#197)",
+    `### Local cost guides (${localGuides.length})`,
     "",
-    `- [Badsanierung Kosten 2026: Preise pro m², Rechner und Ablauf](${SITE}/de/badsanierung-kosten/): Bathroom renovation cost in Germany per m² and by size, with a calculator, the order of trades, rules and grants.`,
-    `- [Küche renovieren: Kosten 2026, Rechner und Ablauf](${SITE}/de/kueche-renovieren-kosten/): Kitchen renovation cost in Germany: fronts, worktop, new fitted kitchen, room cost per m², with a calculator.`,
+    ...localGuides.map((g) => `- [${g.metaTitle}](${SITE}${g.path}): ${g.metaDescription}`),
     "",
     `### Features (${features.length})`,
     "",
