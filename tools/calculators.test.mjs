@@ -11,6 +11,10 @@ import {
   toMetric,
   fromMetric,
   round,
+  cost,
+  parseLocaleNumber,
+  formatNumber,
+  formatMoney,
 } from "../src/utils/calculators.mjs";
 
 const close = (actual, expected, eps = 1e-6) =>
@@ -114,4 +118,76 @@ test("unit conversion round-trips", () => {
 test("round removes float noise", () => {
   assert.equal(round(0.1 + 0.2, 2), 0.3);
   assert.equal(round(1.005, 2), 1.01);
+});
+
+test("cost: area × price range plus contingency (#194)", () => {
+  const r = cost({ area: 6, priceLow: 1000, priceHigh: 1500, contingencyPct: 20 });
+  assert.equal(r.baseLow, 6000);
+  assert.equal(r.baseHigh, 9000);
+  assert.equal(r.contingencyLow, 1200);
+  assert.equal(r.contingencyHigh, 1800);
+  assert.equal(r.totalLow, 7200);
+  assert.equal(r.totalHigh, 10800);
+});
+
+test("cost sorts a swapped range and rejects bad input", () => {
+  const r = cost({ area: 2, priceLow: 300, priceHigh: 100, contingencyPct: 0 });
+  assert.equal(r.baseLow, 200);
+  assert.equal(r.baseHigh, 600);
+  assert.equal(cost({ area: -1, priceLow: 1, priceHigh: 2, contingencyPct: 10 }), null);
+  assert.equal(cost({ area: 1, priceLow: NaN, priceHigh: 2, contingencyPct: 10 }), null);
+});
+
+test("a price per sq ft converts to a price per m²", () => {
+  // $100 per sq ft is about $1,076 per m²
+  close(toMetric(100, "price", "imperial"), 1076.39, 0.01);
+  close(fromMetric(toMetric(100, "price", "imperial"), "price", "imperial"), 100);
+  // so a room costs the same in both systems
+  const sqft = 64.58;
+  const r = cost({
+    area: toMetric(sqft, "area", "imperial"),
+    priceLow: toMetric(100, "price", "imperial"),
+    priceHigh: toMetric(100, "price", "imperial"),
+    contingencyPct: 0,
+  });
+  close(r.baseLow, sqft * 100);
+});
+
+test("parseLocaleNumber reads comma and dot decimals (#194)", () => {
+  assert.equal(parseLocaleNumber("2,5", ","), 2.5);
+  assert.equal(parseLocaleNumber("2.5", ","), 2.5);
+  assert.equal(parseLocaleNumber("1.500", ","), 1500);
+  assert.equal(parseLocaleNumber("12.000,50", ","), 12000.5);
+  assert.equal(parseLocaleNumber("12 000", ","), 12000);
+  assert.equal(parseLocaleNumber("12 000", ","), 12000);
+  assert.equal(parseLocaleNumber("1,500", "."), 1500);
+  assert.equal(parseLocaleNumber("1.5", "."), 1.5);
+  assert.equal(parseLocaleNumber("2,22", "."), 2.22);
+  assert.equal(parseLocaleNumber("1,234.5", "."), 1234.5);
+  assert.equal(parseLocaleNumber("0", ","), 0);
+  assert.equal(parseLocaleNumber("-3", ","), -3);
+  assert.ok(Number.isNaN(parseLocaleNumber("", ",")));
+  assert.ok(Number.isNaN(parseLocaleNumber("abc", ".")));
+  assert.ok(Number.isNaN(parseLocaleNumber("1.5.5", ",")));
+});
+
+// Intl puts a no-break space (U+00A0 or U+202F) before "€"; compare with plain spaces.
+const plain = (s) => s.replace(/[\u00a0\u202f]/g, " ");
+
+test("formatMoney groups 4-digit amounts in every language (#192)", () => {
+  assert.equal(plain(formatMoney(4000, "it-IT", "EUR")), "4.000 €");
+  assert.equal(plain(formatMoney(4000, "de-DE", "EUR")), "4.000 €");
+  assert.equal(plain(formatMoney(4000, "nl-NL", "EUR")), "€ 4.000");
+  assert.equal(plain(formatMoney(4000, "da-DK", "DKK")), "4.000 kr.");
+  assert.equal(plain(formatMoney(4000, "en-US", "USD")), "$4,000");
+  assert.equal(plain(formatMoney(12500.4, "it-IT", "EUR")), "12.500 €");
+  assert.equal(plain(formatMoney(950, "it-IT", "EUR")), "950 €");
+});
+
+test("formatNumber groups 4-digit numbers and keeps the decimals (#192)", () => {
+  assert.equal(formatNumber(1234.5, "it-IT"), "1.234,5");
+  assert.equal(formatNumber(1234.5, "de-DE"), "1.234,5");
+  assert.equal(formatNumber(1234.5, "en-US"), "1,234.5");
+  assert.equal(formatNumber(12.345, "nl-NL"), "12,35");
+  assert.equal(formatNumber(7, "it-IT", 0), "7");
 });

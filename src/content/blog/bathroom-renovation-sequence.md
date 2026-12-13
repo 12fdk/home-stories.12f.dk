@@ -48,7 +48,7 @@ The sequence is well-known: tear everything out, run the new infrastructure, sea
 
 Before you swing a hammer, order the long-lead items. The shower enclosure, custom mirrors, specialty tile, or a specific vanity — the things that take weeks to arrive need to be on order before demolition starts.
 
-If you've specified a tile that takes twelve weeks to arrive, order it the day you sign the contract. Also confirm your permits are sorted if your local rules require them.
+If you've specified a tile that takes twelve weeks to arrive, order it the day you sign the contract. The [tile calculator](/tools/tile-calculator/) gives the number of boxes, with a waste allowance, so the whole order comes from one batch. Also confirm your permits are sorted if your local rules require them.
 
 ### Phase 2: Demolition and disposal
 
@@ -134,7 +134,7 @@ The sequence isn't complicated. What makes bathroom renovations hard is keeping 
 
 A simple task list organized by phase helps. You can't order the vanity until week one. You can't grout tile until it's all set. You can't install the toilet until the floor is tiled. A task list that reflects the actual sequence keeps you from booking the next phase before the last one is done.
 
-Budget tracking helps too. You have a number in your head for the project, and somewhere along the way, you need to know: how much have we spent, how much is committed (on order but not yet installed), and how much is left? A simple budget tracker — whether it's a spreadsheet or a purpose-built tool — lets you see whether you're still inside your spread. [How to budget a home renovation](/blog/how-to-budget-a-home-renovation/) has a fuller breakdown of where money goes and how to plan it out.
+Budget tracking helps too. You have a number in your head for the project, and somewhere along the way, you need to know: how much have we spent, how much is committed (on order but not yet installed), and how much is left? A simple budget tracker — whether it's a spreadsheet or a purpose-built tool — lets you see whether you're still inside your spread. [How to budget a home renovation](/blog/how-to-budget-a-home-renovation/) has a fuller breakdown of where money goes and how to plan it out. For the price of the whole job, see [what a bathroom remodel costs](/guides/bathroom-remodel-cost/).
 
 Home Stories is built for this kind of thing. It lets you break a renovation into phases, keep tasks, and track a running total as you log payments. It's free on iPhone and iPad, works offline, and Pro adds a PDF report so you can share progress with contractors or keep a record. But you can absolutely do this with a notebook or a spreadsheet. The system matters more than the tool.
 

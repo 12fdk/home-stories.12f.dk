@@ -1,0 +1,361 @@
+---
+// Nederlandse gids: keuken renoveren of vervangen, met kosten (#196, part of
+// #192). Written for "keuken renoveren kosten" and "nieuwe keuken kosten"
+// (Google NL autocomplete, Dec 2026). In Dutch "keuken renoveren" often means
+// keeping the cabinets and replacing fronts and worktop, so the page prices
+// both routes. Every figure has a source in the "Bronnen" list; check them
+// again before changing a number. The calculator's starting prices are
+// BouwCtrl's € 500-1.500 per m² for a kitchen renovation, incl. btw.
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
+
+const guide = costGuidePage("kitchen", "nl");
+const path = guide.path;
+const url = new URL(path, Astro.site).href;
+const title = guide.title;
+const description = guide.description;
+const published = "2026-12-13";
+const image = "/stock/06.webp";
+const imageAlt = "Een keuken met nieuwe witte kasten en een stenen werkblad, de vloer nog niet af";
+const ctaUrl = appStoreUrl("nl-guide-keuken", { storefront: "nl" });
+
+// Starting values for the calculator: a 10 m² keuken, € 500-1.500 per m²
+// (BouwCtrl, incl. btw), 15 % buffer (IkbenBint: 10-15 %).
+const calc = { area: 10, priceLow: 500, priceHigh: 1500, contingencyPct: 15 };
+
+const steps = [
+  {
+    name: "Kiezen, inmeten en bestellen",
+    text: "Kies de keuken, laat de ruimte inmeten en spreek de levertijd af. Bepaal nu waar spoelbak, vaatwasser en kookplaat komen, want daar hangen de leidingen en de groepen van af.",
+  },
+  {
+    name: "Oude keuken eruit",
+    text: "De oude kasten, het blad en de apparatuur worden gedemonteerd en afgevoerd. Is het huis van voor 1994, laat dan eerst controleren of er asbest zit in wat er gesloopt wordt.",
+  },
+  {
+    name: "Leidingwerk en elektra",
+    text: "De loodgieter legt water en afvoer op de nieuwe plek, de elektricien de groepen en aansluitingen voor de apparatuur. Kies je inductie, laat de elektricien dan nakijken of de meterkast dat aankan.",
+  },
+  {
+    name: "Muren, vloer en plafond",
+    text: "Stucwerk, een nieuwe vloer en schilderwerk gebeuren voordat de kasten erin gaan. Dan hoeft er niet om de keuken heen gewerkt te worden.",
+  },
+  {
+    name: "Kasten plaatsen",
+    text: "De monteur zet de onderkasten waterpas en hangt de bovenkasten op.",
+  },
+  {
+    name: "Werkblad inmeten en plaatsen",
+    text: "Een stenen of composiet werkblad wordt vaak pas ingemeten als de kasten staan, en daarna op maat gemaakt. Reken die tussentijd mee.",
+  },
+  {
+    name: "Achterwand en aansluiten",
+    text: "De achterwand gaat erop, de apparatuur wordt ingebouwd, de kraan en de spoelbak worden aangesloten.",
+  },
+  {
+    name: "Afmonteren en opleveren",
+    text: "Plinten, kitwerk en de laatste deurtjes. Loop alles na met de keukenleverancier en schrijf op wat nog niet klopt.",
+  },
+];
+
+const faq = [
+  {
+    question: "Wat kost een nieuwe keuken in 2026?",
+    answer:
+      "Homedeal noemt gemiddeld € 7.000 tot € 15.000 inclusief montage en apparatuur, vanaf € 5.000 voor een eenvoudige keuken en € 20.000 tot € 25.000 of meer voor maatwerk. Verbouwstart komt voor een standaardkeuken van 4 tot 5 meter op € 18.500 tot € 24.000, maar telt daar ook de sloop en het afwerken van de ruimte bij.",
+  },
+  {
+    question: "Wat kost het om een keuken te renoveren zonder nieuwe kasten?",
+    answer:
+      "Homedeal noemt voor een keukenrenovatie gemiddeld € 1.150 tot € 1.650 inclusief btw en plaatsing, met € 350 voor een kleine opknapbeurt en tot € 3.000 voor een grote keuken. Dat gaat over nieuwe fronten, een nieuw blad of nieuwe apparaten op de bestaande kasten.",
+  },
+  {
+    question: "Wat kost een keuken per strekkende meter?",
+    answer:
+      "Verbouwstart rekent € 2.200 tot € 3.800 per strekkende meter kastenwand voor een budgetkeuken, € 3.700 tot € 6.000 voor een standaardkeuken en € 6.700 tot € 11.000 voor een luxe keuken, inclusief sloop en het afwerken van de ruimte.",
+  },
+  {
+    question: "Wat kost het plaatsen van een keuken?",
+    answer:
+      "Homedeal noemt € 1.000 tot € 2.500 voor het plaatsen inclusief het aansluiten van de apparatuur, plus € 200 tot € 1.000 voor het demonteren van de oude keuken. Moeten water en afvoer naar een andere plek, dan rekent Verbouwstart € 710 tot € 1.050 extra.",
+  },
+  {
+    question: "Hoe lang duurt het om een keuken te vervangen?",
+    answer:
+      "Verbouwstart noemt gemiddeld één tot twee weken voor het werk in huis. De levertijd van de keuken en het inmeten van het werkblad komen daar nog bij.",
+  },
+  {
+    question: "Heb ik een vergunning nodig voor een nieuwe keuken?",
+    answer:
+      "Doe de Vergunningcheck in het Omgevingsloket; daar verwijst de Rijksoverheid naar. Huur je, dan heb je voor een nieuwe keuken altijd toestemming van de verhuurder nodig. Woon je in een appartement, vraag dan bij de VvE na welke regels gelden.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "nl",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Zo vervang je een keuken, stap voor stap",
+  inLanguage: "nl",
+  totalTime: "P2W",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Homedeal: Wat zijn de kosten van een keuken? 2026 prijzen (5 januari 2026)",
+    url: "https://www.homedeal.nl/keukenspecialist/keuken-prijzen/",
+  },
+  {
+    label: "Homedeal: Wat kost een keukenrenovatie? Prijzenoverzicht (26 november 2025)",
+    url: "https://www.homedeal.nl/keukenspecialist/keukenrenovatie-kosten/",
+  },
+  {
+    label: "Verbouwstart: Keuken verbouwen kosten 2026 (prijzen herzien 27 september 2026)",
+    url: "https://www.verbouwstart.nl/verbouwkosten-keuken/",
+  },
+  {
+    label: "BouwCtrl: Wat kost een verbouwing per m²? (bijgewerkt november 2026)",
+    url: "https://bouwctrl.nl/blog/wat-kost-een-verbouwing",
+  },
+  {
+    label: "IkbenBint: Financiële planning voor je verbouwing (5 december 2026)",
+    url: "https://ikbenbint.nl/artikelen/financiele-planning-voor-je-verbouwing",
+  },
+  {
+    label: "Belastingdienst: Btw-tarief werkzaamheden aan woningen",
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/werkzaamheden_aan_woningen/werkzaamheden_aan_woningen",
+  },
+  {
+    label: "Rijksoverheid: Checken of vergunning nodig is voor (ver)bouwen",
+    url: "https://www.rijksoverheid.nl/onderwerpen/bouwregelgeving/checken-of-vergunning-nodig-is-voor-ver-bouwen",
+  },
+  {
+    label: "Rijksoverheid: Mag ik mijn huurwoning verbouwen of renoveren?",
+    url: "https://www.rijksoverheid.nl/onderwerpen/woning-huren/vraag-en-antwoord/mag-ik-mijn-huurwoning-verbouwen-of-renoveren",
+  },
+  {
+    label: "Rijksoverheid: De belangrijkste asbestregels",
+    url: "https://www.rijksoverheid.nl/onderwerpen/asbest/asbestregels",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="nl"
+  alternates={costGuideAlternates(guide.topic)}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["keuken renoveren kosten", "nieuwe keuken kosten", "keuken vervangen"]}
+  breadcrumbs={[
+    { name: "Home", path: "/nl/" },
+    { name: "Keuken renoveren", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Kruimelpad" class="hs-soft mb-10 md:mb-16">
+        <a href="/nl/" class="hover:underline">Home</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Keuken renoveren</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Keuken renoveren of een nieuwe keuken: wat kost het?
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Door Robert Jensen · <time datetime={published}>13 december 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Een keuken opknappen met nieuwe fronten, blad of apparaten kost gemiddeld € 1.150 tot € 1.650. Een nieuwe keuken
+          inclusief montage en apparatuur kost meestal € 7.000 tot € 15.000, en meer als de hele ruimte mee verbouwd wordt.
+        </p>
+      </header>
+
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Met "keuken renoveren" bedoelt de één nieuwe deurtjes op de oude kasten, de ander een complete nieuwe keuken met
+          nieuwe leidingen en een nieuwe vloer. Daartussen zit al snel duizenden euro's verschil. Deze gids zet beide
+          op een rij: wat ze kosten, waar het geld naartoe gaat, in welke volgorde het werk gebeurt en welke regels gelden.
+        </p>
+
+        <h2 id="renoveren-of-vervangen">Renoveren of vervangen?</h2>
+        <p>
+          <strong>Renoveren</strong> betekent dat de kastcorpussen blijven staan. Je vervangt de fronten, het werkblad, de
+          spoelbak of een paar apparaten. Homedeal noemt daarvoor gemiddeld € 1.150 tot € 1.650 inclusief btw en plaatsing,
+          van € 350 voor een kleine keuken tot € 3.000 voor een grote.
+        </p>
+        <p>
+          <strong>Vervangen</strong> betekent dat alles eruit gaat. Dat is de keuze als de kasten zelf versleten zijn, of
+          als de indeling niet meer werkt. Wil je de spoelbak of het fornuis naar een andere muur, dan heb je toch een
+          loodgieter en een elektricien nodig, en dan is een nieuwe keuken vaak de logische stap.
+        </p>
+
+        <h2 id="kosten-renoveren">Wat kost een keuken renoveren?</h2>
+        <p>Homedeal geeft deze prijzen voor de onderdelen van een keukenrenovatie:</p>
+        <ul>
+          <li><strong>Fronten:</strong> per m² € 20 tot € 40 voor melamine, € 40 tot € 70 voor laminaat, € 70 tot € 100 voor acryl en lak, € 100 tot € 150 voor massief hout.</li>
+          <li><strong>Werkblad:</strong> kunststof vanaf € 300 per strekkende meter, natuursteen of composiet gemiddeld € 500 per meter.</li>
+          <li><strong>Apparatuur:</strong> gemiddeld € 500 per apparaat, en gemiddeld € 600 om een kookplaat of oven te vervangen inclusief montage.</li>
+        </ul>
+
+        <h2 id="kosten-nieuwe-keuken">Wat kost een nieuwe keuken?</h2>
+        <p>Hier lopen de prijsgidsen verder uiteen, omdat ze niet hetzelfde meetellen:</p>
+        <ul>
+          <li><strong>Homedeal:</strong> gemiddeld € 7.000 tot € 15.000 inclusief montage en apparatuur. Een eenvoudige keuken kan vanaf € 5.000, maatwerk kost € 20.000 tot € 25.000 of meer.</li>
+          <li><strong>Verbouwstart:</strong> per strekkende meter kastenwand € 2.200 tot € 3.800 voor een budgetkeuken, € 3.700 tot € 6.000 voor een standaardkeuken en € 6.700 tot € 11.000 voor een luxe keuken. Een standaardkeuken van 4 tot 5 meter komt op € 18.500 tot € 24.000. Verbouwstart telt daar de sloop en het afwerken van de ruimte bij: tegels, stucwerk, plafond en schilderwerk.</li>
+          <li><strong>BouwCtrl:</strong> € 500 tot € 1.500 per m² vloer, inclusief btw en arbeid, of vanaf € 5.000 tot meer dan € 25.000.</li>
+        </ul>
+
+        <h3 id="posten">De losse posten</h3>
+        <p>Volgens Homedeal, tenzij anders vermeld:</p>
+        <ul>
+          <li>Inbouwapparatuur: € 2.000 tot € 5.000</li>
+          <li>Werkblad voor 3 meter: € 900 in laminaat, € 1.500 in composiet, € 2.450 in graniet of keramiek</li>
+          <li>Oude keuken demonteren: € 200 tot € 1.000</li>
+          <li>Plaatsen inclusief aansluiten van de apparatuur: € 1.000 tot € 2.500</li>
+          <li>Extra werk aan leidingen, elektra en afwerking: € 1.500 tot € 3.500</li>
+          <li>Water en afvoer naar een andere plek (Verbouwstart): € 710 tot € 1.050</li>
+        </ul>
+
+        <h2 id="rekenhulp">Reken je eigen keuken uit</h2>
+        <p>
+          Keukens worden meestal per strekkende meter verkocht, maar de vloeroppervlakte is een snelle controle of een
+          offerte in de buurt zit. De prijzen staan op € {calc.priceLow.toLocaleString("nl-NL")} tot
+          € {calc.priceHigh.toLocaleString("nl-NL")} per m², de bandbreedte van BouwCtrl inclusief btw. Pas ze aan als je
+          een offerte hebt.
+        </p>
+      </div>
+
+      <ToolEmbed tool="cost" lang="nl" currency="EUR" values={calc} heading="Kostenraming voor je keuken" />
+
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Experts raden aan om 10 tot 15 procent van het hele budget achter de hand te houden voor onvoorziene kosten. Kijk
+          in de offerte ook naar stelposten: bedragen voor werk waarvan de prijs nog niet vaststaat, en die in de praktijk
+          vaak hoger uitvallen. Met de <a href="/tools/budget-contingency-calculator/" hreflang="en">budgetrekenhulp</a>
+          (in het Engels, maar hij werkt met euro's) reken je een buffer uit over je eigen offertes.
+        </p>
+
+        <h2 id="btw">Btw: 21 procent op keuken en montage</h2>
+        <p>
+          Op de keuken, de apparatuur en het plaatsen betaal je 21 procent btw. Het lage tarief van 9 procent geldt volgens
+          de Belastingdienst alleen voor isoleren, schilderen, stukadoren en behangen in een woning die ouder is dan 2 jaar.
+          Laat je de muren stucen of schilderen, vraag dan of dat werk apart op de offerte komt.
+        </p>
+
+        <h2 id="planning">Hoe lang duurt het?</h2>
+        <p>
+          Verbouwstart noemt één tot twee weken voor het werk in huis. Daarvoor komt de levertijd van de keuken, en tijdens
+          het werk de tijd tussen het inmeten en het plaatsen van een stenen werkblad. Die twee bepalen meestal hoe lang je
+          zonder keuken zit. Zet een tijdelijke keuken op met een waterkoker, een magnetron en een plek om af te wassen.
+        </p>
+
+        <h2 id="stappenplan">Stappenplan: wie komt wanneer</h2>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+
+        <h2 id="regels">Vergunning, huur, VvE en asbest</h2>
+        <ul>
+          <li><strong>Vergunning.</strong> Doe de Vergunningcheck in het Omgevingsloket. Daar verwijst de Rijksoverheid naar om te zien of je een vergunning of sloopmelding nodig hebt, bijvoorbeeld als je een muur weghaalt om de keuken open te maken.</li>
+          <li><strong>Huurwoning.</strong> Voor een nieuwe keuken heb je altijd toestemming van de verhuurder nodig.</li>
+          <li><strong>Appartement.</strong> Vraag bij de VvE na welke regels gelden voordat je vakmensen inhuurt.</li>
+          <li><strong>Asbest.</strong> Asbest kan zitten in materialen die voor 1994 zijn gemaakt. Laat het bij een ouder huis onderzoeken voordat er gesloopt wordt, en meld het verwijderen vooraf bij de gemeente.</li>
+        </ul>
+
+        <h2 id="bijhouden">Houd budget, taken en foto's bij</h2>
+        <p>
+          Een keuken heeft meer losse posten dan welke andere verbouwing ook: kasten, blad, apparaten, spoelbak, kraan,
+          verlichting en een factuur van elke vakman. Schrijf elke uitgave op de dag zelf op. Gaat er ook een nieuwe vloer
+          in, reken dan met de <a href="/nl/rekenhulp/vloer-berekenen/">rekenhulp voor laminaat en vloeren</a> uit hoeveel
+          pakken je nodig hebt, en met de <a href="/nl/rekenhulp/verf-berekenen/">rekenhulp voor verf</a> hoeveel liter er
+          op de muren moet.
+        </p>
+        <p>
+          Daar hebben we Home Stories voor gemaakt. Lees
+          <a href="/nl/use-cases/kitchen-renovation/">hoe je een keukenproject opzet in Home Stories</a>, met elk product en
+          zijn prijs, de volgorde van de vakmensen en de foto's van voor en na. Pak je ook de badkamer aan? Lees dan
+          <a href="/nl/badkamer-renoveren/">wat een badkamer renoveren kost</a>.
+        </p>
+
+        <h2 id="bronnen">Bronnen</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Veelgestelde vragen" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Plan je keuken op je iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories is gratis op iPhone en iPad. Budget, taken, foto's, notities en documenten staan in één project, op
+          je eigen toestel. Pro is een optionele eenmalige aankoop.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="nl-guide-footer"
+          data-umami-event-slug="keuken-renoveren"
+          data-umami-event-lang="nl"
+        >
+          Download Home Stories gratis in de App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

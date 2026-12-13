@@ -1,6 +1,8 @@
 ---
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { tools } from "../../data/tools";
+import { localToolLocales, toolHubAlternates } from "../../data/toolsLocal";
+import { getLocale } from "../../i18n/locales";
 
 const path = "/tools/";
 const title = "Free Renovation Calculators: Budget, Paint, Tile";
@@ -42,6 +44,7 @@ const itemListSchema = {
   title={title}
   description={description}
   canonicalPath={path}
+  alternates={toolHubAlternates()}
   extraSchema={[collectionSchema, itemListSchema]}
   breadcrumbs={[
     { name: "Home", path: "/" },
@@ -108,6 +111,22 @@ const itemListSchema = {
     <p class="m-0 mt-16 max-w-[60ch]">
       Planning the money in more detail? Read the <a href="/guides/budgeting-a-renovation/" class="hs-link">renovation
       budgeting guide</a>, or take the <a href="/downloads/" class="hs-link">free budget template</a>.
+    </p>
+
+    <p class="m-0 mt-6 max-w-[60ch]">
+      The flooring and paint calculators are also written for other countries, with metric units and euro prices:
+      {
+        localToolLocales
+          .filter((l) => l.hub)
+          .map((l, i, all) => (
+            <>
+              <a href={l.hub!.path} hreflang={l.lang} lang={l.lang} class="hs-link">
+                {getLocale(l.lang)?.label}
+              </a>
+              {i < all.length - 1 ? ", " : "."}
+            </>
+          ))
+      }
     </p>
   </main>
 </BlogLayout>

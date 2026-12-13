@@ -543,6 +543,12 @@ robert@12f.dk
 
 This website does not use cookies for tracking or advertising purposes.
 
+## Analytics
+
+Visits are counted with Umami, which runs on our own server, sets no cookies and keeps no cross-site identifier. Besides page views it records what happens on a page, so we can tell what is useful: clicks on links and on the App Store buttons, downloads, opened FAQ answers, language changes, the first use of a calculator, how far down a page you scrolled and whether you stayed 30 seconds or two minutes. It records which page, which language and which link, never what you type into a calculator and never anything that identifies you.
+
+To stop your visits being counted, open any page with \`?umami=off\` added to the address (\`?umami=on\` turns counting back on), or use a content blocker.
+
 ## Contact Us
 
 If you have any questions, please contact us at robert@12f.dk

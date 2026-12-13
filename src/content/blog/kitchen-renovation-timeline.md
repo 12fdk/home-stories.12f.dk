@@ -137,7 +137,7 @@ By this point, several sub-trades should be converging:
 
 **Flooring:** If the floor is vinyl, laminate, or engineered wood, it's laid now. If it's tile, it may have started during the backsplash phase. Hardwood is usually laid before the cabinets go in (under-cabinet height), which is why the timeline above has it here rather than earlier. The material decides the schedule here more than anything else — [how long flooring takes to install](/blog/how-long-does-it-take-to-install-flooring/) breaks the difference down by type.
 
-**Paint:** Walls are painted now. The ceiling was painted during the drywall phase, but the walls get their finish coat after the cabinets are installed so you can cut a clean line where the cabinets meet the wall.
+**Paint:** Walls are painted now. The ceiling was painted during the drywall phase, but the walls get their finish coat after the cabinets are installed so you can cut a clean line where the cabinets meet the wall. The [paint calculator](/tools/paint-calculator/) works out the litres or gallons from the wall area, the coats and the coverage on the tin.
 
 **Appliances:** If they arrived, they're staged. If they didn't, they're not. The appliances that matter most right now are the range hood (needs ducting connected), the dishwasher (needs plumbing), and the fridge (needs a dedicated electrical circuit).
 
@@ -206,7 +206,7 @@ There are two things the week-by-week breakdown above never captures, and they m
 
 **The decision fatigue.** By week four, you've made 200 decisions about this kitchen. Cabinet handle style, which outlet to put where, whether the island needs an overhang, what colour grout goes with the tile. Each one seems small. Cumulatively, they exhaust you. The timeline above assumes you've already made all these decisions before week one. That's the right way to plan — but the fatigue is real even if you planned well.
 
-**The budget creep.** This timeline gives you the duration, but the financial timeline is its own animal. Each week that passes with a partially demolished kitchen is money you're spending without getting anything back. The contractors are on site, the permits are paid, the demolition happened. And the cabinet order is paid but the cabinets aren't installed. The budget tracking you set up [before you started](/blog/how-to-budget-a-home-renovation/) is what keeps this from spiralling — but you need to be logging every expense *as it happens* — a phone-first tracker exists for exactly that job.
+**The budget creep.** This timeline gives you the duration, but the financial timeline is its own animal. Each week that passes with a partially demolished kitchen is money you're spending without getting anything back. The contractors are on site, the permits are paid, the demolition happened. And the cabinet order is paid but the cabinets aren't installed. The budget tracking you set up [before you started](/blog/how-to-budget-a-home-renovation/) is what keeps this from spiralling — but you need to be logging every expense *as it happens* — a phone-first tracker exists for exactly that job. For the total itself, see [how much a kitchen remodel costs](/guides/kitchen-remodel-cost/).
 
 ## The timeline at a glance
 

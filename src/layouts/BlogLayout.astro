@@ -285,6 +285,10 @@ const speakableSchema = articleSchema
         }
       })();
     </script>
+    <!-- Every event the data-umami-event attributes can't raise (outbound links,
+         internal links, language, FAQ, scroll depth, engaged time, calculators,
+         404): see the header of public/js/track.js. -->
+    <script is:inline src="/js/track.js" data-store-prop="surface" defer></script>
   </head>
   <body class={`relative ${bodyClass}`}>
     <BlogNavbar client:load config={config} />

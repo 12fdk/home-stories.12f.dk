@@ -89,6 +89,7 @@ function HowItWorks() {
             </div>
             <input
               id={sliderId}
+              data-track-control="how-it-works-slider"
               type="range"
               min={0}
               max={last}
