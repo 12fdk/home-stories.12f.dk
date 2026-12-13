@@ -3,13 +3,15 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { isPublished } from "../../utils/posts";
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import TldrBox from "../../components/blog/TldrBox.astro";
-import InlineCTA from "../../components/blog/InlineCTA.astro";
+import AppCard from "../../components/blog/AppCard.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import RelatedPosts from "../../components/blog/RelatedPosts.astro";
 import AuthorBio from "../../components/blog/AuthorBio.astro";
 import { readingTime } from "../../utils/readingTime";
 import { TOPICS, topicFor } from "../../utils/blogCta.mjs";
 import { guidesForSlug } from "../../data/guides";
+import { useCasesForPost } from "../../data/useCases";
+import { fetchAppStoreData, fetchStorefrontPricing } from "../../utils/appStoreData";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => isPublished(data));
@@ -60,7 +62,18 @@ const siteUrl = Astro.site?.href ?? "https://home-stories.12f.dk";
 // End-of-post copy follows the post's topic instead of one budget sentence on
 // all 31 posts (a roof-timeline post was being sold "spent vs committed").
 // Deliberately different wording from the mid-article card (EDITORIAL_RULES §6).
-const topic = TOPICS[topicFor({ slug: post.slug, keyword: post.data.keyword, tags: post.data.tags })];
+const topicKey = topicFor({ slug: post.slug, keyword: post.data.keyword, tags: post.data.tags });
+const topic = TOPICS[topicKey];
+
+// The app card quotes the live US storefront price (the blog is English and the
+// country-neutral App Store link resolves to the US store by default) and the
+// rating only once it has as many ratings as the homepage schema needs. #150
+const MIN_RATING_COUNT = 5;
+const [pricing, storeData] = await Promise.all([fetchStorefrontPricing("us"), fetchAppStoreData()]);
+const rating =
+  storeData && storeData.userRatingCount >= MIN_RATING_COUNT && storeData.averageUserRating > 0
+    ? { value: storeData.averageUserRating, count: storeData.userRatingCount }
+    : null;
 
 // Explicit relatedSlugs win. The fallback used to take the first three posts in the
 // collection, which is arbitrary — it linked a roof-timeline post to whatever happened
@@ -70,6 +83,8 @@ const byTag = (a: (typeof allPosts)[number]) =>
   a.data.tags.filter((t) => post.data.tags.includes(t)).length;
 
 const topicGuides = guidesForSlug(post.slug);
+// Use-case pages that cite this post, linked back from it (#158).
+const postUseCases = useCasesForPost(post.slug);
 
 const related = (
   post.data.relatedSlugs.length > 0
@@ -181,7 +196,7 @@ const articleSchema = {
     </header>
 
     {post.data.cover && (
-      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
         <img
           src={post.data.cover}
           alt={post.data.coverAlt ?? ""}
@@ -202,17 +217,33 @@ const articleSchema = {
       <Content />
     </div>
 
-    <InlineCTA
-      heading="Ready to put this into practice?"
-      body={topic.end}
-      buttonText="Get Home Stories — Free on the App Store"
+    <AppCard
       slug={post.slug}
+      topic={topicKey}
+      body={topic.end}
+      proPrice={pricing?.proPrice}
+      rating={rating}
       {...transitional}
     />
 
     <FaqSection items={post.data.faq} />
 
     <AuthorBio name={post.data.author} />
+
+    {
+      postUseCases.length > 0 && (
+        <section class="not-prose mt-16" aria-labelledby="use-cases">
+          <h2 id="use-cases" class="mb-4 text-2xl font-bold sm:text-3xl">Use Home Stories for this</h2>
+          <ul class="m-0 list-none space-y-2.5 p-0">
+            {postUseCases.map((useCase) => (
+              <li class="m-0">
+                <a href={`/use-cases/${useCase.slug}/`} class="hs-link">{useCase.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
     <RelatedPosts posts={related} />
     </div>
@@ -252,6 +283,7 @@ const articleSchema = {
       // stamped after that, so a delegated binding would silently miss them.
       document.querySelectorAll('a[href*="apps.apple.com/app/id"]').forEach((link) => {
         if (link.hasAttribute("data-umami-event")) return; // a CTA card/box — already counted
+        link.setAttribute("data-track-bound", ""); // counted here, not again by /js/track.js
         link.addEventListener("click", () => {
           if (window.umami && typeof window.umami.track === "function") {
             window.umami.track("appstore-click", {
@@ -259,6 +291,8 @@ const articleSchema = {
               slug,
               path: location.pathname,
               "page-type": "blog-post",
+              lang: (document.documentElement.lang || "en").toLowerCase(),
+              page: location.pathname,
             });
           }
         });
@@ -270,10 +304,17 @@ const articleSchema = {
       // file. Untracked, they would be invisible. #119
       document.querySelectorAll('a[href^="/downloads/"]').forEach((link) => {
         if (link.hasAttribute("data-umami-event")) return; // the transitional CTA
+        link.setAttribute("data-track-bound", ""); // counted here, not again by /js/track.js
         link.addEventListener("click", () => {
           if (window.umami && typeof window.umami.track === "function") {
             const file = link.getAttribute("href").split("/").pop();
-            window.umami.track("download", { surface: "blog-prose", file, slug });
+            window.umami.track("download", {
+              surface: "blog-prose",
+              file,
+              slug,
+              lang: (document.documentElement.lang || "en").toLowerCase(),
+              page: location.pathname,
+            });
           }
         });
       });

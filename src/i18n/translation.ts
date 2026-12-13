@@ -1,5 +1,7 @@
 import type { TemplateConfig, UiStrings } from "../utils/configType";
 import { localeHref, homepageAlternates, DEFAULT_LOCALE } from "./locales";
+import { useCaseHubHref, useCaseLocaleCodes } from "./useCases";
+import { localToolLocale } from "../data/toolsLocal";
 
 /**
  * The full set of translatable strings for the homepage, in one flat shape.
@@ -168,7 +170,17 @@ function localizeHref(href: string, code: string): string {
   if (code === DEFAULT_LOCALE) return href;
   if (href === "/") return localeHref(code);
   if (href.startsWith("/#")) return `/${code}${href}`;
+  // The use-case hub exists in some locales (#164).
+  if (href === useCaseHubHref(DEFAULT_LOCALE) && useCaseLocaleCodes().includes(code)) return useCaseHubHref(code);
+  // So does the calculator hub (#194): /de/rechner/, /it/calcolatori/, /nl/rekenhulp/.
+  const toolHub = toolHubOf(code);
+  if (href === "/tools/" && toolHub) return toolHub.path;
   return href;
+}
+
+function toolHubOf(code: string): { path: string; title: string } | undefined {
+  const locale = localToolLocale(code as never);
+  return locale?.hub && locale.page ? { path: locale.hub.path, title: locale.page.hub } : undefined;
 }
 
 /**
@@ -204,7 +216,8 @@ export function applyTranslation(
     footer: {
       ...base.footer,
       links: base.footer.links.map((l, i) => ({
-        title: t.nav?.links?.[i] ?? l.title,
+        // The calculator link has no nav twin; a locale with its own hub names it.
+        title: (l.href === "/tools/" ? toolHubOf(code)?.title : undefined) ?? t.nav?.links?.[i] ?? l.title,
         href: localizeHref(l.href, code),
       })),
     },

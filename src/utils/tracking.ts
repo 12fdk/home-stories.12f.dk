@@ -18,6 +18,11 @@
  * stamped at click time by the layout — so the shared chrome (navbar, sticky,
  * app-banner) can be split blog vs. homepage without a separate surface name.
  */
+// Everything that is not an App Store click or a download (outbound and
+// internal links, language switches, FAQ opens, calculators, scroll depth,
+// engaged time, 404s), and the `lang` and `page` properties stamped onto these
+// two events at click time, comes from public/js/track.js — a copy of the same
+// file provaro.12f.dk runs, so the events compare across sites.
 export const APP_STORE_CLICK_EVENT = "appstore-click";
 
 export type AppStoreSurface =
@@ -33,8 +38,10 @@ export type AppStoreSurface =
   | "404"
   /** Mid-article card on a blog post (rehype-inline-cta). Carries `slug`. */
   | "blog-inline"
-  /** The "Ready to put this into practice?" box at the end of a post. */
+  /** The app card at the end of a post (components/blog/AppCard.astro). Carries `slug`. #150 */
   | "blog-end-cta"
+  /** The phone-only app card after a post's intro (rehype-inline-cta). Carries `slug`. #150 */
+  | "blog-intro-card"
   /** A plain App Store link inside post prose. Carries `slug`. */
   | "blog-prose"
   /** The /app redirect stub, which forwards straight to the store. */
@@ -89,7 +96,10 @@ export type DownloadSurface =
    * itself rather than arriving at it from the bottom of an article, so its
    * rate is the honest read on whether these are wanted.
    */
-  | "downloads-page";
+  | "downloads-page"
+  /** The /templates/ hub and the /templates/<slug>/ pages. Carries `slug`. #163 */
+  | "templates-hub"
+  | "template-page";
 
 /** Attributes to spread onto an `<a download>` that serves a static file. */
 export function downloadClick(

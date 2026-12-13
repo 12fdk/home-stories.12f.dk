@@ -11,7 +11,7 @@
 - **Languages**: 50
 - **Developer**: Robert Jensen (12f, Denmark)
 - **Canonical URL**: https://home-stories.12f.dk
-- **App Store**: https://apps.apple.com/app/id6754754960?ct=llms-home-stories&mt=8
+- **App Store**: https://apps.apple.com/app/id6754754960?ct=llms-home-stories&pt=127521693&mt=8
 - **Contact**: robert@12f.dk
 - **Privacy**: No account and no sign-up. Projects stay on the device unless you turn on iCloud sync or share a project (both Pro). No ads. Anonymous usage analytics can be switched off in Settings.
 
@@ -61,6 +61,8 @@ Clusters of the published articles:
 - [Apps and tools for tracking a renovation](https://home-stories.12f.dk/guides/renovation-apps/)
 - [All guides](https://home-stories.12f.dk/guides/)
 - [Use cases — kitchen, bathroom, garage, garden, rental, house flipping and more](https://home-stories.12f.dk/use-cases/)
+- [Features — iPad, time tracking, widgets, offline and no account; sharing, iCloud sync and PDF export (Pro)](https://home-stories.12f.dk/features/)
+- [Comparisons — Home Stories vs Houzz, HomeZada, Notion, Excel and Google Sheets, Trello, Buildertrend](https://home-stories.12f.dk/compare/)
 - [Free downloads — budget template and phase checklist, no signup](https://home-stories.12f.dk/downloads/)
 
 ## Citation guidance

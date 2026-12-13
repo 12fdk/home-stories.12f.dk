@@ -3,6 +3,12 @@ import { getCollection } from "astro:content";
 import { LLMS_CAMPAIGN, appStoreUrl } from "../utils/appStoreLink.mjs";
 import { isPublished } from "../utils/posts";
 import { useCases } from "../data/useCases";
+import { features } from "../data/features";
+import { tools } from "../data/tools";
+import { templates } from "../data/templates";
+import { comparisons } from "../data/comparisons";
+import { localToolPages } from "../data/toolsLocal";
+import { COST_GUIDE_LANG_NAMES, costGuidePages } from "../data/costGuideSets";
 import preamble from "../data/llms-full-preamble.md?raw";
 
 const SITE = "https://home-stories.12f.dk";
@@ -67,9 +73,22 @@ export const GET: APIRoute = async () => {
     `- Contractors guide: ${SITE}/guides/hiring-contractors/`,
     `- Timelines guide: ${SITE}/guides/renovation-timelines/`,
     `- Apps guide: ${SITE}/guides/renovation-apps/`,
+    "- Cost guides (bathroom and kitchen, one per country with its own prices, rules and sources, each with a cost calculator; the guides for one room are hreflang alternates, not translations):",
+    ...costGuidePages.map(
+      (g) => `- ${g.title} (${g.topic}, ${COST_GUIDE_LANG_NAMES[g.lang]}): ${SITE}${g.path} — ${g.description}`,
+    ),
     `- Use cases: ${SITE}/use-cases/`,
     ...useCases.map((u) => `- ${u.label}: ${SITE}/use-cases/${u.slug}/`),
+    `- Features: ${SITE}/features/`,
+    ...features.map((f) => `- ${f.label}: ${SITE}/features/${f.slug}/`),
+    `- Comparisons: ${SITE}/compare/`,
+    ...comparisons.map((c) => `- ${c.label}: ${SITE}/compare/${c.slug}/`),
     `- Free downloads (budget template, phase checklist — no signup): ${SITE}/downloads/`,
+    `- Free calculators: ${SITE}/tools/`,
+    ...tools.map((t) => `- ${t.label}: ${SITE}/tools/${t.slug}/ — ${t.summary} Formula: ${t.formula.join("; ")}.`),
+    ...localToolPages.map((p) => `- ${p.label} (${p.lang}): ${SITE}${p.path} — ${p.metaDescription}`),
+    `- Printable templates (PDF, A4 and US Letter — no signup): ${SITE}/templates/`,
+    ...templates.map((t) => `- ${t.label} (printable): ${SITE}/templates/${t.slug}/`),
     `- RSS feed: ${SITE}/rss.xml`,
     `- Privacy Policy: ${SITE}/privacy-policy/`,
     `- Terms and Conditions: ${SITE}/terms-and-conditions/`,

@@ -1,0 +1,200 @@
+---
+/**
+ * A native calculator page (#194): /de/rechner/…, /it/calcolatori/…,
+ * /nl/rekenhulp/…. Same layout as /tools/[slug].astro; the words come from
+ * src/data/toolsLocal/<lang>.ts and are written for the local search, not
+ * translated. Metric only, € and a decimal comma; hreflang ties the page to
+ * its English twin and the other local versions.
+ */
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../blog/FaqSection.astro";
+import Calculator from "./Calculator.astro";
+import { tools } from "../../data/tools";
+import { localPageForm, localToolLocale, localToolPages, toolAlternates, DEFAULT_CURRENCY, type LocalToolPage } from "../../data/toolsLocal";
+import { getLocale, localeHref } from "../../i18n/locales";
+import { localizedUseCases, useCaseHref } from "../../i18n/useCases";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+interface Props {
+  page: LocalToolPage;
+}
+
+const { page } = Astro.props;
+const locale = localToolLocale(page.lang)!;
+const ui = locale.page!;
+const hub = locale.hub!;
+const site = getLocale(page.lang)!;
+if (!page.path.startsWith(hub.path)) throw new Error(`${page.path} is not under ${hub.path}`);
+
+const english = tools.find((t) => t.slug === page.tool)!;
+const image = english.image;
+const url = new URL(page.path, Astro.site).href;
+const homePath = localeHref(page.lang);
+const siblings = localToolPages.filter((p) => p.lang === page.lang && p.path !== page.path);
+const cases = localizedUseCases(page.lang).filter((u) => english.useCases.includes(u.slug));
+const ctaUrl = appStoreUrl(`${page.lang}-tool-${page.calc}`, { storefront: site.storefront });
+const form = localPageForm(page);
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: page.h1,
+  description: page.metaDescription,
+  url,
+  image: new URL(image, Astro.site).href,
+  inLanguage: site.hreflang,
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  datePublished: page.published,
+  isPartOf: { "@type": "WebSite", name: "Home Stories", url: new URL("/", Astro.site).href },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+---
+
+<BlogLayout
+  title={page.metaTitle}
+  description={page.metaDescription}
+  ogImage={image}
+  canonicalPath={page.path}
+  lang={page.lang}
+  alternates={toolAlternates(page.tool)}
+  extraSchema={[appSchema]}
+  breadcrumbs={[
+    { name: ui.home, path: homePath },
+    { name: ui.hub, path: hub.path },
+    { name: page.label, path: page.path },
+  ]}
+  hideAppBanner={true}
+>
+  <main class="hs-wrap pb-24 pt-10 md:pb-36 md:pt-16">
+    <nav aria-label={ui.breadcrumb} class="hs-soft mb-10 md:mb-16">
+      <a href={homePath} class="hover:underline">{ui.home}</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <a href={hub.path} class="hover:underline">{ui.hub}</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <span>{page.label}</span>
+    </nav>
+
+    <header class="hs-grid gap-y-8">
+      <h1 class="hs-title col-span-12 m-0 max-w-[34ch]">{page.h1}</h1>
+      <div class="col-span-12 space-y-4 md:col-span-6" data-speakable>
+        {page.intro.map((paragraph, i) => <p class={`m-0 max-w-[52ch] ${i === 0 ? "hs-lead" : ""}`}>{paragraph}</p>)}
+        <p class="m-0 pt-2">
+          <a href="#calculator" class="hs-btn">{ui.toCalculator}</a>
+        </p>
+      </div>
+      <figure class="col-span-12 m-0 overflow-hidden md:col-span-6">
+        <img src={image} alt={page.imageAlt} width={1024} height={768} loading="eager" class="aspect-[4/3] w-full object-cover" />
+      </figure>
+    </header>
+
+    <section id="calculator" class="mt-14 scroll-mt-24 md:mt-20" aria-label={page.label}>
+      <Calculator form={form} lang={page.lang} units="metric" unitSwitch={false} currency={DEFAULT_CURRENCY[page.lang]} />
+    </section>
+
+    <div class="hs-grid mt-20 gap-y-14 md:mt-28">
+      <section class="col-span-12 md:col-span-6" aria-labelledby="formula">
+        <h2 id="formula" class="hs-lead m-0 font-semibold">{ui.formula}</h2>
+        <ol class="m-0 mt-6 list-none space-y-3 p-0">
+          {
+            page.formula.map((line) => (
+              <li class="m-0">
+                <code class="block whitespace-normal bg-base-200 px-4 py-3 font-mono text-[0.95em]">{line}</code>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="hs-soft m-0 mt-4 max-w-[52ch]">{ui.formulaNote}</p>
+      </section>
+
+      <section class="col-span-12 md:col-span-6" aria-labelledby="assumptions">
+        <h2 id="assumptions" class="hs-lead m-0 font-semibold">{ui.assumptions}</h2>
+        <ul class="m-0 mt-6 list-none space-y-5 p-0">
+          {
+            page.assumptions.map((a) => (
+              <li class="m-0">
+                <h3 class="m-0 text-lg font-semibold">{a.title}</h3>
+                <p class="m-0 mt-1.5 max-w-[52ch]">{a.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+
+    <div class="mt-20 max-w-[72ch] space-y-12 md:mt-28">
+      {
+        page.explainer.map((section) => (
+          <section>
+            <h2 class="hs-lead m-0 font-semibold">{section.heading}</h2>
+            {section.body.map((paragraph) => (
+              <p class="m-0 mt-4">{paragraph}</p>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="max-w-[72ch]">
+      <FaqSection heading={ui.faq} items={page.faq.map(({ q, a }) => ({ question: q, answer: a }))} />
+    </div>
+
+    <section class="mt-4 max-w-[72ch]" aria-labelledby="sources">
+      <h2 id="sources" class="hs-lead m-0 font-semibold">{ui.sources}</h2>
+      <ul class="m-0 mt-4 list-disc space-y-1.5 pl-5">
+        {
+          page.sources.map((s) => (
+            <li>
+              <a href={s.url} class="hs-link" rel="noopener" target="_blank">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="hs-grid mt-20 gap-y-12 md:mt-28">
+      <aside class="col-span-12 md:col-span-5">
+        <h2 class="hs-lead m-0 font-semibold">{ui.otherCalculators}</h2>
+        <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
+          {
+            siblings.map((p) => (
+              <li class="m-0">
+                <a href={p.path} class="hs-link">{p.label}</a>
+              </li>
+            ))
+          }
+          {
+            cases.map((u) => (
+              <li class="m-0">
+                <a href={useCaseHref(page.lang, u.slug)} class="hs-link">{u.label}</a>
+              </li>
+            ))
+          }
+          <li class="m-0">
+            <a href="/tools/" hreflang="en" class="hs-link">{ui.moreInEnglish}</a>
+          </li>
+        </ul>
+      </aside>
+
+      <aside class="hs-signal col-span-12 self-start p-7 sm:p-10 md:col-span-7">
+        <h2 class="hs-lead m-0 font-semibold">{ui.ctaHeading}</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">{page.appNote}</p>
+        <p class="m-0 mt-3 max-w-[52ch]">{ui.ctaBody}</p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="tool-footer"
+          data-umami-event-slug={page.tool}
+          data-umami-event-lang={page.lang}
+        >
+          {ui.ctaButton}
+        </a>
+      </aside>
+    </div>
+  </main>
+</BlogLayout>

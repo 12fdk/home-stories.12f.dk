@@ -117,7 +117,7 @@ If this is your only bathroom, the renovation will feel like a significant life 
 
 If you have a second bathroom, life continues with minor inconvenience. You might need to share it, or one of you might take the guest bath. The louder phases (demo, tile cutting) are easiest to tolerate when there's an alternative.
 
-Setting up a simple [budget tracker](/blog/how-to-budget-a-home-renovation/) at the start helps because bathroom renovations are notorious for small additions that add up. A different tile than planned. An unexpected electrical run. A valve that doesn't match the rough-in. Each one is manageable on its own; together they're what turns a six-week project into an eight-week one.
+Setting up a simple [budget tracker](/blog/how-to-budget-a-home-renovation/) at the start helps because bathroom renovations are notorious for small additions that add up. A different tile than planned. An unexpected electrical run. A valve that doesn't match the rough-in. Each one is manageable on its own; together they're what turns a six-week project into an eight-week one. For what the whole job costs, see [how much a bathroom remodel costs in 2026](/guides/bathroom-remodel-cost/).
 
 ## Planning ahead, planning smart
 
@@ -129,7 +129,7 @@ The difference between a renovation that finishes on schedule and one that drift
 
 ## A note on tracking the project
 
-One of the things that makes a bathroom renovation feel more manageable is having a record of what's happening. A dated photo of the open wall before it closes. A photo of the receipt next to the invoice. A simple list of which fixtures were ordered from which supplier and when they're expected. These are the kind of details that seem unnecessary when you're not doing a renovation and become essential the moment the demo starts. [Home Stories](https://apps.apple.com/app/id6754754960?ct=blog-how-long-does-a-bathroom-renovation&mt=8) was built by someone who found out the hard way that the most expensive renovation mistakes are information mistakes — things nobody wrote down, photographed, or dated.
+One of the things that makes a bathroom renovation feel more manageable is having a record of what's happening. A dated photo of the open wall before it closes. A photo of the receipt next to the invoice. A simple list of which fixtures were ordered from which supplier and when they're expected. These are the kind of details that seem unnecessary when you're not doing a renovation and become essential the moment the demo starts. [Home Stories](https://apps.apple.com/app/id6754754960?ct=blog-how-long-does-a-bathroom-renovation&pt=127521693&mt=8) was built by someone who found out the hard way that the most expensive renovation mistakes are information mistakes — things nobody wrote down, photographed, or dated.
 
 A purely qualitative approach works too. A notebook on the toilet tank. A folder on your phone for receipts and photos. The tool doesn't matter; the habit does. But a purpose-built tool keeps everything in one place so you can see the whole picture — budget, tasks, photos, receipts — without opening five different apps.
 

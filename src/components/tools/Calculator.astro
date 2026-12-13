@@ -1,0 +1,603 @@
+---
+/**
+ * One calculator form, built from a ToolForm (a Tool in src/data/tools.ts, or
+ * a language's form from src/data/toolsLocal/). The first result is computed
+ * here at build time with the same functions the browser uses, so the page
+ * shows real numbers before any script runs and nothing moves when it does.
+ * #162, #194
+ *
+ * Pages use it through /tools/[slug].astro and the local calculator pages;
+ * other pages embed it through ToolEmbed.astro, which documents the props.
+ */
+import type { ToolField, ToolForm, ToolLang, Dim } from "../../data/tools";
+import { toolUi } from "../../data/toolsLocal";
+import { CALCULATORS, UNITS, toMetric, fromMetric, round, formatNumber, formatMoney } from "../../utils/calculators.mjs";
+
+type System = "metric" | "imperial";
+
+interface Props {
+  form: ToolForm;
+  /** Language of the labels around the fields and of the number format. */
+  lang?: ToolLang;
+  /** Unit system to start in. Omitted: the visitor's saved choice or the
+   *  browser language decides (imperial for en-US), as on /tools/. */
+  units?: System;
+  /** Show the metric/imperial switch. Default: on for English, off otherwise. */
+  unitSwitch?: boolean;
+  /** ISO 4217 code ("EUR", "USD", "DKK"): money fields and results show it.
+   *  Omitted: plain numbers in whatever currency the visitor thinks in. */
+  currency?: string;
+  /** Starting values by field name, in the `units` system (metric when
+   *  omitted). Fields not named keep the form's own. */
+  values?: Record<string, number>;
+  /** Prefix for element ids; give each form on a page its own. */
+  id?: string;
+}
+
+const { form, lang = "en", units, currency, values = {}, id: prefix = form.calc } = Astro.props;
+const unitSwitch = Astro.props.unitSwitch ?? lang === "en";
+const ui = toolUi(lang);
+const system: System = units ?? "metric";
+const id = (name: string) => `${prefix}-${name}`;
+const fields: ToolField[] = form.fieldsets.flatMap((set) => set.fields);
+const hasUnits = fields.some((f) => f.dim);
+const decimal = new Intl.NumberFormat(ui.numberLocale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".";
+const currencySymbol = currency
+  ? new Intl.NumberFormat(ui.numberLocale, { style: "currency", currency, currencyDisplay: "narrowSymbol" })
+      .formatToParts(0)
+      .find((p) => p.type === "currency")?.value ?? currency
+  : "";
+const textInputs = lang !== "en";
+
+for (const name of Object.keys(values)) {
+  if (!fields.some((f) => f.name === name)) throw new Error(`Calculator ${form.calc}: no field "${name}" for values`);
+}
+
+/** Starting value of a field in both systems. */
+function start(f: ToolField): Record<System, number> {
+  const given = values[f.name];
+  const dim = f.dim;
+  if (given !== undefined) {
+    if (!dim) return { metric: given, imperial: given };
+    return system === "metric"
+      ? { metric: given, imperial: round(fromMetric(given, dim, "imperial"), UNITS[dim].digits.imperial) }
+      : { metric: toMetric(given, dim, "imperial"), imperial: given };
+  }
+  if (!dim) return { metric: f.metric, imperial: f.metric };
+  return {
+    metric: f.metric,
+    imperial: f.imperial ?? round(fromMetric(f.metric, dim, "imperial"), UNITS[dim].digits.imperial),
+  };
+}
+const starts = new Map(fields.map((f) => [f.name, start(f)]));
+
+// Build-time result, from the metric starting values.
+const input: Record<string, unknown> = Object.fromEntries(
+  fields.map((f) => [f.name, f.checkbox ? Boolean(f.metric) : starts.get(f.name)!.metric]),
+);
+if (form.calc === "budget") {
+  input.lines = ["materials", "labour", "fees", "other"].map((k) => input[k]);
+}
+const result = (CALCULATORS as Record<string, (i: any) => Record<string, number> | null>)[form.calc](input);
+
+const nf = (value: number, digits: number) => formatNumber(value, ui.numberLocale, digits);
+const money = (value: number) => (currency ? formatMoney(value, ui.numberLocale, currency) : nf(value, 2));
+const unitOf = (dim: Dim) => (dim === "price" ? currencySymbol : "") + UNITS[dim][system];
+const showOne = (v: number | undefined, o: { dim?: Dim; count?: boolean; money?: boolean }) => {
+  if (typeof v !== "number") return "—";
+  if (o.count) return nf(v, 0);
+  if (o.dim) return `${nf(fromMetric(v, o.dim, system), 2)} ${unitOf(o.dim)}`;
+  if (o.money) return money(v);
+  return nf(v, 2);
+};
+const show = (o: ToolForm["outputs"][number]) => {
+  if (!result) return "—";
+  const a = showOne(result[o.name], o);
+  return o.to ? `${a}${ui.rangeSep}${showOne(result[o.to], o)}` : a;
+};
+const unitLabel = (f: ToolField) => (f.dim ? unitOf(f.dim) : f.money ? currencySymbol : f.suffix ?? "");
+const inputValue = (n: number) =>
+  textInputs ? new Intl.NumberFormat(ui.numberLocale, { maximumFractionDigits: 6, useGrouping: false }).format(n) : String(n);
+---
+
+<form
+  class="hs-calc"
+  data-calc={form.calc}
+  data-units-key="hs-tools-units"
+  data-system={system}
+  data-units-auto={units ? undefined : "1"}
+  data-locale={ui.numberLocale}
+  data-decimal={decimal}
+  data-currency={currency}
+  data-currency-symbol={currencySymbol}
+  data-range-sep={ui.rangeSep}
+  data-msg-invalid={ui.invalid}
+  data-msg-zero={ui.zero}
+  aria-labelledby={id("title")}
+  novalidate
+>
+  <h2 id={id("title")} class="sr-only">{form.label}</h2>
+
+  {
+    hasUnits && unitSwitch && (
+      <fieldset class="hs-calc__units">
+        <legend class="hs-calc__legend">{ui.units}</legend>
+        <div class="hs-calc__seg">
+          <label>
+            <input type="radio" name="units" value="metric" checked={system === "metric"} />
+            <span>{ui.metric}</span>
+          </label>
+          <label>
+            <input type="radio" name="units" value="imperial" checked={system === "imperial"} />
+            <span>{ui.imperial}</span>
+          </label>
+        </div>
+      </fieldset>
+    )
+  }
+
+  <div class="hs-calc__body">
+    <div class="hs-calc__inputs">
+      {
+        form.fieldsets.map((set) => (
+          <fieldset class="hs-calc__set">
+            <legend class="hs-calc__legend">{set.legend}</legend>
+            {set.fields.map((f) =>
+              f.checkbox ? (
+                <label class="hs-calc__check" for={id(f.name)}>
+                  <input type="checkbox" id={id(f.name)} name={f.name} checked={Boolean(f.metric)} />
+                  <span>{f.label}</span>
+                </label>
+              ) : (
+                <div class="hs-calc__field">
+                  <label for={id(f.name)} class="hs-calc__label">
+                    {f.label}
+                  </label>
+                  <div class="hs-calc__control">
+                    <input
+                      type={textInputs ? "text" : "number"}
+                      inputmode="decimal"
+                      autocomplete="off"
+                      id={id(f.name)}
+                      name={f.name}
+                      value={inputValue(starts.get(f.name)![system])}
+                      min={textInputs ? undefined : "0"}
+                      step={textInputs ? undefined : (f.step ?? "any")}
+                      data-dim={f.dim}
+                      data-start-metric={starts.get(f.name)!.metric}
+                      data-start-imperial={starts.get(f.name)!.imperial}
+                      aria-describedby={[f.hint ? id(`${f.name}-hint`) : "", unitLabel(f) ? id(`${f.name}-unit`) : ""]
+                        .filter(Boolean)
+                        .join(" ") || undefined}
+                    />
+                    {unitLabel(f) && (
+                      <span class="hs-calc__unit" id={id(`${f.name}-unit`)} data-unit-for={f.dim}>
+                        {unitLabel(f)}
+                      </span>
+                    )}
+                  </div>
+                  {f.hint && (
+                    <p class="hs-calc__hint" id={id(`${f.name}-hint`)}>
+                      {f.hint}
+                    </p>
+                  )}
+                  {f.presets && (
+                    <div class="hs-calc__presets" role="group" aria-label={ui.presets.replace("{label}", f.label)}>
+                      {f.presets.map((p) => (
+                        <button
+                          type="button"
+                          class="hs-calc__preset"
+                          data-preset-for={f.name}
+                          data-value={p.value}
+                          aria-pressed={p.value === starts.get(f.name)!.metric ? "true" : "false"}
+                        >
+                          {p.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ),
+            )}
+          </fieldset>
+        ))
+      }
+    </div>
+
+    <section class="hs-calc__results" aria-labelledby={id("results")}>
+      <h3 id={id("results")} class="hs-calc__legend">{ui.result}</h3>
+      <dl class="m-0" aria-live="polite" aria-atomic="false">
+        {
+          form.outputs.map((o) => (
+            <div class={`hs-calc__row ${o.main ? "hs-calc__row--main" : ""}`}>
+              <dt>{o.label}</dt>
+              <dd>
+                <output
+                  name={o.name}
+                  for={fields.map((f) => id(f.name)).join(" ")}
+                  data-dim={o.dim}
+                  data-count={o.count ? "1" : undefined}
+                  data-money={o.money ? "1" : undefined}
+                  data-to={o.to}
+                >
+                  {show(o)}
+                </output>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="hs-calc__status" role="status" data-status></p>
+      <button type="reset" class="hs-calc__reset">{ui.reset}</button>
+    </section>
+  </div>
+</form>
+
+<script>
+  import { CALCULATORS, UNITS, toMetric, fromMetric, round, parseLocaleNumber, formatNumber, formatMoney } from "../../utils/calculators.mjs";
+
+  type System = "metric" | "imperial";
+  type Dim = keyof typeof UNITS;
+
+  function preferredSystem(form: HTMLFormElement): System {
+    try {
+      const saved = localStorage.getItem(form.dataset.unitsKey!);
+      if (saved === "metric" || saved === "imperial") return saved;
+    } catch {
+      /* storage blocked: fall through to the browser language */
+    }
+    // The US, Liberia and Myanmar still buy paint by the gallon.
+    const lang = (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase();
+    return /-(us|lr|mm)$/.test(lang) ? "imperial" : "metric";
+  }
+
+  function setup(form: HTMLFormElement) {
+    const calc = CALCULATORS[form.dataset.calc as keyof typeof CALCULATORS];
+    const locale = form.dataset.locale || undefined;
+    const decimal = form.dataset.decimal ?? ".";
+    const currency = form.dataset.currency;
+    const symbol = form.dataset.currencySymbol ?? "";
+    const rangeSep = form.dataset.rangeSep ?? " – ";
+    const numbers = [...form.querySelectorAll<HTMLInputElement>('input[inputmode="decimal"]')];
+    const checks = [...form.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+    const outputs = [...form.querySelectorAll<HTMLOutputElement>("output")];
+    const status = form.querySelector<HTMLElement>("[data-status]")!;
+    const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-preset-for]")];
+    let system: System = form.dataset.system === "imperial" ? "imperial" : "metric";
+
+    // The same formatters as the build-time result above, so the numbers do
+    // not change format when the script takes over.
+    const fmt = (value: number, digits: number) => formatNumber(value, locale, digits);
+    const money = (value: number) => (currency ? formatMoney(value, locale, currency) : fmt(value, 2));
+    const unitOf = (dim: Dim) => (dim === "price" ? symbol : "") + UNITS[dim][system];
+    const read = (input: HTMLInputElement) => parseLocaleNumber(input.value, decimal);
+    const write = (input: HTMLInputElement, n: number) => {
+      input.value =
+        input.type === "number"
+          ? String(n)
+          : new Intl.NumberFormat(locale, { maximumFractionDigits: 6, useGrouping: false }).format(n);
+    };
+    // Preset values are metric; a field with a unit shows them in the current system.
+    const presetValue = (b: HTMLButtonElement, target: HTMLInputElement) => {
+      const v = Number(b.dataset.value);
+      const dim = target.dataset.dim as Dim | undefined;
+      return dim && system === "imperial" ? round(fromMetric(v, dim, system), UNITS[dim].digits.imperial) : v;
+    };
+    const startValue = (input: HTMLInputElement, sys: System) =>
+      Number(sys === "imperial" ? input.dataset.startImperial : input.dataset.startMetric);
+
+    function labelUnits() {
+      form.querySelectorAll<HTMLElement>("[data-unit-for]").forEach((el) => {
+        const dim = el.dataset.unitFor as Dim | undefined;
+        if (dim) el.textContent = unitOf(dim);
+      });
+    }
+
+    function show(out: HTMLOutputElement, v: unknown) {
+      if (typeof v !== "number") return "—";
+      const dim = out.dataset.dim as Dim | undefined;
+      if (out.dataset.count) return fmt(v, 0);
+      if (dim) return `${fmt(fromMetric(v, dim, system), 2)} ${unitOf(dim)}`;
+      if (out.dataset.money) return money(v);
+      return fmt(v, 2);
+    }
+
+    function update() {
+      const values: Record<string, unknown> = {};
+      let bad = 0;
+      for (const input of numbers) {
+        const n = read(input);
+        const invalid = !Number.isFinite(n) || n < 0;
+        input.setAttribute("aria-invalid", String(invalid));
+        if (invalid) bad++;
+        const dim = input.dataset.dim as Dim | undefined;
+        values[input.name] = dim ? toMetric(n, dim, system) : n;
+      }
+      for (const c of checks) values[c.name] = c.checked;
+      if (form.dataset.calc === "budget") {
+        values.lines = ["materials", "labour", "fees", "other"].map((k) => values[k]);
+      }
+      const result = bad ? null : (calc as (i: unknown) => Record<string, number> | null)(values);
+
+      for (const out of outputs) {
+        if (!result) {
+          out.textContent = "—";
+          continue;
+        }
+        const a = show(out, result[out.name]);
+        out.textContent = out.dataset.to ? `${a}${rangeSep}${show(out, result[out.dataset.to])}` : a;
+      }
+      status.textContent = bad ? form.dataset.msgInvalid ?? "" : result ? "" : form.dataset.msgZero ?? "";
+
+      for (const b of presets) {
+        const target = form.elements.namedItem(b.dataset.presetFor!) as HTMLInputElement;
+        b.setAttribute("aria-pressed", String(read(target) === presetValue(b, target)));
+      }
+    }
+
+    function switchTo(next: System, convert: boolean) {
+      if (next === system) return;
+      for (const input of numbers) {
+        const dim = input.dataset.dim as Dim | undefined;
+        if (!dim) continue;
+        if (!convert) {
+          write(input, startValue(input, next));
+          continue;
+        }
+        const n = read(input);
+        if (!Number.isFinite(n)) continue;
+        const metric = toMetric(n, dim, system);
+        write(input, round(fromMetric(metric, dim, next), UNITS[dim].digits[next]));
+      }
+      system = next;
+      labelUnits();
+      update();
+    }
+
+    form.addEventListener("input", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === "units") return;
+      update();
+    });
+    form.addEventListener("change", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name !== "units") return;
+      switchTo(t.value as System, true);
+      try {
+        localStorage.setItem(form.dataset.unitsKey!, system);
+      } catch {
+        /* not remembered, still works */
+      }
+    });
+    form.addEventListener("submit", (e) => e.preventDefault());
+    form.addEventListener("reset", (e) => {
+      e.preventDefault();
+      for (const input of numbers) write(input, startValue(input, system));
+      for (const c of checks) c.checked = c.defaultChecked;
+      update();
+    });
+    for (const b of presets) {
+      b.addEventListener("click", () => {
+        const target = form.elements.namedItem(b.dataset.presetFor!) as HTMLInputElement;
+        write(target, presetValue(b, target));
+        update();
+      });
+    }
+
+    // Only a form without a fixed unit system follows the visitor's choice.
+    const radios = form.querySelectorAll<HTMLInputElement>('input[name="units"]');
+    if (form.dataset.unitsAuto && radios.length) {
+      const initial = preferredSystem(form);
+      radios.forEach((r) => (r.checked = r.value === initial));
+      switchTo(initial, false);
+    }
+    update();
+  }
+
+  document.querySelectorAll<HTMLFormElement>("form[data-calc]").forEach(setup);
+</script>
+
+<style>
+  .hs-calc {
+    border: 2px solid currentColor;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .hs-calc fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .hs-calc__legend {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    font-size: var(--step-small);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hs-calc__units {
+    margin-bottom: 1.75rem !important;
+  }
+  .hs-calc__seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hs-calc__seg label {
+    position: relative;
+    cursor: pointer;
+  }
+  .hs-calc__seg input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .hs-calc__seg span {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 1em;
+    border: 2px solid currentColor;
+    font-weight: 500;
+  }
+  .hs-calc__seg input:checked + span {
+    background: var(--hs-signal);
+    border-color: var(--hs-signal);
+    color: var(--hs-graphite);
+  }
+  .hs-calc__seg input:focus-visible + span {
+    outline: 3px solid var(--hs-signal);
+    outline-offset: 3px;
+  }
+  .hs-calc__body {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .hs-calc__body {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
+  .hs-calc__inputs {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .hs-calc__set {
+    display: grid;
+    gap: 1.1rem;
+  }
+  /* Grid items default to min-width: auto; without this the input row runs
+     past the form at 390px. */
+  .hs-calc__field {
+    min-width: 0;
+  }
+  .hs-calc__label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .hs-calc__control {
+    display: flex;
+    align-items: stretch;
+    max-width: 22rem;
+  }
+  .hs-calc__control input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    background: oklch(var(--b1));
+    border: 2px solid currentColor;
+    border-radius: 0;
+  }
+  .hs-calc__control input[aria-invalid="true"] {
+    border-color: var(--hs-signal);
+    border-style: dashed;
+  }
+  .hs-calc__unit {
+    display: inline-flex;
+    align-items: center;
+    /* Wide enough for "sq ft/gal", so a unit switch does not move the input */
+    width: 6.5rem;
+    flex: none;
+    padding: 0 0.75rem;
+    border: 2px solid currentColor;
+    border-left: 0;
+    font-size: var(--step-small);
+    font-weight: 600;
+    background: oklch(var(--b2));
+  }
+  .hs-calc__hint {
+    margin: 0.35rem 0 0;
+    max-width: 44ch;
+    font-size: var(--step-small);
+    color: var(--soft, inherit);
+    opacity: 0.85;
+  }
+  .hs-calc__check {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .hs-calc__check input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--hs-signal);
+  }
+  .hs-calc__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .hs-calc__preset {
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid currentColor;
+    font-size: var(--step-small);
+    font-weight: 500;
+    text-align: left;
+  }
+  .hs-calc__preset[aria-pressed="true"] {
+    background: var(--hs-signal);
+    border-color: var(--hs-signal);
+    color: var(--hs-graphite);
+  }
+  .hs-calc__results {
+    align-self: start;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: oklch(var(--b2));
+  }
+  @media (min-width: 900px) {
+    .hs-calc__results {
+      position: sticky;
+      top: 5.5rem;
+    }
+  }
+  .hs-calc__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid oklch(var(--bc) / 0.2);
+  }
+  .hs-calc__row dt {
+    margin: 0;
+  }
+  .hs-calc__row dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .hs-calc__row--main dd {
+    font-size: var(--step-lead);
+    color: inherit;
+  }
+  .hs-calc__row--main {
+    border-bottom: 3px solid var(--hs-signal);
+  }
+  .hs-calc__status {
+    /* Room for the message is kept, so it appears without pushing anything */
+    min-height: 3em;
+    margin: 0.75rem 0 0;
+    font-size: var(--step-small);
+  }
+  .hs-calc__reset {
+    font-size: var(--step-small);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+    min-height: 44px;
+  }
+</style>

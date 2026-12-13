@@ -15,7 +15,7 @@ tldr:
   - "The most expensive renovation mistakes are information mistakes — things nobody wrote down, photographed, or dated."
   - "Eleven items cover almost every regret: walls before they close, receipts, quotes vs invoices, committed money, small purchases, hours, decisions, trade sequence, contractor conversations, contingency burn, and what 'done' means."
   - "Each one takes seconds to capture in the moment and is somewhere between annoying and impossible to reconstruct later."
-  - "<a href='https://apps.apple.com/app/id6754754960?ct=blog-what-to-track-during-a-renovation&mt=8'>Home Stories</a> exists because keeping these eleven habits in one place is exactly what a renovation tracker is for."
+  - "<a href='https://apps.apple.com/app/id6754754960?ct=blog-what-to-track-during-a-renovation&pt=127521693&mt=8'>Home Stories</a> exists because keeping these eleven habits in one place is exactly what a renovation tracker is for."
 faq:
   - question: "What should I track during a home renovation?"
     answer: "At minimum: dated photos of every wall and floor before they're closed up, every receipt and invoice, each quote against its final bill, money you've committed but not yet paid, hours spent, and the decisions you made — paint codes, model numbers, and why. Everything else on the list of eleven is a refinement of those."
@@ -130,6 +130,8 @@ Once a week, for fifteen minutes:
 4. Update the snag list for rooms that are "almost done".
 5. Glance at contingency burn versus phase progress.
 
+If you run the job on a Trello board, the board covers the tasks but not the money; [the Trello comparison](/compare/home-stories-vs-trello/) shows where each one fits.
+
 If that review takes longer than fifteen minutes, your system is too heavy. The point of tracking during a renovation is not a perfect archive on day one — it is a habit light enough that you still do it in week twelve.
 
 
@@ -137,7 +139,7 @@ If that review takes longer than fifteen minutes, your system is too heavy. The 
 
 Every one of these eleven is a seconds-long habit in the moment and a genuine loss when skipped. The pattern behind them all: **a renovation generates evidence continuously, and the evidence has to be caught live or reconstructed painfully.**
 
-You can run all eleven habits with a phone camera, a notes app, and heroic discipline. Or you can keep them in one place, attached to the project, with the totals doing themselves. [Home Stories is free, built for exactly this list, and lives in the pocket you already bring to the job site.](https://apps.apple.com/app/id6754754960?ct=blog-what-to-track-during-a-renovation&mt=8)
+You can run all eleven habits with a phone camera, a notes app, and heroic discipline. Or you can keep them in one place, attached to the project, with the totals doing themselves. [Home Stories is free, built for exactly this list, and lives in the pocket you already bring to the job site.](https://apps.apple.com/app/id6754754960?ct=blog-what-to-track-during-a-renovation&pt=127521693&mt=8)
 
 Start it before the first wall opens. Your future self — standing in a finished kitchen, holding a drill, wondering what's behind that plasterboard — is counting on you.
 

@@ -18,7 +18,7 @@ This document is the authoritative, AI-friendly reference for Home Stories. It f
 - **App ID**: 6754754960
 - **Bundle ID**: 12f.home-stories
 - **Canonical site**: https://home-stories.12f.dk
-- **App Store**: https://apps.apple.com/app/id6754754960?ct=llms-home-stories&mt=8
+- **App Store**: https://apps.apple.com/app/id6754754960?ct=llms-home-stories&pt=127521693&mt=8
 - **Support email**: robert@12f.dk
 
 ## 2. Who it is for
@@ -117,8 +117,11 @@ The app is new and has one published review. Nothing here is written by us.
 - Hiring and managing contractors: https://home-stories.12f.dk/guides/hiring-contractors/
 - Timelines and sequencing: https://home-stories.12f.dk/guides/renovation-timelines/
 - Apps and tools: https://home-stories.12f.dk/guides/renovation-apps/
+- Bathroom and kitchen cost guides, one per country (US, Denmark, Germany, Italy, Netherlands), each with a calculator: listed in section 12
 - All guides: https://home-stories.12f.dk/guides/
 - Use cases (kitchen, bathroom, garage, garden, rental, house flipping and more): https://home-stories.12f.dk/use-cases/
+- Features (iPad, time tracking, widgets, offline and no account; sharing, iCloud sync and PDF export, Pro): https://home-stories.12f.dk/features/
+- Comparisons (Home Stories vs Houzz, HomeZada, Notion, Excel and Google Sheets, Trello, Buildertrend; sourced and dated): https://home-stories.12f.dk/compare/
 - Free downloads (budget template, phase checklist — no signup): https://home-stories.12f.dk/downloads/
 
 ## Citation

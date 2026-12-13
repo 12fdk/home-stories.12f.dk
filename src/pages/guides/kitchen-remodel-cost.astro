@@ -1,0 +1,375 @@
+---
+// US kitchen remodel cost guide (#198, part of #192). Written for the US
+// search "kitchen remodel cost" / "how much does a kitchen remodel cost":
+// USD, square feet and linear feet of cabinets, US trades and permits. The
+// hreflang alternate of the it/nl/de kitchen guides, not a translation. Every
+// figure has a source in the "Sources" list; check them again before changing
+// a number.
+//
+// A standalone article, not a src/data/guides.ts entry: those are topic hubs.
+// Keeps off the queries of its neighbours: /use-cases/kitchen-renovation/ is
+// the app page ("kitchen renovation tracker app"), the blog posts own the
+// timeline. This page owns the cost.
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
+
+const guide = costGuidePage("kitchen", "en");
+const path = guide.path;
+// hreflang: every kitchen guide, from the shared set (src/data/costGuideSets.ts).
+const alternates = costGuideAlternates("kitchen");
+const url = new URL(path, Astro.site).href;
+const title = guide.title;
+const h1 = "How much does a kitchen remodel cost in 2026?";
+const description = guide.description;
+const published = "2026-12-13";
+const image = "/stock/16.webp";
+const imageAlt = "A kitchen mid-remodel with the wall framing open, an unfinished countertop and tools on the floor";
+const ctaUrl = appStoreUrl("us-guide-kitchen-cost", { storefront: "us" });
+
+// Calculator start values. Block Renovation prices a mid-range remodel of a
+// medium (100–200 sq ft) kitchen at $35,000–$65,000; at 150 sq ft that is
+// about $230–$430 per sq ft. Contingency: Block says 15–20 %.
+const calc = { area: 150, priceLow: 230, priceHigh: 430, contingencyPct: 15 };
+
+const steps = [
+  {
+    name: "Measure the floor",
+    text: "Multiply the kitchen's length by its width in feet. Block Renovation calls 100–200 sq ft the American average.",
+  },
+  {
+    name: "Choose the scope",
+    text: "A cosmetic refresh, a mid-range remodel with new cabinets and counters, or a gut renovation. The scope moves the price more than the size.",
+  },
+  {
+    name: "Multiply and add a contingency",
+    text: "Area times the low and the high price per square foot gives a range. Add 15–20 % for what you find when the old cabinets come out.",
+  },
+  {
+    name: "Price the cabinets by the linear foot",
+    text: "Cabinets are the biggest line. Measure the run of cabinets in linear feet and price stock, semi-custom or custom.",
+  },
+  {
+    name: "Check permits and compare quotes",
+    text: "Ask your building department what needs a permit, then get written quotes for the same scope.",
+  },
+];
+
+const faq = [
+  {
+    question: "How much does a kitchen remodel cost in 2026?",
+    answer:
+      "Houzz's 2026 U.S. Kitchen Trends Study puts the median major kitchen remodel at $55,000 and the median minor one at $20,000. Block Renovation says most homeowners spend $30,000–$50,000 on a mid-range kitchen remodel. Hold 15–20 % on top for surprises.",
+  },
+  {
+    question: "What does a kitchen remodel cost per square foot?",
+    answer:
+      "It depends on the scope more than the size. Block Renovation prices a mid-range remodel of a 100–200 sq ft kitchen at $35,000–$65,000, which is about $230–$430 per sq ft at 150 sq ft. Small kitchens cost more per square foot, because appliances, design and permits don't shrink with the floor.",
+  },
+  {
+    question: "How much does it cost to remodel a small kitchen?",
+    answer:
+      "Block Renovation puts a kitchen under 100 sq ft at $12,000–$20,000 for a cosmetic refresh, $25,000–$40,000 for a mid-range remodel and $50,000–$80,000 for a gut renovation.",
+  },
+  {
+    question: "What is the most expensive part of a kitchen remodel?",
+    answer:
+      "Cabinets. In Block Renovation's breakdown of a mid-range kitchen, cabinetry and hardware take 25–35 % of the budget, labor 20–35 %, appliances 10–20 % and countertops with backsplash 10–15 %. Stock cabinets run $100–$300 per linear foot and semi-custom $200–$650.",
+  },
+  {
+    question: "How long does a kitchen remodel take?",
+    answer:
+      "Block Renovation puts construction at 6–12 weeks for a mid-range remodel and 14–20 weeks for a gut renovation, after 4–8 weeks of design and permits. Custom and semi-custom cabinets can take 8–16 weeks to arrive, so order them early.",
+  },
+  {
+    question: "Does a kitchen remodel add value when you sell?",
+    answer:
+      "The 2025 Cost vs. Value Report estimates that a midrange minor kitchen remodel ($28,458) recoups 113 % of its cost at resale, while a midrange major remodel ($82,793) recoups 51 % and an upscale major remodel ($164,104) 36 %.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: h1,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "en-US",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to estimate the cost of a kitchen remodel",
+  inLanguage: "en-US",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Houzz: 2026 U.S. Houzz Kitchen Trends Study (January 13, 2026; 1,780 U.S. homeowners)",
+    url: "https://www.houzz.com/magazine/2026-u-s-houzz-kitchen-trends-study-stsetivw-vs~184213864",
+  },
+  {
+    label: "Block Renovation: Kitchen Remodel Cost Guide (May 2, 2026)",
+    url: "https://www.blockrenovation.com/guides/cost/kitchen-remodel-cost",
+  },
+  {
+    label: "Journal of Light Construction: Cost vs. Value Report 2025, national averages",
+    url: "https://www.jlconline.com/cost-vs-value/2025/",
+  },
+  {
+    label: "U.S. Bureau of Labor Statistics: Occupational Outlook Handbook, Plumbers, Pipefitters, and Steamfitters (May 2025 wages)",
+    url: "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm",
+  },
+  {
+    label: "U.S. Bureau of Labor Statistics: Occupational Outlook Handbook, Electricians (May 2025 wages)",
+    url: "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["kitchen remodel cost", "kitchen remodel cost per square foot"]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides/" },
+    { name: "Kitchen remodel cost", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Breadcrumb" class="hs-soft mb-10 md:mb-16">
+        <a href="/" class="hover:underline">Home</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <a href="/guides/" class="hover:underline">Guides</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Kitchen remodel cost</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>{h1}</h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          By Robert Jensen · <time datetime={published}>December 13, 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          A major kitchen remodel in the US has a median cost of $55,000, and a minor one $20,000. Most mid-range
+          projects land between $30,000 and $50,000. Cabinets are the biggest line, and the scope moves the price more
+          than the size of the room.
+        </p>
+      </header>
+
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          "Kitchen remodel" covers everything from painted cabinet doors and a new faucet to a gut job with a new layout,
+          new wiring and a gas line moved across the room. That is why the averages you find are so far apart. This page
+          sets the national figures side by side, breaks them down by kitchen size and by budget line, and gives you a
+          calculator to turn them into a range for your own kitchen.
+        </p>
+
+        <h2 id="national-averages">Kitchen remodel cost: the national numbers</h2>
+        <p>
+          Houzz's 2026 U.S. Kitchen Trends Study, a survey of 1,780 homeowners, puts the median major kitchen remodel at
+          $55,000 and the median minor one at $20,000. For a major remodel, the median was $75,000 in a larger kitchen and
+          $46,000 in a smaller one.
+        </p>
+        <p>
+          The Cost vs. Value Report prices defined contractor projects instead. Its 2025 national averages are $28,458 for
+          a midrange minor kitchen remodel, $82,793 for a midrange major remodel and $164,104 for an upscale major
+          remodel.
+        </p>
+        <p>
+          Block Renovation's 2026 cost guide says most homeowners spend $30,000–$50,000 on a mid-range project, and
+          splits the cost by kitchen size and scope:
+        </p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr><th scope="col">Kitchen size</th><th scope="col">Cosmetic refresh</th><th scope="col">Mid-range remodel</th><th scope="col">Gut renovation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Small (under 100 sq ft)</td><td>$12K–$20K</td><td>$25K–$40K</td><td>$50K–$80K</td></tr>
+              <tr><td>Medium (100–200 sq ft)</td><td>$18K–$30K</td><td>$35K–$65K</td><td>$75K–$130K</td></tr>
+              <tr><td>Large (200+ sq ft)</td><td>$25K–$45K</td><td>$55K–$100K</td><td>$120K–$250K+</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="per-square-foot">Kitchen remodel cost per square foot</h2>
+        <p>
+          Per square foot, a mid-range remodel of a medium kitchen comes to about $230–$430 at 150 sq ft ($35,000–$65,000
+          divided by 150). Treat any per-square-foot figure for a kitchen with care. A small kitchen still needs a
+          refrigerator, a range, a sink, a permit and a designer's time, so its price per square foot is higher than a
+          large kitchen's. The scope matters more: Block's range for a medium kitchen runs from $18,000 for a cosmetic
+          refresh to $130,000 for a gut renovation.
+        </p>
+      </div>
+
+      <ToolEmbed
+        tool="cost"
+        lang="en"
+        units="imperial"
+        currency="USD"
+        values={calc}
+        heading="Kitchen remodel cost calculator"
+      />
+
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          The calculator starts with a 150 sq ft kitchen at $230–$430 per sq ft, the mid-range row above, and a 15 %
+          contingency. For a cosmetic refresh or a gut renovation, divide the matching range in the table by your floor
+          area and enter that instead. Block Renovation recommends a contingency of 15–20 % of the project total, more than
+          the old 10 % rule. Nothing you type is sent anywhere.
+        </p>
+
+        <h2 id="breakdown">Where the money goes</h2>
+        <p>Block Renovation's breakdown of a mid-range kitchen remodel:</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr><th scope="col">Budget line</th><th scope="col">Share</th><th scope="col">On a $50,000 project</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cabinets and hardware</td><td>25–35 %</td><td>$12,500–$17,500</td></tr>
+              <tr><td>Labor</td><td>20–35 %</td><td>$10,000–$17,500</td></tr>
+              <tr><td>Appliances</td><td>10–20 %</td><td>$5,000–$10,000</td></tr>
+              <tr><td>Countertops and backsplash</td><td>10–15 %</td><td>$5,000–$7,500</td></tr>
+              <tr><td>Flooring</td><td>5–10 %</td><td>$2,500–$5,000</td></tr>
+              <tr><td>Lighting, fixtures, paint</td><td>5–10 %</td><td>$2,500–$5,000</td></tr>
+              <tr><td>Permits, design, contingency</td><td>5–10 %</td><td>$2,500–$5,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Cabinets are priced by the linear foot. Block Renovation gives $100–$300 per linear foot for stock cabinets,
+          $200–$650 for semi-custom, and more than $1,000 for custom. A medium kitchen has 20–30 linear feet of cabinets,
+          so the cabinet choice alone can move the budget by several thousand dollars.
+        </p>
+        <p>
+          Labor is a smaller share than in a bathroom, because the cabinets and appliances are so expensive, but it is
+          spread over many trades: demolition, framing, plumbing, electrical, drywall, cabinet installation, countertop
+          fabrication, tile and paint. The Bureau of Labor Statistics puts the median wage of a plumber at $30.67 an hour
+          and of an electrician at $30.38 an hour (May 2025). A contractor bills more than that, because the rate also
+          covers insurance, overhead and profit. Most states require plumbers and electricians to be licensed.
+        </p>
+        <p>What moves the price most:</p>
+        <ul>
+          <li><strong>Changing the layout.</strong> Moving the sink, the range or a wall means new plumbing, wiring, venting or a gas line.</li>
+          <li><strong>Cabinets.</strong> Stock, semi-custom or custom is the single biggest choice on the budget.</li>
+          <li><strong>Countertops and appliances.</strong> Both scale with taste, and both can be chosen to save.</li>
+          <li><strong>What the old kitchen hides.</strong> Water damage under the sink, old wiring or uneven floors show up when the cabinets come out.</li>
+        </ul>
+
+        <h2 id="permits">Permits and inspections</h2>
+        <p>
+          Your city or county sets the rules, so check with the building department before you sign. New circuits,
+          plumbing changes, a moved gas line and structural work generally need a permit and inspections. Block
+          Renovation puts kitchen permit costs at $500–$1,500 in most markets and $3,000–$5,000 in New York City and San
+          Francisco.
+        </p>
+
+        <h2 id="timeline">How long it takes</h2>
+        <p>
+          Block Renovation puts design, planning and permits at 4–8 weeks before work starts, construction at 6–12 weeks,
+          and a gut renovation at 14–20 weeks. Semi-custom and custom cabinets can take 8–16 weeks to arrive, so order
+          them before demolition. Our articles on
+          <a href="/blog/how-long-does-a-kitchen-renovation-take/">how long a kitchen renovation takes</a> and the
+          <a href="/blog/kitchen-renovation-timeline/">8 phases of a kitchen renovation</a> go through the schedule.
+          Get at least three written quotes for the same scope; our guide to
+          <a href="/guides/hiring-contractors/">hiring a contractor</a> covers how to compare them.
+        </p>
+
+        <h2 id="worth-it">Is it worth it at resale?</h2>
+        <p>
+          The 2025 Cost vs. Value Report estimates that a midrange minor kitchen remodel recoups 113 % of its cost when
+          the home sells. A midrange major remodel recoups 51 % and an upscale major remodel 36 %. On those
+          numbers, a minor remodel is the one kitchen project that pays for itself.
+        </p>
+
+        <h2 id="materials">Work out the materials</h2>
+        <p>
+          The <a href="/tools/flooring-calculator/">flooring calculator</a> gives the boxes of flooring with waste, and the
+          <a href="/tools/paint-calculator/">paint calculator</a> the gallons for the walls and ceiling. For the whole
+          budget, the <a href="/tools/budget-contingency-calculator/">budget and contingency calculator</a> splits
+          materials, labor and fees.
+        </p>
+
+        <h2 id="track">Keep the real cost on record</h2>
+        <p>
+          With cabinets, counters and appliances bought from different places, the total gets lost fast. Log each price
+          the day you pay it. See <a href="/use-cases/kitchen-renovation/">how to track a kitchen renovation in Home
+          Stories</a>, with every appliance and worktop price, the trade sequence and before-and-after photos. Remodeling
+          a bathroom too? Read <a href="/guides/bathroom-remodel-cost/">what a bathroom remodel costs</a>.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Plan the kitchen on your iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories is free on iPhone and iPad. The budget, tasks, photos, notes and documents sit in one project on
+          your own device. Pro is an optional one-time purchase, not a subscription.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="us-guide-footer"
+          data-umami-event-slug="kitchen-remodel-cost"
+          data-umami-event-lang="en"
+        >
+          Get Home Stories free on the App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>
