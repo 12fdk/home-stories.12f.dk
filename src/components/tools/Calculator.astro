@@ -475,6 +475,11 @@ const inputValue = (n: number) => (textInputs ? nf(n, 6, false) : String(n));
     display: grid;
     gap: 1.1rem;
   }
+  /* Grid items default to min-width: auto; without this the input row runs
+     past the form at 390px. */
+  .hs-calc__field {
+    min-width: 0;
+  }
   .hs-calc__label {
     display: block;
     font-weight: 600;
