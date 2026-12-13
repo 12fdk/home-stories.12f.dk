@@ -1,0 +1,109 @@
+---
+/**
+ * The calculator hub of one language (#194): /de/rechner/, /it/calcolatori/,
+ * /nl/rekenhulp/. Lists that language's calculator pages and links to the
+ * English ones. The localized footer's "Calculators" link points here.
+ */
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import { localToolLocale, localToolPages, toolHubAlternates } from "../../data/toolsLocal";
+import { tools, type ToolLang } from "../../data/tools";
+import { getLocale, localeHref } from "../../i18n/locales";
+
+interface Props {
+  lang: ToolLang;
+}
+
+const { lang } = Astro.props;
+const locale = localToolLocale(lang)!;
+const ui = locale.page!;
+const hub = locale.hub!;
+const pages = localToolPages.filter((p) => p.lang === lang);
+const url = new URL(hub.path, Astro.site).href;
+const homePath = localeHref(lang);
+const imageOf = (slug: string) => tools.find((t) => t.slug === slug)!.image;
+
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: hub.h1,
+  description: hub.metaDescription,
+  url,
+  inLanguage: getLocale(lang)!.hreflang,
+  isPartOf: { "@type": "WebSite", name: "Home Stories", url: new URL("/", Astro.site).href },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: pages.length,
+    itemListElement: pages.map((p, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: new URL(p.path, Astro.site).href,
+      name: p.h1,
+    })),
+  },
+};
+---
+
+<BlogLayout
+  title={hub.metaTitle}
+  description={hub.metaDescription}
+  canonicalPath={hub.path}
+  lang={lang}
+  alternates={toolHubAlternates()}
+  extraSchema={[collectionSchema]}
+  breadcrumbs={[
+    { name: ui.home, path: homePath },
+    { name: ui.hub, path: hub.path },
+  ]}
+  hideAppBanner={true}
+>
+  <main class="hs-wrap pb-24 pt-10 md:pb-36 md:pt-16">
+    <nav aria-label={ui.breadcrumb} class="hs-soft mb-10 md:mb-16">
+      <a href={homePath} class="hover:underline">{ui.home}</a>
+    </nav>
+
+    <header class="hs-grid items-end gap-y-10">
+      <div class="col-span-12 md:col-span-6">
+        <h1 class="hs-title m-0 max-w-[24ch]">{hub.h1}</h1>
+        {hub.intro.map((paragraph, i) => <p class={`m-0 mt-6 max-w-[48ch] ${i === 0 ? "hs-lead" : ""}`} data-speakable={i === 0 ? true : undefined}>{paragraph}</p>)}
+      </div>
+      <figure class="col-span-12 m-0 overflow-hidden md:col-span-6">
+        <img
+          src="/stock/tool-calculators.webp"
+          alt=""
+          width={1024}
+          height={768}
+          loading="eager"
+          class="aspect-[4/3] w-full object-cover"
+        />
+      </figure>
+    </header>
+
+    <ul class="hs-grid m-0 mt-16 list-none gap-y-12 p-0 md:mt-20">
+      {
+        pages.map((p) => (
+          <li class="col-span-12 m-0 sm:col-span-6">
+            <a href={p.path} class="group block">
+              <span class="block overflow-hidden">
+                <img
+                  src={imageOf(p.tool)}
+                  alt=""
+                  width={640}
+                  height={480}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </span>
+              <span class="hs-lead mt-4 block font-semibold group-hover:underline">{p.label}</span>
+              <span class="mt-2 block">{p.summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="m-0 mt-16 max-w-[60ch]">
+      <a href="/tools/" hreflang="en" class="hs-link">{ui.moreInEnglish}</a>
+    </p>
+  </main>
+</BlogLayout>

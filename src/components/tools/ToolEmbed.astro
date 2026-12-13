@@ -1,0 +1,104 @@
+---
+/**
+ * <ToolEmbed>: any calculator, in any of the site's calculator languages, on
+ * any page (#194). The bathroom and kitchen cost guides use it for their cost
+ * estimate; a paint or flooring guide can drop in the full calculator.
+ *
+ * Props
+ *   tool       Which calculator. A calculator key or an English page slug:
+ *              "cost"   renovation cost: area × low/high price per m² (or per
+ *                       sq ft) + contingency %. No page of its own.
+ *              "budget" | "budget-contingency-calculator"
+ *              "paint"  | "paint-calculator"
+ *              "tile"   | "tile-calculator"
+ *              "flooring" | "flooring-calculator"
+ *   lang       "en" | "da" | "de" | "it" | "nl". Labels, hints and the
+ *              number format (decimal comma for da/de/it/nl). Default "en".
+ *   units      "metric" | "imperial": the system the form starts in, and the
+ *              system `values` are given in. Default "metric". For "en" with
+ *              no `units`, the visitor's saved choice or browser decides.
+ *   unitSwitch Show the metric/imperial switch. Default: true for "en",
+ *              false for the others (they are metric only).
+ *   currency   ISO 4217 code: "EUR", "USD", "DKK", "GBP" … Money fields and
+ *              results show it. Default: EUR for de/it/nl, DKK for da, none
+ *              for en (plain numbers). Required for tool "cost".
+ *   values     Starting values by field name, in `units`. Fields:
+ *                cost:     area, priceLow, priceHigh, contingencyPct
+ *                          (priceLow and priceHigh are REQUIRED: pass the
+ *                          price per m² or per sq ft your page's sources give)
+ *                budget:   materials, labour, fees, other, contingencyPct
+ *                paint:    length, width, height, openings, coats, coverage, tinSize
+ *                tile:     length, width, extraArea, tileLength, tileWidth, wastePct, tilesPerBox
+ *                flooring: length, width, extraArea, wastePct, packCoverage
+ *              Percentages are plain numbers (20 = 20 %).
+ *   heading    Optional visible heading above the form (an h2 by default).
+ *   headingLevel  2 or 3. Default 2.
+ *   id         Element id prefix. Needed only when the same tool is embedded
+ *              twice on one page. Default: the calculator key.
+ *
+ * The maths and the number parsing live in src/utils/calculators.mjs; field
+ * and result labels per language in src/data/toolsLocal/. Nothing typed is
+ * sent or saved. The first result is computed at build time.
+ *
+ * Examples
+ *   <ToolEmbed tool="cost" lang="it" currency="EUR"
+ *     values={{ area: 5, priceLow: 1000, priceHigh: 1800, contingencyPct: 15 }} />
+ *   <ToolEmbed tool="cost" lang="en" units="imperial" currency="USD"
+ *     values={{ area: 40, priceLow: 250, priceHigh: 450, contingencyPct: 15 }} />
+ */
+import Calculator from "./Calculator.astro";
+import type { Calc, ToolLang } from "../../data/tools";
+import { toolForm, DEFAULT_CURRENCY } from "../../data/toolsLocal";
+
+type ToolKey =
+  | Calc
+  | "budget-contingency-calculator"
+  | "paint-calculator"
+  | "tile-calculator"
+  | "flooring-calculator";
+
+interface Props {
+  tool: ToolKey;
+  lang?: ToolLang;
+  units?: "metric" | "imperial";
+  unitSwitch?: boolean;
+  currency?: string;
+  values?: Record<string, number>;
+  heading?: string;
+  headingLevel?: 2 | 3;
+  id?: string;
+}
+
+const SLUG_TO_CALC: Record<string, Calc> = {
+  "budget-contingency-calculator": "budget",
+  "paint-calculator": "paint",
+  "tile-calculator": "tile",
+  "flooring-calculator": "flooring",
+};
+
+const { tool, lang = "en", units, unitSwitch, values, heading, headingLevel = 2, id } = Astro.props;
+const calc: Calc = SLUG_TO_CALC[tool] ?? (tool as Calc);
+const currency = Astro.props.currency ?? DEFAULT_CURRENCY[lang];
+const form = toolForm(calc, lang);
+
+if (calc === "cost") {
+  if (!currency) throw new Error('<ToolEmbed tool="cost"> needs a currency');
+  if (values?.priceLow === undefined || values?.priceHigh === undefined) {
+    throw new Error('<ToolEmbed tool="cost"> needs values.priceLow and values.priceHigh from the page\'s sources');
+  }
+}
+const Heading = headingLevel === 3 ? "h3" : "h2";
+---
+
+<section class="hs-embed not-prose my-12" aria-label={heading ? undefined : form.label} lang={lang}>
+  {heading && <Heading class="hs-lead m-0 mb-6 font-semibold">{heading}</Heading>}
+  <Calculator
+    form={form}
+    lang={lang}
+    units={units}
+    unitSwitch={unitSwitch}
+    currency={currency}
+    values={values}
+    id={id ?? `embed-${calc}`}
+  />
+</section>
