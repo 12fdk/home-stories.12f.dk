@@ -10,13 +10,13 @@ import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = costGuidePage("bathroom", "it").path;
+const guide = costGuidePage("bathroom", "it");
+const path = guide.path;
 // hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
 const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
-const title = "Ristrutturazione bagno: costi 2026 al m², fasi e bonus";
-const description =
-  "Quanto costa rifare un bagno nel 2026: prezzi al metro quadro e per dimensione, le voci del preventivo, l'ordine dei lavori, CILA, impianti a norma e detrazione del 50%.";
+const title = guide.title;
+const description = guide.description;
 const published = "2026-12-13";
 const image = "/stock/31.webp";
 const imageAlt =

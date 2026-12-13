@@ -10,13 +10,13 @@ import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = costGuidePage("kitchen", "it").path;
+const guide = costGuidePage("kitchen", "it");
+const path = guide.path;
 // hreflang: every kitchen guide, from the shared set (src/data/costGuideSets.ts).
 const alternates = costGuideAlternates("kitchen");
 const url = new URL(path, Astro.site).href;
-const title = "Ristrutturazione cucina: costi 2026, fasi e bonus mobili";
-const description =
-  "Quanto costa rifare la cucina nel 2026: prezzi al metro quadro, voci del preventivo da impianti a mobili, l'ordine dei lavori, CILA, gas a norma, detrazione del 50% e bonus mobili.";
+const title = guide.title;
+const description = guide.description;
 const published = "2026-12-13";
 const image = "/stock/06.webp";
 const imageAlt =

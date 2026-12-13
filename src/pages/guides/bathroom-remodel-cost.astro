@@ -17,14 +17,14 @@ import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = costGuidePage("bathroom", "en").path;
+const guide = costGuidePage("bathroom", "en");
+const path = guide.path;
 // hreflang: every bathroom guide, from the shared set (src/data/costGuideSets.ts).
 const alternates = costGuideAlternates("bathroom");
 const url = new URL(path, Astro.site).href;
-const title = "Bathroom Remodel Cost in 2026: Price per Sq Ft + Calculator";
+const title = guide.title;
 const h1 = "How much does a bathroom remodel cost in 2026?";
-const description =
-  "What a bathroom remodel costs in 2026: national medians, price per square foot by bathroom size, labor vs. materials, permits, and a calculator for your own bathroom.";
+const description = guide.description;
 const published = "2026-12-13";
 const image = "/stock/17.webp";
 const imageAlt = "A bathroom mid-remodel with the wall framing open, new plumbing pipes in the studs and tools on the floor";

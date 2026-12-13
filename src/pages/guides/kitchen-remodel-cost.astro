@@ -16,14 +16,14 @@ import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
-const path = costGuidePage("kitchen", "en").path;
+const guide = costGuidePage("kitchen", "en");
+const path = guide.path;
 // hreflang: every kitchen guide, from the shared set (src/data/costGuideSets.ts).
 const alternates = costGuideAlternates("kitchen");
 const url = new URL(path, Astro.site).href;
-const title = "Kitchen Remodel Cost in 2026: Price per Sq Ft + Calculator";
+const title = guide.title;
 const h1 = "How much does a kitchen remodel cost in 2026?";
-const description =
-  "What a kitchen remodel costs in 2026: national medians, cost by kitchen size, cabinets per linear foot, where the money goes, permits, and a calculator.";
+const description = guide.description;
 const published = "2026-12-13";
 const image = "/stock/16.webp";
 const imageAlt = "A kitchen mid-remodel with the wall framing open, an unfinished countertop and tools on the floor";
