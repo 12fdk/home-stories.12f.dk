@@ -4,16 +4,20 @@
 // at pos ~34 with no clicks: they want a guide. This is that guide, and it links
 // to /da/use-cases/bathroom-remodel/ (and back). Every figure has a source in
 // the "Kilder" list; check them again before changing a number.
+// #193: this page owns the informational and cost queries ("renovering af
+// badeværelse", "nyt badeværelse", "hvad koster et nyt badeværelse"); the
+// use-case page owns the app and planning-tool queries. Keep them apart.
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 
 const path = "/da/renovering-af-badevaerelse/";
 const url = new URL(path, Astro.site).href;
-const title = "Renovering af badeværelse: trin, pris og tidsplan (2026)";
+const title = "Renovering af badeværelse: hvad koster et nyt badeværelse? (2026)";
 const description =
-  "Sådan renoverer du et badeværelse: rækkefølgen for håndværkerne, hvad et nyt bad koster i 2026, hvor lang tid det tager, og hvilke regler du skal kende.";
+  "Hvad koster et nyt badeværelse i 2026? Se prisen pr. m², rækkefølgen for håndværkerne, hvor lang tid renoveringen tager, og reglerne for vådrum.";
 const published = "2026-12-11";
+const modified = "2026-12-13";
 const image = "/stock/29.webp";
 const imageAlt =
   "Et badeværelse midt i renoveringen med blottede vægstolper, nye rør og en væg, der er halvt flisebelagt";
@@ -102,7 +106,7 @@ const articleSchema = {
   description,
   image: new URL(image, Astro.site).href,
   datePublished: new Date(published).toISOString(),
-  dateModified: new Date(published).toISOString(),
+  dateModified: new Date(modified).toISOString(),
   inLanguage: "da",
   author: {
     "@type": "Person",
@@ -160,7 +164,7 @@ const sources = [
   articleSchema={articleSchema}
   extraSchema={[howToSchema]}
   publishedTime={new Date(published).toISOString()}
-  modifiedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(modified).toISOString()}
   author="Robert Jensen"
   tags={["renovering af badeværelse", "nyt badeværelse"]}
   breadcrumbs={[
@@ -179,7 +183,7 @@ const sources = [
 
       <header class="hs-grid gap-y-6">
         <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
-          Renovering af badeværelse: trin, pris og tidsplan
+          Renovering af badeværelse: pris, trin og tidsplan for et nyt badeværelse
         </h1>
         <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
           Af Robert Jensen · <time datetime={published}>11. december 2026</time>
@@ -307,9 +311,9 @@ const sources = [
           skal købe, og skriv flisens partinummer ned, så du kan købe flere i samme nuance.
         </p>
         <p>
-          Vi har lavet Home Stories til netop det. Se
-          <a href="/da/use-cases/bathroom-remodel/">hvordan du sætter et badeværelsesprojekt op i Home Stories</a>
-          med budget, opgaver i rækkefølge og billeder af alt det, fliserne skjuler.
+          Vi har lavet Home Stories til netop det:
+          <a href="/da/use-cases/bathroom-remodel/">hold styr på badeværelsesprojektet i appen</a>, med budget, opgaver i
+          rækkefølge og billeder af alt det, fliserne skjuler.
         </p>
 
         <h2 id="kilder">Kilder</h2>

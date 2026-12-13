@@ -59,6 +59,8 @@ Clusters of the published articles:
 - [How to hire and manage a contractor](https://home-stories.12f.dk/guides/hiring-contractors/)
 - [How long a renovation takes, and the sequence](https://home-stories.12f.dk/guides/renovation-timelines/)
 - [Apps and tools for tracking a renovation](https://home-stories.12f.dk/guides/renovation-apps/)
+- [Bathroom remodel cost in the US, 2026, with a calculator](https://home-stories.12f.dk/guides/bathroom-remodel-cost/)
+- [Kitchen remodel cost in the US, 2026, with a calculator](https://home-stories.12f.dk/guides/kitchen-remodel-cost/)
 - [All guides](https://home-stories.12f.dk/guides/)
 - [Use cases — kitchen, bathroom, garage, garden, rental, house flipping and more](https://home-stories.12f.dk/use-cases/)
 - [Features — iPad, time tracking, widgets, offline and no account; sharing, iCloud sync and PDF export (Pro)](https://home-stories.12f.dk/features/)
