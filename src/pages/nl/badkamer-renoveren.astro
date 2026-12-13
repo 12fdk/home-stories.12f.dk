@@ -1,0 +1,370 @@
+---
+// Nederlandse gids: badkamer renoveren, met kosten (#196, part of #192).
+// Written for the Dutch search "badkamer renoveren kosten" (Google NL
+// autocomplete, Dec 2026: "badkamer renoveren kosten", "badkamer renoveren
+// prijs", "nieuwe badkamer kosten", "badkamer verbouwen kosten per m2"). Not a
+// translation of the Danish guide. Every figure has a source in the "Bronnen"
+// list; check them again before changing a number. The calculator's starting
+// prices are the low end of Trustoo's all-in range and the high end of
+// Verbouwstart's "standaard" range, both cited below.
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { nlGuides } from "../../data/localGuides/nl";
+
+const guide = nlGuides.find((g) => g.slug === "badkamer-renoveren")!;
+const path = guide.path;
+const url = new URL(path, Astro.site).href;
+const title = guide.metaTitle;
+const description = guide.metaDescription;
+const published = guide.published;
+const image = "/stock/29.webp";
+const imageAlt =
+  "Een badkamer midden in de verbouwing, met open wandstijlen, nieuwe leidingen en een half betegelde muur";
+const ctaUrl = appStoreUrl("nl-guide-badkamer", { storefront: "nl" });
+
+// Starting values for the calculator: a 6 m² badkamer, € 1.100-2.600 per m²
+// (Trustoo all-in low, Verbouwstart "standaard" high), 15 % buffer (IkbenBint).
+const calc = { area: 6, priceLow: 1100, priceHigh: 2600, contingencyPct: 15 };
+
+const steps = [
+  {
+    name: "Ontwerp, offertes en bestellen",
+    text: "Teken de nieuwe indeling, vraag offertes aan en bestel tegels, sanitair en de douchewand voordat het slopen begint. Wat lang onderweg is, houdt anders de hele verbouwing op.",
+  },
+  {
+    name: "Slopen en afvoeren",
+    text: "De oude tegels, het sanitair en vaak ook de dekvloer gaan eruit. Is het huis van voor 1994, laat dan eerst controleren of er asbest in de tegellijm, de vloer of de kitten zit.",
+  },
+  {
+    name: "Leidingwerk",
+    text: "De loodgieter legt nieuwe water- en afvoerleidingen en zet ze op de plek van de nieuwe douche, wastafel en het toilet. Verplaats je het toilet, dan moet de afvoer mee.",
+  },
+  {
+    name: "Elektra en ventilatie",
+    text: "De elektricien legt leidingen voor verlichting, stopcontacten, een elektrische vloerverwarming en de mechanische afzuiging.",
+  },
+  {
+    name: "Vloer en wanden klaarmaken",
+    text: "Een nieuwe dekvloer op afschot naar de afvoer, en wanden die vlak en stevig genoeg zijn om op te tegelen.",
+  },
+  {
+    name: "Waterdichting en droogtijd",
+    text: "De natte zone krijgt een waterdichte laag. Dekvloer en waterdichting moeten droog zijn voordat de tegelzetter begint. Zet de droogtijd uit het technisch blad als aparte stap in de planning.",
+  },
+  {
+    name: "Tegelen en voegen",
+    text: "De tegelzetter betegelt vloer en wanden en voegt af.",
+  },
+  {
+    name: "Plafond en schilderwerk",
+    text: "Een nieuw of verlaagd plafond, eventueel met inbouwspots, en schilderwerk op de muren die niet betegeld zijn.",
+  },
+  {
+    name: "Afmonteren",
+    text: "De loodgieter plaatst douche, wastafel, toilet en kranen. De elektricien sluit verlichting en afzuiging aan.",
+  },
+  {
+    name: "Kitten en opleveren",
+    text: "Kitvoegen in de hoeken en rond de douchebak komen als laatste. Loop daarna alles na met de aannemer en schrijf op wat nog moet gebeuren.",
+  },
+];
+
+const faq = [
+  {
+    question: "Wat kost het om een badkamer te renoveren in 2026?",
+    answer:
+      "Trustoo noemt voor een badkamer van 5 tot 10 m² € 8.500 tot € 15.000 inclusief sanitair en tegels, en voor een kleine badkamer van 3 tot 4 m² € 8.250 tot € 12.000. Verbouwstart komt voor een standaardbadkamer van 6 tot 7 m² uit op € 13.000 tot € 15.500 inclusief btw. Houd daarbovenop 10 tot 15 procent aan voor onvoorziene kosten.",
+  },
+  {
+    question: "Wat kost een badkamer per m²?",
+    answer:
+      "Trustoo rekent € 1.100 tot € 1.700 per m² inclusief sanitair en tegels, of € 700 tot € 1.200 per m² voor alleen het werk. Verbouwstart noemt € 1.400 tot € 2.000 per m² voor een budgetbadkamer, € 1.800 tot € 2.600 voor een standaardbadkamer en € 3.400 tot € 4.500 voor een luxe badkamer, inclusief btw.",
+  },
+  {
+    question: "Waarom is een kleine badkamer per m² duurder?",
+    answer:
+      "Omdat een deel van het werk altijd hetzelfde is, hoe klein de ruimte ook is. Slopen, leidingwerk en waterdichting moeten in elke badkamer gebeuren. Trustoo noemt die vaste kosten als reden dat de prijs per m² bij een kleine badkamer hoger ligt.",
+  },
+  {
+    question: "Hoe lang duurt een badkamerrenovatie?",
+    answer:
+      "Trustoo en Verbouwstart noemen allebei twee tot drie weken voor de verbouwing zelf. Verbouwstart rekent daarvoor nog twee tot vier weken voor ontwerp en offertes. Droogtijd en tegels met een lange levertijd zijn de gewone oorzaken van uitloop.",
+  },
+  {
+    question: "Heb ik een vergunning nodig voor een nieuwe badkamer?",
+    answer:
+      "Doe de Vergunningcheck in het Omgevingsloket; daar ziet de Rijksoverheid of je een vergunning of sloopmelding nodig hebt. Huur je, dan heb je voor het aanpassen van de badkamer altijd toestemming van de verhuurder nodig. In een appartement kan de VvE eigen regels hebben.",
+  },
+  {
+    question: "Betaal ik 9 of 21 procent btw op een nieuwe badkamer?",
+    answer:
+      "Bijna alles valt onder 21 procent. Het 9-procenttarief geldt volgens de Belastingdienst alleen voor isoleren, schilderen, stukadoren en behangen in een woning die ouder is dan 2 jaar. Laat de stukadoor en de schilder hun werk apart op de offerte zetten.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "nl",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Zo renoveer je een badkamer, stap voor stap",
+  inLanguage: "nl",
+  totalTime: "P3W",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Trustoo: Wat kost een nieuwe badkamer in 2026? (kostendata bijgewerkt 23 november 2026)",
+    url: "https://trustoo.nl/kosten/badkamer-renovatie-kosten/",
+  },
+  {
+    label: "Verbouwstart: Badkamer verbouwen kosten 2026 (prijspeil juli 2026, gecontroleerd 27 september 2026)",
+    url: "https://www.verbouwstart.nl/verbouwkosten-badkamer/",
+  },
+  {
+    label: "BouwCtrl: Wat kost een verbouwing per m²? (bijgewerkt november 2026)",
+    url: "https://bouwctrl.nl/blog/wat-kost-een-verbouwing",
+  },
+  {
+    label: "IkbenBint: Financiële planning voor je verbouwing (5 december 2026)",
+    url: "https://ikbenbint.nl/artikelen/financiele-planning-voor-je-verbouwing",
+  },
+  {
+    label: "Belastingdienst: Btw-tarief werkzaamheden aan woningen",
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/werkzaamheden_aan_woningen/werkzaamheden_aan_woningen",
+  },
+  {
+    label: "Rijksoverheid: Checken of vergunning nodig is voor (ver)bouwen",
+    url: "https://www.rijksoverheid.nl/onderwerpen/bouwregelgeving/checken-of-vergunning-nodig-is-voor-ver-bouwen",
+  },
+  {
+    label: "Rijksoverheid: Mag ik mijn huurwoning verbouwen of renoveren?",
+    url: "https://www.rijksoverheid.nl/onderwerpen/woning-huren/vraag-en-antwoord/mag-ik-mijn-huurwoning-verbouwen-of-renoveren",
+  },
+  {
+    label: "Rijksoverheid: De belangrijkste asbestregels",
+    url: "https://www.rijksoverheid.nl/onderwerpen/asbest/asbestregels",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="nl"
+  alternates={guide.alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["badkamer renoveren kosten", "nieuwe badkamer kosten", "badkamer verbouwen"]}
+  breadcrumbs={[
+    { name: "Home", path: "/nl/" },
+    { name: "Badkamer renoveren", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Kruimelpad" class="hs-soft mb-10 md:mb-16">
+        <a href="/nl/" class="hover:underline">Home</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Badkamer renoveren</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          {guide.h1}
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Door Robert Jensen · <time datetime={published}>13 december 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Een badkamer renoveren kost in 2026 meestal € 1.100 tot € 2.600 per m², inclusief tegels en sanitair. Voor een
+          badkamer van 5 tot 10 m² is dat vaak € 8.500 tot € 15.000. De verbouwing zelf duurt twee tot drie weken, als de
+          volgorde klopt.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Een badkamer is klein, maar er komen veel vakmensen langs: de sloper, de loodgieter, de elektricien, de
+          tegelzetter en vaak een stukadoor. Het meeste geld gaat naar werk dat je na afloop niet meer ziet, achter de
+          tegels. Deze gids zet op een rij wat een badkamerrenovatie in Nederland kost, waar het geld naartoe gaat, in welke
+          volgorde het werk gebeurt en welke regels je moet kennen.
+        </p>
+
+        <h2 id="kosten">Wat kost een badkamer renoveren?</h2>
+        <p>
+          De prijsgidsen rekenen per vierkante meter vloer, en ze tellen niet allemaal hetzelfde mee. Daarom staan ze hier
+          naast elkaar:
+        </p>
+        <ul>
+          <li><strong>Trustoo:</strong> € 1.100 tot € 1.700 per m² inclusief sanitair en tegels, of € 700 tot € 1.200 per m² voor alleen het werk. Een badkamer van 5 tot 10 m² kost volgens Trustoo € 8.500 tot € 15.000, een kleine van 3 tot 4 m² € 8.250 tot € 12.000.</li>
+          <li><strong>Verbouwstart:</strong> € 1.400 tot € 2.000 per m² voor een budgetbadkamer, € 1.800 tot € 2.600 voor een standaardbadkamer en € 3.400 tot € 4.500 voor een luxe badkamer, inclusief btw, sloop, leidingwerk en afwerking. Een standaardbadkamer van 6 tot 7 m² komt daarmee op € 13.000 tot € 15.500.</li>
+          <li><strong>BouwCtrl:</strong> € 800 tot € 2.000 per m² inclusief btw en arbeid, of vanaf € 4.000 tot meer dan € 20.000 voor de hele badkamer.</li>
+        </ul>
+        <p>
+          Een kleine badkamer is per m² duurder dan een grote. Slopen, leidingwerk en waterdichting moeten altijd gebeuren,
+          ook in een toiletruimte met een douche. Reken dus niet blind met de laagste prijs per m² als je badkamer klein is.
+        </p>
+
+        <h3 id="posten">Waar gaat het geld naartoe?</h3>
+        <p>Trustoo splitst het werk op in posten (arbeid en montagemateriaal, zonder tegels en sanitair):</p>
+        <ul>
+          <li>Slopen en afvoeren: € 1.200 tot € 1.800</li>
+          <li>Leidingwerk voor water en afvoer: € 1.250 tot € 2.200</li>
+          <li>Elektra aanpassen: € 300 tot € 1.000</li>
+          <li>Tegelwerk: € 50 tot € 70 per m² arbeid</li>
+          <li>Mechanische ventilatie of afzuiging: € 150 tot € 500</li>
+        </ul>
+        <p>
+          Een badkamerspecialist rekent volgens Trustoo € 40 tot € 60 per uur. Wat het meest aan de prijs trekt: of de
+          douche, het toilet en de afvoer op dezelfde plek blijven, hoe groot en hoe duur de tegels zijn, en wat je
+          tegenkomt als de oude tegels eraf zijn.
+        </p>
+
+        <h2 id="rekenhulp">Reken je eigen badkamer uit</h2>
+        <p>
+          Vul de vloeroppervlakte van je badkamer in. De prijzen staan op € {calc.priceLow.toLocaleString("nl-NL")} en
+          € {calc.priceHigh.toLocaleString("nl-NL")} per m²: de onderkant van Trustoo en de bovenkant van een
+          standaardbadkamer bij Verbouwstart. Wil je een luxe badkamer, zet de hoge prijs dan op € 4.500. De buffer van 15
+          procent is de bovenkant van wat experts aanraden.
+        </p>
+      </div>
+
+      <ToolEmbed tool="cost" lang="nl" currency="EUR" values={calc} heading="Kostenraming voor je badkamer" />
+
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Experts raden aan om 10 tot 15 procent van het hele budget achter de hand te houden voor wat je pas ziet
+          als de muren open zijn. Let ook op stelposten in een offerte: bedragen voor werk waarvan de prijs nog niet vaststaat,
+          en die in de praktijk vaak hoger uitvallen. Met de <a href="/tools/budget-contingency-calculator/" hreflang="en">budgetrekenhulp</a>
+          (in het Engels, maar hij werkt met euro's) reken je een buffer uit over je eigen offertes.
+        </p>
+
+        <h2 id="btw">Btw: 21 procent, met één uitzondering</h2>
+        <p>
+          Op een nieuwe badkamer betaal je bijna overal 21 procent btw, op het materiaal en op het werk. Het lage tarief van
+          9 procent geldt volgens de Belastingdienst alleen voor isoleren, schilderen, stukadoren en behangen, en dan alleen
+          in een woning die ouder is dan 2 jaar. Laat de aannemer het stucwerk en het schilderwerk daarom apart op de
+          offerte en de factuur zetten.
+        </p>
+
+        <h2 id="planning">Hoe lang duurt een badkamerrenovatie?</h2>
+        <p>
+          Trustoo en Verbouwstart rekenen allebei twee tot drie weken voor de verbouwing zelf. Verbouwstart rekent daarvoor
+          nog twee tot vier weken voor ontwerp en offertes. Een badkamer loopt bijna altijd uit om dezelfde redenen:
+        </p>
+        <ul>
+          <li><strong>Droogtijd.</strong> Een nieuwe dekvloer en de waterdichting moeten droog zijn voordat er getegeld wordt. De droogtijd staat in het technisch blad van het product en laat zich niet inkorten.</li>
+          <li><strong>Levertijd.</strong> Bestel tegels, douchewand en badmeubel voordat er gesloopt wordt. Ontbreekt er één doos tegels, dan staat alles stil.</li>
+          <li><strong>Vakmensen die op elkaar wachten.</strong> De tegelzetter kan niet beginnen voordat loodgieter en elektricien klaar zijn. Schuift één van hen een paar dagen op, dan schuift de rest mee.</li>
+        </ul>
+
+        <h2 id="stappenplan">Stappenplan: wie komt wanneer</h2>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Maak foto's van de leidingen, de afvoerput, de kabels en de waterdichting voordat de tegels erop gaan. Die foto's
+          heb je nodig als er over een paar jaar een lekkage is, of als je het huis verkoopt.
+        </p>
+
+        <h2 id="regels">Vergunning, huur, VvE en asbest</h2>
+        <ul>
+          <li><strong>Vergunning.</strong> Doe de Vergunningcheck in het Omgevingsloket. De Rijksoverheid verwijst daarnaar om te zien of je een vergunning of een sloopmelding nodig hebt.</li>
+          <li><strong>Huurwoning.</strong> Voor het aanpassen van de badkamer heb je altijd toestemming van de verhuurder nodig.</li>
+          <li><strong>Appartement.</strong> Vraag bij de VvE na welke regels gelden voordat je vakmensen inhuurt.</li>
+          <li><strong>Asbest.</strong> Asbest kan zitten in materialen die voor 1994 zijn gemaakt. Twijfel je bij een ouder huis, laat het dan onderzoeken voordat je tegels eraf slaat, en meld het verwijderen vooraf bij de gemeente.</li>
+        </ul>
+
+        <h2 id="bijhouden">Houd budget, taken en foto's bij</h2>
+        <p>
+          Een badkamer heeft veel kleine posten: tegels per m², tegellijm, voegmiddel, kranen en een factuur van elke
+          vakman. Schrijf elke uitgave op de dag zelf op, dan weet je altijd hoeveel er nog over is. Met de
+          <a href="/tools/tile-calculator/" hreflang="en">tegelrekenhulp</a> reken je uit hoeveel dozen tegels je nodig hebt.
+          Noteer het partijnummer, zodat bijkopen straks dezelfde kleur geeft. Voor het plafond en de muren die geverfd
+          worden is er de <a href="/nl/rekenhulp/verf-berekenen/">rekenhulp voor verf</a>, en voor een vloer buiten de
+          natte ruimte de <a href="/nl/rekenhulp/vloer-berekenen/">rekenhulp voor laminaat en vloeren</a>.
+        </p>
+        <p>
+          Daar hebben we Home Stories voor gemaakt. Lees
+          <a href="/nl/use-cases/bathroom-remodel/">hoe je een badkamerverbouwing opzet in Home Stories</a>,
+          met budget, de volgorde als taken en foto's van alles wat achter de tegels verdwijnt. Ga je ook de keuken
+          aanpakken? Lees dan <a href="/nl/keuken-renoveren/">wat een keuken renoveren kost</a>.
+        </p>
+
+        <h2 id="bronnen">Bronnen</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Veelgestelde vragen" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Plan je badkamer op je iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories is gratis op iPhone en iPad. Budget, taken, foto's, notities en documenten staan in één project, op
+          je eigen toestel. Pro is een optionele eenmalige aankoop.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="nl-guide-footer"
+          data-umami-event-slug="badkamer-renoveren"
+          data-umami-event-lang="nl"
+        >
+          Download Home Stories gratis in de App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>
