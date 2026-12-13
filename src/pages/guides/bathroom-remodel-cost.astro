@@ -1,0 +1,380 @@
+---
+// US bathroom remodel cost guide (#198, part of #192). Written for the US
+// search "bathroom remodel cost" / "how much does a bathroom remodel cost":
+// USD, square feet, US trades and permits. Not a translation of the Danish
+// guide; it is its hreflang alternate. Every figure has a source in the
+// "Sources" list; check them again before changing a number.
+//
+// A standalone article, not a src/data/guides.ts entry: those are topic hubs
+// (a CollectionPage of posts), this is one article with a calculator.
+//
+// Keeps off the queries of its neighbours: /use-cases/bathroom-remodel/ is the
+// app page ("bathroom remodel planner app"), the blog posts own the timeline
+// and the order of work. This page owns the cost.
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const path = "/guides/bathroom-remodel-cost/";
+const url = new URL(path, Astro.site).href;
+const title = "Bathroom Remodel Cost in 2026: Price per Sq Ft + Calculator";
+const h1 = "How much does a bathroom remodel cost in 2026?";
+const description =
+  "What a bathroom remodel costs in 2026: national medians, price per square foot by bathroom size, labor vs. materials, permits, and a calculator for your own bathroom.";
+const published = "2026-12-13";
+const image = "/stock/17.webp";
+const imageAlt = "A bathroom mid-remodel with the wall framing open, new plumbing pipes in the studs and tools on the floor";
+const ctaUrl = appStoreUrl("us-guide-bathroom-cost", { storefront: "us" });
+
+// hreflang: the bathroom guides of #195–#198 are alternates of each other.
+const alternates = [
+  { hreflang: "en", href: url },
+  { hreflang: "da", href: new URL("/da/renovering-af-badevaerelse/", Astro.site).href },
+  { hreflang: "it", href: new URL("/it/ristrutturazione-bagno/", Astro.site).href },
+  { hreflang: "nl", href: new URL("/nl/badkamer-renoveren/", Astro.site).href },
+  { hreflang: "de", href: new URL("/de/badsanierung-kosten/", Astro.site).href },
+  { hreflang: "x-default", href: url },
+];
+
+// Calculator start values. A 40 sq ft full bath (5 × 8 ft) sits in Block
+// Renovation's 35–50 sq ft guest/hall bath row, $10,000–$25,000; divided by
+// 40 sq ft that is $250–$625 per sq ft. Contingency: Block says 10–20 %.
+const calc = { area: 40, priceLow: 250, priceHigh: 625, contingencyPct: 15 };
+
+const steps = [
+  {
+    name: "Measure the floor",
+    text: "Multiply length by width in feet. A standard 5 × 8 ft full bath is 40 sq ft.",
+  },
+  {
+    name: "Pick a price per square foot",
+    text: "Small bathrooms cost more per square foot than large ones. Use the range for your bathroom's size and the finish you want.",
+  },
+  {
+    name: "Multiply and add a contingency",
+    text: "Area times the low and the high price gives your range. Add 10–20 % on top for what you find behind the walls.",
+  },
+  {
+    name: "Check permits",
+    text: "Ask your city or county building department which permits the job needs, and add the fees.",
+  },
+  {
+    name: "Compare quotes on the same scope",
+    text: "Get at least three written quotes for the same list of work and check them against your range.",
+  },
+];
+
+const faq = [
+  {
+    question: "How much does a bathroom remodel cost in 2026?",
+    answer:
+      "Houzz's 2026 U.S. Bathroom Trends Study puts the median spend on a bathroom remodel at $15,000, and $25,000 for a major remodel in which at least the shower was upgraded. Block Renovation prices a 35–50 sq ft guest or hall bath at $10,000–$25,000 and a 75–100 sq ft primary bath at $25,000–$50,000. Add 10–20 % for surprises.",
+  },
+  {
+    question: "What does a bathroom remodel cost per square foot?",
+    answer:
+      "Block Renovation gives $80–$120 per sq ft for a cosmetic refresh, $150–$250 for a mid-range remodel, $250–$400 for a high-end one and $400–$600 or more for a luxury primary suite. Small bathrooms land at the top of those ranges, because the fixtures, the permit and the setup cost the same in a small room as in a big one.",
+  },
+  {
+    question: "How much does it cost to remodel a small bathroom?",
+    answer:
+      "Block Renovation puts a 15–25 sq ft powder room at $3,000–$12,000 and a 35–50 sq ft guest or hall bath at $10,000–$25,000. For a 40 sq ft bath that is about $250–$625 per sq ft.",
+  },
+  {
+    question: "How much of a bathroom remodel is labor?",
+    answer:
+      "In a typical mid-range bathroom remodel labor is 50–65 % of the total, materials 30–45 %, and permits, demolition and disposal 5–10 %, according to Block Renovation.",
+  },
+  {
+    question: "Do I need a permit to remodel a bathroom?",
+    answer:
+      "Usually, if you move or add plumbing, add electrical circuits or change walls. Rules are set by your city or county, so ask the building department before you start. Block Renovation puts bathroom permit fees at $100–$1,000, with separate plumbing and electrical permits on top in some places.",
+  },
+  {
+    question: "Is a bathroom remodel worth it when you sell?",
+    answer:
+      "The 2025 Cost vs. Value Report puts a midrange bath remodel at $26,138 nationally and estimates it recoups 80 % at resale. An upscale bath remodel costs $81,612 and recoups 42 %.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: h1,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "en-US",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to estimate the cost of a bathroom remodel",
+  inLanguage: "en-US",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Houzz: 2026 U.S. Houzz Bathroom Trends Study (September 30, 2026; 1,619 U.S. homeowners)",
+    url: "https://www.houzz.com/magazine/2026-u-s-houzz-bathroom-trends-study-stsetivw-vs~185833793",
+  },
+  {
+    label: "Block Renovation: Bathroom Remodeling Cost, 2026 Pricing (May 11, 2026)",
+    url: "https://www.blockrenovation.com/guides/cost/bathroom-remodel-cost",
+  },
+  {
+    label: "Journal of Light Construction: Cost vs. Value Report 2025, national averages",
+    url: "https://www.jlconline.com/cost-vs-value/2025/",
+  },
+  {
+    label: "U.S. Bureau of Labor Statistics: Occupational Outlook Handbook, Plumbers, Pipefitters, and Steamfitters (May 2025 wages)",
+    url: "https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm",
+  },
+  {
+    label: "U.S. Bureau of Labor Statistics: Occupational Outlook Handbook, Electricians (May 2025 wages)",
+    url: "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["bathroom remodel cost", "bathroom remodel cost per square foot"]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Guides", path: "/guides/" },
+    { name: "Bathroom remodel cost", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Breadcrumb" class="hs-soft mb-10 md:mb-16">
+        <a href="/" class="hover:underline">Home</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <a href="/guides/" class="hover:underline">Guides</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Bathroom remodel cost</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>{h1}</h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          By Robert Jensen · <time datetime={published}>December 13, 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          The median bathroom remodel in the US costs $15,000, and a major one, where at least the shower is replaced,
+          $25,000. A 5 × 8 ft hall bath typically lands between $10,000 and $25,000, which is $250–$625 per square foot.
+          Labor is more than half of it.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          Every cost guide gives a different number for a bathroom remodel, because they measure different jobs. A new
+          vanity and paint is a "remodel", and so is a gut job that moves the shower drain. This page puts the national
+          figures side by side, shows what they mean per square foot, and gives you a calculator to turn them into a
+          range for your own bathroom before you ask for quotes.
+        </p>
+
+        <h2 id="national-averages">Bathroom remodel cost: the national numbers</h2>
+        <p>
+          Houzz's 2026 U.S. Bathroom Trends Study, a survey of 1,619 homeowners, puts the median spend on a bathroom
+          remodel at $15,000, up from $13,000 the year before. Major remodels, where at least the shower was upgraded,
+          had a median of $25,000, and the top 10 % of them reached $70,000. In bathrooms of 100 sq ft or more the median
+          was $30,000.
+        </p>
+        <p>Block Renovation's 2026 cost guide prices the job by the type of bathroom:</p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr><th scope="col">Bathroom</th><th scope="col">Typical size</th><th scope="col">Cost</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Powder room (half bath)</td><td>15–25 sq ft</td><td>$3,000–$12,000</td></tr>
+              <tr><td>Guest or hall bath</td><td>35–50 sq ft</td><td>$10,000–$25,000</td></tr>
+              <tr><td>Primary bath, mid-range</td><td>75–100 sq ft</td><td>$25,000–$50,000</td></tr>
+              <tr><td>Primary suite, high-end</td><td>100+ sq ft</td><td>$50,000–$120,000+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The Cost vs. Value Report, which prices one defined contractor project, puts a midrange bath remodel at $26,138
+          and an upscale one at $81,612 as national averages for 2025. A survey median and a priced project answer
+          different questions, so read them as a range, not as one right answer.
+        </p>
+
+        <h2 id="per-square-foot">Bathroom remodel cost per square foot</h2>
+        <p>Block Renovation gives these ranges per square foot of floor:</p>
+        <ul>
+          <li><strong>Cosmetic refresh:</strong> $80–$120 per sq ft. Paint, vanity, lighting, fixtures in the same place.</li>
+          <li><strong>Mid-range remodel:</strong> $150–$250 per sq ft.</li>
+          <li><strong>High-end remodel:</strong> $250–$400 per sq ft.</li>
+          <li><strong>Luxury or primary suite:</strong> $400–$600+ per sq ft.</li>
+        </ul>
+        <p>
+          Use them with care in a small room. The toilet, the shower valve, the permit and the demolition setup cost the
+          same in a 40 sq ft bath as in a 90 sq ft one, so a small bathroom lands far above the mid-range line. Block's
+          own table shows it: a 35–50 sq ft hall bath at $10,000–$25,000 works out to $250–$625 per sq ft at 40 sq ft.
+          That is why the calculator below starts there.
+        </p>
+      </div>
+
+      <ToolEmbed
+        tool="cost"
+        lang="en"
+        units="imperial"
+        currency="USD"
+        values={calc}
+        heading="Bathroom remodel cost calculator"
+      />
+
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          The calculator starts with a 40 sq ft bath at $250–$625 per sq ft and a 15 % contingency. Change the floor area
+          to yours, and the prices to the line above that fits your bathroom and finish. Block Renovation recommends a
+          contingency of 10–20 % of the total. On a $25,000 bathroom that is $2,500–$5,000 for what demolition uncovers.
+          Nothing you type is sent anywhere.
+        </p>
+
+        <h2 id="labor-vs-materials">Where the money goes: labor, materials, permits</h2>
+        <p>
+          In a typical mid-range bathroom remodel, Block Renovation puts labor at 50–65 % of the total, materials at
+          30–45 %, and permits, demolition and disposal at 5–10 %. A bathroom packs several trades into a small room:
+          demolition, plumbing, electrical, framing and drywall, waterproofing, tile, and finally fixtures and paint.
+        </p>
+        <p>
+          The Bureau of Labor Statistics puts the median wage of a plumber at $30.67 an hour and of an electrician at
+          $30.38 an hour (May 2025). That is what the tradesperson earns, not what you are billed. A contractor's hourly
+          rate also covers insurance, travel, overhead and profit, so expect quotes well above it. Most states require
+          plumbers and electricians to be licensed, so ask for the license number with the quote.
+        </p>
+        <p>What moves the price most:</p>
+        <ul>
+          <li><strong>Moving the plumbing.</strong> A toilet, shower and sink in the same place is the cheapest layout. Moving a drain means opening the floor.</li>
+          <li><strong>Shower vs. tub.</strong> A tiled walk-in shower with a custom pan costs more in labor than a tub or a prefab shower unit.</li>
+          <li><strong>Tile.</strong> Large-format tile, patterns and tile to the ceiling add both material and hours.</li>
+          <li><strong>What is behind the wall.</strong> Rot under the old tub, corroded pipes or outdated wiring only show up after demolition. That is what the contingency is for.</li>
+        </ul>
+
+        <h2 id="permits">Permits and inspections</h2>
+        <p>
+          Permits are set by your city or county, not by the state, so the building department's website is the place to
+          check. As a rule, moving or adding plumbing, adding circuits, and moving walls need a permit and an inspection
+          before the walls are closed. Ask before you assume a smaller job is exempt. Block Renovation puts
+          bathroom permit fees at $100–$1,000, with separate plumbing and electrical permits on top in some places. If you
+          live in a condo or a home with an HOA, check their rules on contractors and working hours too.
+        </p>
+
+        <h2 id="timeline">How long it takes</h2>
+        <p>
+          Block Renovation puts a cosmetic refresh at 2–3 weeks, a standard mid-range remodel at 4–6 weeks and a larger
+          or structural project at 8–12 weeks of work, not counting the weeks of design, quotes and waiting for tile. The
+          drying time of the waterproofing and the order of the trades decide most of it. We cover both in
+          <a href="/blog/how-long-does-a-bathroom-renovation-take/">how long a bathroom renovation takes</a> and
+          <a href="/blog/bathroom-renovation-sequence/">the order of a bathroom renovation</a>.
+        </p>
+
+        <h2 id="contractor">Hiring a contractor</h2>
+        <p>
+          According to Houzz, 89 % of homeowners who remodel a bathroom hire at least one professional, and 52 % hire a
+          general contractor. Get at least three written quotes for the same scope, so you compare prices and not
+          different jobs. Our guide to <a href="/guides/hiring-contractors/">hiring and managing a contractor</a> covers
+          how to read the quotes and handle change orders.
+        </p>
+
+        <h2 id="worth-it">Is it worth it at resale?</h2>
+        <p>
+          The 2025 Cost vs. Value Report estimates that a midrange bath remodel recoups 80 % of its cost when the home is
+          sold, and an upscale one 42 %. Remodel for yourself first: the higher the finish, the smaller the share you get
+          back.
+        </p>
+
+        <h2 id="materials">Work out the materials</h2>
+        <p>
+          Once you have a range, price the materials you will buy yourself. The
+          <a href="/tools/flooring-calculator/">flooring calculator</a> gives the boxes of flooring with waste, the
+          <a href="/tools/tile-calculator/">tile calculator</a> the boxes of tile, and the
+          <a href="/tools/paint-calculator/">paint calculator</a> the gallons for the walls and ceiling that are not tiled.
+          For the whole budget, the <a href="/tools/budget-contingency-calculator/">budget and contingency calculator</a>
+          splits materials, labor and fees.
+        </p>
+
+        <h2 id="track">Keep the real cost on record</h2>
+        <p>
+          The estimate is the start. The number that matters is what you actually pay, logged on the day the invoice comes
+          in, with the plumber and the tile setter kept apart. See
+          <a href="/use-cases/bathroom-remodel/">how to set up a bathroom remodel in Home Stories</a> with the budget, the
+          tasks in order and photos of the pipes before the walls close. Remodeling the kitchen too? Read
+          <a href="/guides/kitchen-remodel-cost/">what a kitchen remodel costs</a>.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Plan the bathroom on your iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories is free on iPhone and iPad. The budget, tasks, photos, notes and documents sit in one project on
+          your own device. Pro is an optional one-time purchase, not a subscription.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="us-guide-footer"
+          data-umami-event-slug="bathroom-remodel-cost"
+          data-umami-event-lang="en"
+        >
+          Get Home Stories free on the App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

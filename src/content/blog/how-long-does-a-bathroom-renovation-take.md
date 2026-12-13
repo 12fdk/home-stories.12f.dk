@@ -117,7 +117,7 @@ If this is your only bathroom, the renovation will feel like a significant life 
 
 If you have a second bathroom, life continues with minor inconvenience. You might need to share it, or one of you might take the guest bath. The louder phases (demo, tile cutting) are easiest to tolerate when there's an alternative.
 
-Setting up a simple [budget tracker](/blog/how-to-budget-a-home-renovation/) at the start helps because bathroom renovations are notorious for small additions that add up. A different tile than planned. An unexpected electrical run. A valve that doesn't match the rough-in. Each one is manageable on its own; together they're what turns a six-week project into an eight-week one.
+Setting up a simple [budget tracker](/blog/how-to-budget-a-home-renovation/) at the start helps because bathroom renovations are notorious for small additions that add up. A different tile than planned. An unexpected electrical run. A valve that doesn't match the rough-in. Each one is manageable on its own; together they're what turns a six-week project into an eight-week one. For what the whole job costs, see [how much a bathroom remodel costs in 2026](/guides/bathroom-remodel-cost/).
 
 ## Planning ahead, planning smart
 
