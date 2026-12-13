@@ -17,7 +17,7 @@ function AppBanner() {
   const lines = twoLines(appBanner.title);
 
   return (
-    <section id={appBanner.id} data-field="light" className="hs-light hs-section">
+    <section id={appBanner.id} data-track-area="app-banner" data-field="light" className="hs-light hs-section">
       <div className="hs-wrap hs-grid items-end gap-y-12">
         <div className="col-span-12 md:col-span-6">
           <h2 className="hs-display hs-display--half m-0" style={{ "--chars": longest(lines) } as CSSProperties}>

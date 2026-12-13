@@ -141,7 +141,7 @@ The things that speed up a flooring project are almost all pre-project:
 
 ## When to hire a pro versus DIY
 
-Click-lock LVP and laminate are genuinely DIY-friendly. The tools you need are a tape measure, a utility knife, a tapping block, and a saw for cutting planks. A motivated person with a weekend and a clear head can do a single room.
+Click-lock LVP and laminate are genuinely DIY-friendly. The tools you need are a tape measure, a utility knife, a tapping block, and a saw for cutting planks. A motivated person with a weekend and a clear head can do a single room. Before you order, the [flooring calculator](/tools/flooring-calculator/) turns the room size and the coverage on the pack into the number of packs to buy, with a waste allowance.
 
 Hardwood installation requires a nail gun, an air compressor, and experience reading a room for layout and stagger patterns. Finishing requires sanding and finishing skills that most people simply don't have.
 

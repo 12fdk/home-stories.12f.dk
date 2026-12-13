@@ -94,7 +94,7 @@ If you're only partway through the planning stage — you know you want "a kitch
 
 ## Where DIY usually works and where it doesn't
 
-Some projects genuinely belong in the DIY pile. Painting, demolition, assembling pre-made items, outdoor cosmetic work — these have low consequence and clear scope. You can see the finished result in your head, the tools are cheap, and mistakes are usually fixable.
+Some projects genuinely belong in the DIY pile. Painting, demolition, assembling pre-made items, outdoor cosmetic work — these have low consequence and clear scope. You can see the finished result in your head, the tools are cheap, and mistakes are usually fixable. If painting is your DIY job, the [paint calculator](/tools/paint-calculator/) tells you how much to buy before the first trip to the shop.
 
 Other projects tend to belong to professionals: anything touching plumbing, electrical, or gas; structural changes; anything that can't be undone (tile, concrete, custom cabinetry); projects requiring specialized tools you'll only use once; anything with a hard deadline.
 

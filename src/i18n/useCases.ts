@@ -69,6 +69,8 @@ export interface LocalizedUseCaseCopy {
   faq: { q: string; a: string }[];
   /** HowTo schema name, e.g. "Sådan sætter du et køkkenprojekt op i Home Stories". */
   howToName: string;
+  /** Optional link under the intro to a local-language guide on the topic (#188). */
+  guide?: { href: string; text: string };
 }
 
 export interface UseCaseLocaleFile {

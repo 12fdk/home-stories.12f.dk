@@ -329,6 +329,16 @@ section[id] {
   transform: scale(0.97);
 }
 
+/* ---- Article hero photo ---------------------------------------------------- */
+/* The stock photos in /public/stock/ are 1024px wide (a few 784 or 1200). In
+   the full 1600px wrap they rendered at up to ~1550px, upscaled and soft. The
+   hero stops at the photos' own width and sits centred over the text column
+   (#192). Blog posts and the cost guides use it. */
+.hs-hero {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
 /* ---- Entrances ------------------------------------------------------------ */
 /* `js` is set on <html> by an inline script before first paint, so without
    script nothing is ever hidden. The observer in Layout.astro sets

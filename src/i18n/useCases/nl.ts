@@ -68,6 +68,10 @@ const nl: UseCaseLocaleFile = {
         { q: "Zie ik het als de keuken over budget gaat?", a: "Het lopende totaal is gratis en altijd zichtbaar. De grafiek budget versus werkelijk, die de overschrijding laat aankomen, hoort bij de optionele eenmalige Pro-upgrade." },
       ],
       howToName: "Zo zet je een keukenproject op in Home Stories",
+      guide: {
+        href: "/nl/keuken-renoveren/",
+        text: "Lees de gids: wat kost een keuken renoveren of een nieuwe keuken, en in welke volgorde gaat het werk",
+      },
     },
     {
       slug: "bathroom-remodel",
@@ -102,6 +106,10 @@ const nl: UseCaseLocaleFile = {
         { q: "Is Home Stories gratis voor één badkamer?", a: "Ja. Projecten, items, foto's, notities, documenten en taken zijn gratis en onbeperkt. Pro is een optionele eenmalige aankoop voor de grafiek, herinneringen, PDF-export, iCloud-synchronisatie en delen." },
       ],
       howToName: "Zo zet je een badkamerverbouwing op in Home Stories",
+      guide: {
+        href: "/nl/badkamer-renoveren/",
+        text: "Lees de gids: wat kost een badkamer renoveren, per m² en per post, met stappenplan",
+      },
     },
     {
       slug: "fixer-upper",

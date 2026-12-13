@@ -13,13 +13,24 @@
  * `imperial` for ft / in / sq ft / US gal. Fields without a `dim` (money,
  * percentages, counts) are the same in both.
  */
-export type Dim = "length" | "size" | "area" | "volume" | "coverage";
+export type Dim = "length" | "size" | "area" | "volume" | "coverage" | "price";
+
+/** Key into CALCULATORS in src/utils/calculators.mjs. `cost` has no page of
+ *  its own: it is the renovation cost estimate for <ToolEmbed> (#194). */
+export type Calc = "budget" | "paint" | "tile" | "flooring" | "cost";
+
+/** The languages a calculator form is written in (src/data/toolsLocal/). */
+export type ToolLang = "en" | "da" | "de" | "it" | "nl";
 
 export interface ToolField {
   name: string;
   label: string;
-  /** Unit kind; omit for money, percent and counts. */
+  /** Unit kind; omit for money, percent and counts. `price` is money per
+   *  area (€/m², $/sq ft). */
   dim?: Dim;
+  /** An amount of money: the form shows the currency sign after it when it
+   *  is given one. */
+  money?: boolean;
   /** Shown after the input when there is no dim, e.g. "%" or "coats". */
   suffix?: string;
   metric: number;
@@ -38,15 +49,26 @@ export interface ToolOutput {
   dim?: Dim;
   /** Whole numbers (tiles, boxes, packs, tins). */
   count?: boolean;
+  /** An amount of money, shown with the currency when the form has one. */
+  money?: boolean;
+  /** Second result key: the output shows "name – to" as a range (#194). */
+  to?: string;
   /** The headline result. */
   main?: boolean;
 }
 
-export interface Tool {
-  slug: "budget-contingency-calculator" | "paint-calculator" | "tile-calculator" | "flooring-calculator";
-  /** Key into CALCULATORS in src/utils/calculators.mjs. */
-  calc: "budget" | "paint" | "tile" | "flooring";
+/** What a calculator form needs: the fields and the results. A Tool page has
+ *  one; src/data/toolsLocal/ has one per language (#194). */
+export interface ToolForm {
+  calc: Calc;
   label: string;
+  fieldsets: { legend: string; fields: ToolField[] }[];
+  outputs: ToolOutput[];
+}
+
+export interface Tool extends ToolForm {
+  slug: "budget-contingency-calculator" | "paint-calculator" | "tile-calculator" | "flooring-calculator";
+  calc: "budget" | "paint" | "tile" | "flooring";
   h1: string;
   metaTitle: string;
   metaDescription: string;
@@ -56,12 +78,13 @@ export interface Tool {
   image: string;
   imageAlt: string;
   intro: string[];
-  fieldsets: { legend: string; fields: ToolField[] }[];
-  outputs: ToolOutput[];
   /** The formula, one step per line. */
   formula: string[];
   assumptions: { title: string; body: string }[];
   sources?: { label: string; url: string }[];
+  /** Optional longer explanation under the formula: how to measure, a worked
+   *  example, what to check before buying (#188). Same sourcing rules. */
+  explainer?: { heading: string; body: string[] }[];
   faq: { q: string; a: string }[];
   posts: string[];
   useCases: string[];
@@ -89,10 +112,10 @@ export const tools: Tool[] = [
       {
         legend: "What you already know it will cost",
         fields: [
-          { name: "materials", label: "Materials and fixtures", metric: 30000, step: "any", hint: "Cabinets, tiles, sanitaryware, flooring, paint." },
-          { name: "labour", label: "Labour", metric: 15000, step: "any", hint: "The contractor and each trade's quote." },
-          { name: "fees", label: "Permits, design and fees", metric: 5000, step: "any", hint: "Architect, engineer, permit and inspection fees." },
-          { name: "other", label: "Everything else", metric: 6500, step: "any", hint: "Skip hire, disposal, storage, a rental while the kitchen is out." },
+          { name: "materials", money: true, label: "Materials and fixtures", metric: 30000, step: "any", hint: "Cabinets, tiles, sanitaryware, flooring, paint." },
+          { name: "labour", money: true, label: "Labour", metric: 15000, step: "any", hint: "The contractor and each trade's quote." },
+          { name: "fees", money: true, label: "Permits, design and fees", metric: 5000, step: "any", hint: "Architect, engineer, permit and inspection fees." },
+          { name: "other", money: true, label: "Everything else", metric: 6500, step: "any", hint: "Skip hire, disposal, storage, a rental while the kitchen is out." },
         ],
       },
       {
@@ -115,9 +138,9 @@ export const tools: Tool[] = [
       },
     ],
     outputs: [
-      { name: "subtotal", label: "Subtotal before contingency" },
-      { name: "contingency", label: "Contingency" },
-      { name: "total", label: "Total budget", main: true },
+      { name: "subtotal", label: "Subtotal before contingency", money: true },
+      { name: "contingency", label: "Contingency", money: true },
+      { name: "total", label: "Total budget", money: true, main: true },
     ],
     formula: [
       "subtotal = materials + labour + fees + everything else",
@@ -262,6 +285,36 @@ export const tools: Tool[] = [
         url: "https://prdakzodecodocumentssa.blob.core.windows.net/public/tds/da/za/en/dulux%20easycare.pdf",
       },
     ],
+    explainer: [
+      {
+        heading: "How to measure a room for paint",
+        body: [
+          "Measure the length and width of the floor, wall to wall, and the height from the floor to the ceiling. A tape measure along the skirting is accurate enough; you do not need to move furniture to the centimetre.",
+          "Then measure each door and window: width × height. Add them up and enter the total in the doors-and-windows field. If you are not sure, leave the field at zero and you will buy a little more, not less.",
+          "For a room that is not a rectangle, split it into rectangles and run the calculator once for each, or add the walls of the odd part by hand: width × height for each wall.",
+        ],
+      },
+      {
+        heading: "A worked example",
+        body: [
+          "A 4 × 3 m bedroom with 2.5 m walls has 2 × (4 + 3) × 2.5 = 35 m² of wall. Take off 3.5 m² for a door and a window and 31.5 m² is left to paint.",
+          "Two coats at 9 m² per litre: 31.5 × 2 ÷ 9 = 7 litres, which is three 2.5 L tins. Tick the ceiling box and the paint area grows by 4 × 3 = 12 m² to 43.5 m²; at the same coverage that is about 9.7 litres, or four tins. Ceiling paint is often a different product, so in practice you would run the calculator once for the walls and once for the ceiling.",
+        ],
+      },
+      {
+        heading: "Why rooms take more paint than the sum says",
+        body: [
+          "The coverage on the tin is measured on a smooth, sealed surface. Fresh plaster, bare wood and filled patches soak up the first coat, which is why they get a mist coat or primer first.",
+          "A big colour change, especially light over dark, can need a third coat. Rollers and trays also hold paint you never get onto the wall. Rounding up to whole tins covers most of this; for a strong colour change, enter three coats and compare.",
+        ],
+      },
+      {
+        heading: "Before you buy",
+        body: [
+          "Check the coverage and the drying time between coats on the product you choose, not the brand's other paints. Buy all the tins of a mixed colour at once, and write the colour code and the room on the lid of the spare tin for touch-ups later.",
+        ],
+      },
+    ],
     faq: [
       {
         q: "How do I work out the area of the walls?",
@@ -282,6 +335,18 @@ export const tools: Tool[] = [
       {
         q: "Does it work in gallons?",
         a: "Switch the units to imperial. Lengths become feet, areas square feet, coverage square feet per US gallon and the result US gallons. The values you typed are converted, not reset.",
+      },
+      {
+        q: "How much does one litre or one gallon of paint cover?",
+        a: "It depends on the paint and the surface. The technical data sheet in the sources below gives about 8–10 m² per litre for a wall paint, and Sherwin-Williams gives about 350–400 sq ft per gallon. Both are per coat on a prepared surface. Use the figure on your own tin.",
+      },
+      {
+        q: "Should I paint the ceiling or the walls first?",
+        a: "The ceiling first, then the walls, then woodwork such as skirting and door frames. Drips and splashes from above then land on surfaces you have not painted yet.",
+      },
+      {
+        q: "How much paint do I need for a ceiling?",
+        a: "Multiply the length of the room by its width for the ceiling area, then by the number of coats, and divide by the coverage per litre. A 4 × 3 m ceiling is 12 m²; two coats at 9 m² per litre need about 2.7 litres.",
       },
     ],
     posts: [
@@ -490,6 +555,37 @@ export const tools: Tool[] = [
         body: "Floating floors are laid with a gap at the walls, hidden by the skirting. It is too small to change the pack count, so the full floor area is used.",
       },
     ],
+    explainer: [
+      {
+        heading: "How to measure a floor",
+        body: [
+          "Measure the room wall to wall at its longest and widest points, not along the skirting in the middle of a wall. Old walls are rarely straight, and the bigger figure keeps you on the safe side.",
+          "Split any room that is not a rectangle into rectangles: an L-shaped room is two, a room with a bay window is a rectangle plus the bay. Enter the biggest as length and width and add the rest as extra area. Include cupboards and the doorway if the new floor runs into them.",
+          "Measure in the units the packs are sold in. If the pack states square metres, measure in metres; if it states square feet, measure in feet. The calculator converts, but a mistake in a hand conversion is the most common reason for a short order.",
+        ],
+      },
+      {
+        heading: "A worked example",
+        body: [
+          "A 5 × 4 m living room is 20 m². The hallway the floor continues into adds 1.5 m², so the floor area is 21.5 m².",
+          "With an 8% waste allowance that becomes 21.5 × 1.08 = 23.2 m². Packs that cover 2.22 m² each give 23.2 ÷ 2.22 = 10.5, so you buy 11 packs. They cover 24.4 m², which leaves about 2.9 m² beyond the floor: the offcuts, plus roughly one spare pack.",
+        ],
+      },
+      {
+        heading: "Choosing the waste allowance",
+        body: [
+          "Waste is the board you cut off and cannot use elsewhere. In a straight lay, the offcut at the end of one row often starts the next, so little is lost. Diagonal and herringbone patterns cut every board at the walls and lose far more, and so do rooms with many doors, pipes and corners.",
+          "The fitting instructions for the product, or the fitter who will lay it, are the best source for the figure. When you have neither, start with the default and raise it for every complication the room has.",
+        ],
+      },
+      {
+        heading: "Before you order",
+        body: [
+          "Check the pack coverage of the exact range you want, because it differs between ranges. Order every pack at once, so they come from the same batch, and read the maker's instructions on acclimatising the boards in the room before laying.",
+          "Underlay, door thresholds and skirting or beading are sold separately. Underlay is by area, so run the calculator again with the roll's coverage; thresholds and beading are by length.",
+        ],
+      },
+    ],
     faq: [
       {
         q: "How much extra flooring should I order?",
@@ -511,6 +607,18 @@ export const tools: Tool[] = [
         q: "Should I keep the leftover packs?",
         a: "Keep at least one unopened pack. Boards from the same batch make a repair match, and many ranges change after a few years.",
       },
+      {
+        q: "How do I convert square feet to square metres?",
+        a: "One square metre is about 10.76 square feet, so divide square feet by 10.76 to get square metres, or multiply square metres by 10.76 for square feet. The calculator does this for you when you switch units.",
+      },
+      {
+        q: "Do I count the area under radiators and inside cupboards?",
+        a: "Count every part the new floor will cover. Under a radiator it usually runs through, so include it. A fitted cupboard counts only if you plan to floor inside it.",
+      },
+      {
+        q: "Is the same calculator right for laminate, vinyl plank and engineered wood?",
+        a: "Yes, as long as the product is sold in packs with a stated coverage. The method is the same; only the coverage per pack and the waste you allow for the lay change.",
+      },
     ],
     posts: [
       "how-long-does-it-take-to-install-flooring",
@@ -523,3 +631,61 @@ export const tools: Tool[] = [
       "Home Stories keeps the flooring you choose as an item with its price and a photo, and a before-and-after photo comparison shows the room once the last board is down.",
   },
 ];
+
+/**
+ * The renovation cost estimate (#194): area × a low and a high price per m²
+ * (or per sq ft), plus a contingency. It has no page of its own; the bathroom
+ * and kitchen cost guides embed it with <ToolEmbed calc="cost"> and pass the
+ * prices their own sources give, so the 0 prices here are never shown
+ * (ToolEmbed throws when a cost embed has no prices).
+ */
+export const costForm: ToolForm = {
+  calc: "cost",
+  label: "Renovation cost estimate",
+  fieldsets: [
+    {
+      legend: "The room",
+      fields: [
+        {
+          name: "area",
+          label: "Floor area",
+          dim: "area",
+          metric: 6,
+          imperial: 65,
+          step: "any",
+          hint: "The floor area of the room you are renovating.",
+        },
+      ],
+    },
+    {
+      legend: "Price per area",
+      fields: [
+        { name: "priceLow", label: "Low price", dim: "price", money: true, metric: 0, step: "any", hint: "The cheaper end of the range." },
+        { name: "priceHigh", label: "High price", dim: "price", money: true, metric: 0, step: "any", hint: "The more expensive end." },
+      ],
+    },
+    {
+      legend: "Contingency",
+      fields: [
+        {
+          name: "contingencyPct",
+          label: "Contingency",
+          suffix: "%",
+          metric: 15,
+          step: "any",
+          hint: "Added on top of both ends of the range.",
+          presets: [
+            { value: 15, label: "15%: newer home, surfaces only" },
+            { value: 20, label: "20%: older home, or opening walls" },
+            { value: 25, label: "25%: pre-war, or structural unknowns" },
+          ],
+        },
+      ],
+    },
+  ],
+  outputs: [
+    { name: "baseLow", to: "baseHigh", label: "Cost before contingency", money: true },
+    { name: "contingencyLow", to: "contingencyHigh", label: "Contingency", money: true },
+    { name: "totalLow", to: "totalHigh", label: "Estimated total", money: true, main: true },
+  ],
+};

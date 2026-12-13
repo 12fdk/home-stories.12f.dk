@@ -44,6 +44,7 @@ function HomeSticky() {
 
   return (
     <div
+      data-track-area="sticky"
       aria-hidden={!show}
       className={`fixed inset-x-0 bottom-0 z-50 bg-graphite p-3 transition-all duration-300 md:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
@@ -90,9 +91,17 @@ function BlogSticky() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     // Hide while any real CTA is on screen — the mid-article card, the end
-    // box, the app banner, the footer. One ask at a time.
+    // box, the app banner, the footer. One ask at a time. Only blog posts mark
+    // their cards with data-cta-id; the cost guides, use cases, tools,
+    // features and comparisons end in their own App Store button, which the
+    // bar used to cover on phones (#192). So any in-page App Store link counts,
+    // except the navbar's (always in view, hidden or not) and the bar's own.
     const targets = document.querySelectorAll(
-      '[data-cta-id], footer, a[data-umami-event-surface="app-banner"]',
+      [
+        "[data-cta-id]",
+        "footer",
+        'a[data-umami-event="appstore-click"]:not([data-umami-event-surface^="navbar"]):not([data-umami-event-surface="sticky"])',
+      ].join(", "),
     );
     const visible = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
@@ -121,6 +130,7 @@ function BlogSticky() {
 
   return (
     <div
+      data-track-area="sticky"
       aria-hidden={!show}
       className={`fixed inset-x-0 bottom-0 z-50 bg-graphite px-3 py-2 text-mist transition-all duration-300 md:hidden ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
