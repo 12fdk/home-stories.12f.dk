@@ -1,0 +1,378 @@
+---
+// Guida italiana alla ristrutturazione della cucina (#195, part of #192).
+// Written for the Italian search, not translated: "ristrutturazione cucina
+// costi" (completion of "ristrutturazione cucina") and "rifare la cucina quanto
+// costa" (the top completion of "rifare la cucina", 2026-12-13). Every figure
+// has a source in the "Fonti" list; check them again before changing a number.
+// Alternates: the kitchen guides of #192 (it, nl, de, en-US; no Danish one).
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const path = "/it/ristrutturazione-cucina/";
+const url = new URL(path, Astro.site).href;
+const title = "Ristrutturazione cucina: costi 2026, fasi e bonus mobili";
+const description =
+  "Quanto costa rifare la cucina nel 2026: prezzi al metro quadro, voci del preventivo da impianti a mobili, l'ordine dei lavori, CILA, gas a norma, detrazione del 50% e bonus mobili.";
+const published = "2026-12-13";
+const image = "/stock/06.webp";
+const imageAlt =
+  "Una cucina con i nuovi mobili bianchi e il piano di lavoro in pietra già montati, e il pavimento ancora da finire";
+const ctaUrl = appStoreUrl("it-guida-ristrutturazione-cucina", { storefront: "it" });
+
+const alternates = [
+  { hreflang: "it", href: url },
+  { hreflang: "nl", href: new URL("/nl/keuken-renoveren/", Astro.site).href },
+  { hreflang: "de", href: new URL("/de/kueche-renovieren-kosten/", Astro.site).href },
+  { hreflang: "en-US", href: new URL("/guides/kitchen-remodel-cost/", Astro.site).href },
+  { hreflang: "x-default", href: new URL("/guides/kitchen-remodel-cost/", Astro.site).href },
+];
+
+// Calculator defaults. Price per m²: Cronoshare (gennaio 2026), national
+// average 500-1.000 €/m². Margin: Velux and Edilizia.com advise 10-15 %.
+const calc = { area: 10, priceLow: 500, priceHigh: 1000, contingencyPct: 10 };
+
+const steps = [
+  {
+    name: "Rilievo e progetto",
+    text: "Si misura la stanza e si disegna la cucina con le misure vere degli elettrodomestici. Da lì si fissano i punti acqua, scarico, gas e prese. Se si spostano pareti o il punto gas, il tecnico deposita la CILA prima dei lavori.",
+  },
+  {
+    name: "Smontaggio e demolizioni",
+    text: "Si smonta la vecchia cucina, si proteggono le altre stanze, si tolgono piastrelle e, se serve, il pavimento. Lo smaltimento va scritto nel preventivo.",
+  },
+  {
+    name: "Impianti",
+    text: "Idraulico ed elettricista fanno le tracce e portano acqua, scarico e linee elettriche dove dice il progetto. Il gas, se resta, lo tocca solo un'impresa abilitata. Per il piano a induzione serve spesso una linea dedicata.",
+  },
+  {
+    name: "Massetti, pavimento e pareti",
+    text: "Si chiudono le tracce, si rifanno massetto e pavimento, si posa il rivestimento dietro il piano di lavoro e si tinteggia. Ogni materiale deve asciugare prima di passare alla fase dopo.",
+  },
+  {
+    name: "Montaggio della cucina",
+    text: "Si montano basi, pensili ed elettrodomestici. Il piano di lavoro si misura dopo il montaggio delle basi, non prima: un top in quarzo tagliato male non si accorcia.",
+  },
+  {
+    name: "Allacciamenti, collaudo e certificati",
+    text: "Si collegano lavello, lavastoviglie, piano cottura e cappa, si prova tutto, e ogni impresa consegna la dichiarazione di conformità del proprio impianto.",
+  },
+];
+
+const faq = [
+  {
+    question: "Quanto costa rifare la cucina nel 2026?",
+    answer:
+      "Dipende da cosa si rifà. Edilizia.com indica, per una cucina di 10-15 m², 5.000-12.000 € per un rinnovo senza spostare gli impianti e 15.000-30.000 € per una ristrutturazione completa di livello medio, mobili ed elettrodomestici compresi. Cronoshare dà come media nazionale 500-1.000 € al metro quadro.",
+  },
+  {
+    question: "Quanto costa ristrutturare una cucina di 10 m²?",
+    answer:
+      "Nell'esempio di Cronoshare una cucina di 10 m², con mobili da circa 3.000 € ed elettrodomestici di fascia media da circa 2.000 €, arriva a circa 11.400 €. Con la media di 500-1.000 € al m² si ottengono 5.000-10.000 €, a cui aggiungere il 10-15% per gli imprevisti.",
+  },
+  {
+    question: "Quanto durano i lavori in cucina?",
+    answer:
+      "Per un intervento completo, con impianti e finiture, Edilizia.com indica spesso 4-8 settimane di cantiere. Non comprendono rilievo, pratiche e i tempi di produzione dei mobili, che per una cucina su misura possono essere di diverse settimane.",
+  },
+  {
+    question: "Per rifare la cucina serve la CILA?",
+    answer:
+      "Cambiare mobili e finiture senza opere edilizie è di norma manutenzione ordinaria e non richiede pratiche. Se si spostano pareti, porte o impianti, all'interno di lavori più ampi, può servire la CILA firmata da un tecnico. Le opere strutturali, come aprire una parete portante, seguono procedure diverse.",
+  },
+  {
+    question: "La cucina nuova rientra nel bonus mobili?",
+    answer:
+      "Sì, se l'immobile è oggetto di una ristrutturazione che dà diritto alla detrazione. Nel 2026 il bonus mobili è del 50% su una spesa massima di 5.000 € per unità immobiliare, montaggio e trasporto compresi, in 10 rate. Gli elettrodomestici grandi devono rispettare una classe energetica minima, per esempio almeno A per i forni.",
+  },
+  {
+    question: "Posso detrarre il 50% sui lavori della cucina?",
+    answer:
+      "Sui lavori di manutenzione straordinaria, come rifare impianti o spostare pareti, sì: per le spese del 2026 la detrazione è del 50% sull'abitazione principale e del 36% sugli altri immobili, fino a 96.000 € per unità. I mobili da soli non rientrano in questa detrazione, ma nel bonus mobili. Pagate con bonifico parlante.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "it",
+  author: {
+    "@type": "Person",
+    name: "Robert Jensen",
+    url: new URL("/about/", Astro.site).href,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Come ristrutturare una cucina, fase per fase",
+  inLanguage: "it",
+  estimatedCost: {
+    "@type": "MonetaryAmount",
+    currency: "EUR",
+    minValue: calc.area * calc.priceLow,
+    maxValue: calc.area * calc.priceHigh,
+  },
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  {
+    label: "Edilizia.com: Quanto costa ristrutturare la cucina nel 2026 (14 settembre 2026)",
+    url: "https://www.edilizia.com/guide/quanto-costa-ristrutturare-cucina-impianti-opere-finiture-preventivo/",
+  },
+  {
+    label: "Cronoshare: Quanto costa ristrutturare la cucina? (8 gennaio 2026)",
+    url: "https://www.cronoshare.it/quanto-costa/ristrutturare-cucina",
+  },
+  {
+    label: "Velux Magazine: Costo ristrutturazione cucina (27 febbraio 2025)",
+    url: "https://www.velux.it/magazine/costo-ristrutturazione-cucina",
+  },
+  {
+    label: "Agenzia delle Entrate: Ristrutturazioni edilizie, che cos'è (aliquote 2026 e 2027)",
+    url: "https://www.agenziaentrate.gov.it/portale/schede/agevolazioni/detrristredil36/schinfodetrristredil36",
+  },
+  {
+    label: "Agenzia delle Entrate: Guida bonus mobili ed elettrodomestici (gennaio 2026)",
+    url: "https://www.agenziaentrate.gov.it/portale/documents/d/guest/bonus_mobili_ed_elettrodomestici",
+  },
+  {
+    label: "Agenzia delle Entrate: Tutte le agevolazioni della dichiarazione 2026, recupero del patrimonio edilizio (PDF)",
+    url: "https://www.agenziaentrate.gov.it/portale/documents/20143/10186910/Recupero_patrimonio_edilizio.pdf/e35fb9b9-8b03-55a9-363d-ef20618276da",
+  },
+  {
+    label: "D.M. 22 gennaio 2008, n. 37: installazione degli impianti (testo)",
+    url: "https://www.bosettiegatti.eu/info/norme/statali/2008_0037.htm",
+  },
+];
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="it"
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["ristrutturazione cucina costi", "rifare la cucina quanto costa", "ristrutturazione cucina"]}
+  breadcrumbs={[
+    { name: "Home", path: "/it/" },
+    { name: "Ristrutturazione cucina", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Percorso di navigazione" class="hs-soft mb-10 md:mb-16">
+        <a href="/it/" class="hover:underline">Home</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Ristrutturazione cucina</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Ristrutturazione cucina: costi, fasi dei lavori e bonus nel 2026
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Di Robert Jensen · <time datetime={published}>13 dicembre 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Rifare una cucina di 10-15 m² costa 5.000-12.000 € se gli impianti restano dove sono, e 15.000-30.000 € per una
+          ristrutturazione completa di livello medio, mobili ed elettrodomestici compresi. La voce che sposta di più il
+          prezzo è la cucina stessa: i mobili.
+        </p>
+      </header>
+
+      <figure class="m-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class="hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl">
+        <p>
+          «Rifare la cucina» può voler dire due cose molto diverse: cambiare mobili ed elettrodomestici lasciando tutto il
+          resto com'è, oppure ripartire dai muri, con impianti, pavimento e rivestimenti nuovi. Il prezzo cambia di
+          migliaia di euro. Questa guida vi aiuta a capire in quale dei due casi siete, quanto costa ogni voce, in che
+          ordine si lavora e quali bonus valgono nel 2026.
+        </p>
+
+        <h2 id="costi">Quanto costa ristrutturare una cucina</h2>
+        <p>
+          Edilizia.com, per una cucina di 10-15 m², distingue tre scenari, mobili ed elettrodomestici compresi:
+        </p>
+        <ul>
+          <li><strong>Rinnovo senza spostare gli attacchi:</strong> 5.000-12.000 €, con mobili ed elettrodomestici di fascia economica o media.</li>
+          <li><strong>Ristrutturazione completa di livello medio:</strong> 15.000-30.000 €, con impianti, pavimenti e rivestimenti nuovi.</li>
+          <li><strong>Nuova disposizione con isola:</strong> 28.000-50.000 € e oltre, con top di pregio e magari nuovi serramenti.</li>
+        </ul>
+        <p>
+          Al metro quadro, Cronoshare indica come media nazionale 500-1.000 €: 250-750 € al m² per un intervento leggero,
+          oltre 1.250 € al m² per una ristrutturazione completa. Nel suo esempio una cucina di 10 m², con mobili da circa
+          3.000 € ed elettrodomestici di fascia media da circa 2.000 €, arriva a circa 11.400 €.
+        </p>
+
+        <ToolEmbed
+          tool="cost"
+          lang="it"
+          currency="EUR"
+          values={calc}
+          heading="Calcola il costo della tua cucina"
+          headingLevel={3}
+        />
+        <p class="text-base">
+          Il calcolatore parte da 10 m² e dalla media nazionale di 500-1.000 € al m² di Cronoshare, con un margine del 10%.
+          Se rifate anche gli impianti o scegliete mobili su misura, alzate il prezzo alto.
+        </p>
+
+        <h3>Le voci del preventivo</h3>
+        <p>Le cifre indicative di Edilizia.com per una cucina di 10-15 m²:</p>
+        <ul>
+          <li><strong>Rilievo, progetto e pratiche:</strong> 800-3.000 €.</li>
+          <li><strong>Demolizioni e smaltimento:</strong> 1.000-3.500 €.</li>
+          <li><strong>Impianto idrico e scarichi:</strong> 1.500-4.000 €.</li>
+          <li><strong>Impianto elettrico:</strong> 1.500-4.000 €.</li>
+          <li><strong>Gas, cappa e ventilazione:</strong> 500-2.500 €.</li>
+          <li><strong>Massetti, pavimenti e pareti:</strong> 3.000-9.000 €.</li>
+          <li><strong>Mobili e piano di lavoro:</strong> 6.000-25.000 € e oltre.</li>
+          <li><strong>Elettrodomestici:</strong> 2.500-10.000 €.</li>
+        </ul>
+        <p>
+          Velux indica per la posa delle piastrelle 30-50 € al m² oltre al materiale, e per la manodopera in generale
+          30-80 € l'ora. Per sapere quante confezioni di pavimento ordinare usate il
+          <a href="/it/calcolatori/calcolo-pavimento/">calcolatore del pavimento</a>; per le pareti, il
+          <a href="/it/calcolatori/calcolo-pittura-pareti/">calcolo della pittura</a>.
+        </p>
+
+        <h3>Cosa fa salire il prezzo</h3>
+        <ul>
+          <li><strong>Spostare gli impianti.</strong> Lavello, lavastoviglie e piano cottura nello stesso posto costano meno. Spostare il gas o lo scarico vuol dire tracce, tubi nuovi e spesso la CILA.</li>
+          <li><strong>Il piano di lavoro.</strong> Un top in laminato parte da circa 20 € al m², uno in granito o quarzo supera facilmente i 300 € al m² (Velux).</li>
+          <li><strong>Mobili su misura.</strong> La cucina completa montata costa 2.000-10.000 € IVA esclusa nella fascia economica e media, e arriva a 27.000 € e oltre nella fascia alta (Velux).</li>
+        </ul>
+        <p>
+          Velux ed Edilizia.com consigliano di tenere da parte il 10-15% per gli imprevisti: un tubo da rifare, un
+          pavimento che non è in bolla, una parete che nasconde una sorpresa.
+        </p>
+
+        <h2 id="tempi">Quanto durano i lavori</h2>
+        <p>
+          Per un intervento completo, con impianti e finiture, Edilizia.com indica spesso 4-8 settimane di cantiere, e la
+          sola demolizione può richiedere pochi giorni. Non sono compresi rilievo, pratiche e produzione dei mobili. Ordinate
+          la cucina quando il progetto è definitivo, non quando i muri sono già pronti: altrimenti il cantiere resta fermo ad
+          aspettarla.
+        </p>
+
+        <h2 id="fasi">Le fasi dei lavori, in ordine</h2>
+        <p>
+          L'ordine qui sotto segue quello descritto da Edilizia.com. Ripassatelo con l'impresa e con il mobiliere, così
+          tutti lavorano sulle stesse misure.
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Fotografate tracce, tubi e cavi prima che vengano chiusi, con un metro nell'inquadratura. Quando un giorno
+          dovrete appendere un pensile o cambiare la lavastoviglie, saprete dove passano.
+        </p>
+
+        <h2 id="permessi">Permessi e impianti a norma</h2>
+        <p>
+          Cambiare mobili e finiture senza opere edilizie è di norma manutenzione ordinaria e non richiede pratiche.
+          Spostare pareti, porte o impianti come parte di lavori più ampi può richiedere la CILA, firmata da un tecnico.
+          Le opere strutturali, come aprire una parete portante, seguono procedure diverse. Le regole del Comune possono cambiare il quadro: chiedete al tecnico prima di iniziare.
+        </p>
+        <p>
+          Il D.M. 37/2008 stabilisce che gli impianti elettrici, idrici e del gas devono essere installati da imprese
+          abilitate, che a fine lavori rilasciano la dichiarazione di conformità. Vale soprattutto per il gas: se il piano
+          cottura si sposta, il tubo lo rifà un'impresa abilitata. Passare all'induzione elimina il gas in cucina, ma può
+          richiedere più potenza al contatore e una linea elettrica nuova.
+        </p>
+
+        <h2 id="bonus">Detrazione del 50% e bonus mobili</h2>
+        <p>
+          Per le spese del 2026, i lavori di manutenzione straordinaria (impianti nuovi, pareti spostate) danno diritto
+          alla detrazione per le ristrutturazioni: 50% sull'abitazione principale, 36% sugli altri immobili, su una spesa
+          massima di 96.000 € per unità, in 10 rate annuali. Sul singolo appartamento la manutenzione ordinaria, come
+          cambiare solo il pavimento, non dà diritto alla detrazione.
+        </p>
+        <p>
+          I mobili e gli elettrodomestici passano invece dal bonus mobili, che spetta solo se l'immobile è oggetto di una
+          ristrutturazione agevolata. Nel 2026 è del 50% su una spesa massima di 5.000 € per unità, trasporto e montaggio
+          compresi, in 10 rate. Gli elettrodomestici grandi devono avere una classe energetica minima: almeno A per i forni,
+          E per lavastoviglie e lavatrici, F per frigoriferi e congelatori. Pagate lavori e acquisti con bonifico parlante
+          o con i mezzi tracciabili indicati dall'Agenzia delle Entrate, e conservate le fatture.
+        </p>
+
+        <h2 id="organizzazione">Tenete sotto controllo spese, lavori e foto</h2>
+        <p>
+          Una cucina ha più voci di qualsiasi altra stanza: mobili, top, elettrodomestici, lavello, rubinetto, piastrelle,
+          luci, e poi idraulico, elettricista e montatori. Segnate ogni spesa il giorno in cui arriva, separando i lavori
+          dai mobili: sono due detrazioni diverse con due tetti diversi.
+        </p>
+        <p>
+          Abbiamo creato Home Stories proprio per questo: un progetto per la cucina con budget, lavori in ordine, foto degli
+          impianti e i documenti in un posto solo. Rifate anche il bagno? Leggete la guida
+          <a href="/it/ristrutturazione-bagno/">ristrutturazione bagno: costi, fasi e permessi</a>.
+        </p>
+
+        <h2 id="fonti">Fonti</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Domande frequenti" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Organizza la cucina sul tuo iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories è gratuita su iPhone e iPad. Budget, lavori, foto, note e documenti stanno in un unico progetto, sul
+          tuo dispositivo. Pro è un acquisto facoltativo, da pagare una volta sola.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="it-guide-footer"
+          data-umami-event-slug="ristrutturazione-cucina"
+          data-umami-event-lang="it"
+        >
+          Scarica Home Stories gratis dall'App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

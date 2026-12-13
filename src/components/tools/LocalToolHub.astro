@@ -102,6 +102,22 @@ const collectionSchema = {
       }
     </ul>
 
+    {
+      hub.guides && (
+        <section class="mt-20" aria-labelledby="hub-guides">
+          <h2 id="hub-guides" class="hs-lead m-0 font-semibold">{hub.guides.heading}</h2>
+          <ul class="m-0 mt-6 list-none space-y-5 p-0">
+            {hub.guides.links.map((g) => (
+              <li class="m-0 max-w-[60ch]">
+                <a href={g.path} class="hs-link font-semibold">{g.label}</a>
+                <span class="mt-1 block">{g.summary}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
     <p class="m-0 mt-16 max-w-[60ch]">
       <a href="/tools/" hreflang="en" class="hs-link">{ui.moreInEnglish}</a>
     </p>

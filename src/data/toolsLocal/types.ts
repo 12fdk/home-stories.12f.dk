@@ -113,6 +113,8 @@ export interface HubText {
   metaTitle: string;
   metaDescription: string;
   intro: string[];
+  /** Optional: this language's cost guides, listed under the calculators (#195). */
+  guides?: { heading: string; links: { label: string; path: string; summary: string }[] };
 }
 
 export interface ToolLocale {
