@@ -13,13 +13,24 @@
  * `imperial` for ft / in / sq ft / US gal. Fields without a `dim` (money,
  * percentages, counts) are the same in both.
  */
-export type Dim = "length" | "size" | "area" | "volume" | "coverage";
+export type Dim = "length" | "size" | "area" | "volume" | "coverage" | "price";
+
+/** Key into CALCULATORS in src/utils/calculators.mjs. `cost` has no page of
+ *  its own: it is the renovation cost estimate for <ToolEmbed> (#194). */
+export type Calc = "budget" | "paint" | "tile" | "flooring" | "cost";
+
+/** The languages a calculator form is written in (src/data/toolsLocal/). */
+export type ToolLang = "en" | "da" | "de" | "it" | "nl";
 
 export interface ToolField {
   name: string;
   label: string;
-  /** Unit kind; omit for money, percent and counts. */
+  /** Unit kind; omit for money, percent and counts. `price` is money per
+   *  area (€/m², $/sq ft). */
   dim?: Dim;
+  /** An amount of money: the form shows the currency sign after it when it
+   *  is given one. */
+  money?: boolean;
   /** Shown after the input when there is no dim, e.g. "%" or "coats". */
   suffix?: string;
   metric: number;
@@ -38,15 +49,26 @@ export interface ToolOutput {
   dim?: Dim;
   /** Whole numbers (tiles, boxes, packs, tins). */
   count?: boolean;
+  /** An amount of money, shown with the currency when the form has one. */
+  money?: boolean;
+  /** Second result key: the output shows "name – to" as a range (#194). */
+  to?: string;
   /** The headline result. */
   main?: boolean;
 }
 
-export interface Tool {
-  slug: "budget-contingency-calculator" | "paint-calculator" | "tile-calculator" | "flooring-calculator";
-  /** Key into CALCULATORS in src/utils/calculators.mjs. */
-  calc: "budget" | "paint" | "tile" | "flooring";
+/** What a calculator form needs: the fields and the results. A Tool page has
+ *  one; src/data/toolsLocal/ has one per language (#194). */
+export interface ToolForm {
+  calc: Calc;
   label: string;
+  fieldsets: { legend: string; fields: ToolField[] }[];
+  outputs: ToolOutput[];
+}
+
+export interface Tool extends ToolForm {
+  slug: "budget-contingency-calculator" | "paint-calculator" | "tile-calculator" | "flooring-calculator";
+  calc: "budget" | "paint" | "tile" | "flooring";
   h1: string;
   metaTitle: string;
   metaDescription: string;
@@ -56,8 +78,6 @@ export interface Tool {
   image: string;
   imageAlt: string;
   intro: string[];
-  fieldsets: { legend: string; fields: ToolField[] }[];
-  outputs: ToolOutput[];
   /** The formula, one step per line. */
   formula: string[];
   assumptions: { title: string; body: string }[];
@@ -92,10 +112,10 @@ export const tools: Tool[] = [
       {
         legend: "What you already know it will cost",
         fields: [
-          { name: "materials", label: "Materials and fixtures", metric: 30000, step: "any", hint: "Cabinets, tiles, sanitaryware, flooring, paint." },
-          { name: "labour", label: "Labour", metric: 15000, step: "any", hint: "The contractor and each trade's quote." },
-          { name: "fees", label: "Permits, design and fees", metric: 5000, step: "any", hint: "Architect, engineer, permit and inspection fees." },
-          { name: "other", label: "Everything else", metric: 6500, step: "any", hint: "Skip hire, disposal, storage, a rental while the kitchen is out." },
+          { name: "materials", money: true, label: "Materials and fixtures", metric: 30000, step: "any", hint: "Cabinets, tiles, sanitaryware, flooring, paint." },
+          { name: "labour", money: true, label: "Labour", metric: 15000, step: "any", hint: "The contractor and each trade's quote." },
+          { name: "fees", money: true, label: "Permits, design and fees", metric: 5000, step: "any", hint: "Architect, engineer, permit and inspection fees." },
+          { name: "other", money: true, label: "Everything else", metric: 6500, step: "any", hint: "Skip hire, disposal, storage, a rental while the kitchen is out." },
         ],
       },
       {
@@ -118,9 +138,9 @@ export const tools: Tool[] = [
       },
     ],
     outputs: [
-      { name: "subtotal", label: "Subtotal before contingency" },
-      { name: "contingency", label: "Contingency" },
-      { name: "total", label: "Total budget", main: true },
+      { name: "subtotal", label: "Subtotal before contingency", money: true },
+      { name: "contingency", label: "Contingency", money: true },
+      { name: "total", label: "Total budget", money: true, main: true },
     ],
     formula: [
       "subtotal = materials + labour + fees + everything else",
@@ -611,3 +631,61 @@ export const tools: Tool[] = [
       "Home Stories keeps the flooring you choose as an item with its price and a photo, and a before-and-after photo comparison shows the room once the last board is down.",
   },
 ];
+
+/**
+ * The renovation cost estimate (#194): area × a low and a high price per m²
+ * (or per sq ft), plus a contingency. It has no page of its own; the bathroom
+ * and kitchen cost guides embed it with <ToolEmbed calc="cost"> and pass the
+ * prices their own sources give, so the 0 prices here are never shown
+ * (ToolEmbed throws when a cost embed has no prices).
+ */
+export const costForm: ToolForm = {
+  calc: "cost",
+  label: "Renovation cost estimate",
+  fieldsets: [
+    {
+      legend: "The room",
+      fields: [
+        {
+          name: "area",
+          label: "Floor area",
+          dim: "area",
+          metric: 6,
+          imperial: 65,
+          step: "any",
+          hint: "The floor area of the room you are renovating.",
+        },
+      ],
+    },
+    {
+      legend: "Price per area",
+      fields: [
+        { name: "priceLow", label: "Low price", dim: "price", money: true, metric: 0, step: "any", hint: "The cheaper end of the range." },
+        { name: "priceHigh", label: "High price", dim: "price", money: true, metric: 0, step: "any", hint: "The more expensive end." },
+      ],
+    },
+    {
+      legend: "Contingency",
+      fields: [
+        {
+          name: "contingencyPct",
+          label: "Contingency",
+          suffix: "%",
+          metric: 15,
+          step: "any",
+          hint: "Added on top of both ends of the range.",
+          presets: [
+            { value: 15, label: "15%: newer home, surfaces only" },
+            { value: 20, label: "20%: older home, or opening walls" },
+            { value: 25, label: "25%: pre-war, or structural unknowns" },
+          ],
+        },
+      ],
+    },
+  ],
+  outputs: [
+    { name: "baseLow", to: "baseHigh", label: "Cost before contingency", money: true },
+    { name: "contingencyLow", to: "contingencyHigh", label: "Contingency", money: true },
+    { name: "totalLow", to: "totalHigh", label: "Estimated total", money: true, main: true },
+  ],
+};
