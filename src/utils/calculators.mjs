@@ -155,6 +155,28 @@ export function cost({ area, priceLow, priceHigh, contingencyPct }) {
 export const CALCULATORS = { budget, paint, tile, flooring, cost };
 
 /**
+ * Format a result for the page's language (#192). `useGrouping: "always"`
+ * groups 4-digit numbers too: Italian (CLDR minimumGroupingDigits 2) would
+ * otherwise print "4000 €" next to body text that says "4.000 €". en, da, de
+ * and nl group from 4 digits anyway, so they do not change. A browser without
+ * the Intl.NumberFormat v3 values reads "always" as true: grouping as before.
+ */
+export function formatNumber(value, locale, digits = 2) {
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: digits, useGrouping: "always" }).format(value);
+}
+
+/** A whole amount in `currency`, grouped like formatNumber ("4.000 €"). */
+export function formatMoney(value, locale, currency) {
+  return new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    maximumFractionDigits: 0,
+    useGrouping: "always",
+  }).format(value);
+}
+
+/**
  * Read a number the way a visitor types it in their language (#194).
  * `decimal` is the page's decimal separator: "," for da/de/it/nl, "." for en.
  * Both separators are accepted, so "2.5" on a German page is still 2,5:

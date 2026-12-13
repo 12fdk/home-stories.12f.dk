@@ -11,7 +11,7 @@
  */
 import type { ToolField, ToolForm, ToolLang, Dim } from "../../data/tools";
 import { toolUi } from "../../data/toolsLocal";
-import { CALCULATORS, UNITS, toMetric, fromMetric, round } from "../../utils/calculators.mjs";
+import { CALCULATORS, UNITS, toMetric, fromMetric, round, formatNumber, formatMoney } from "../../utils/calculators.mjs";
 
 type System = "metric" | "imperial";
 
@@ -80,12 +80,8 @@ if (form.calc === "budget") {
 }
 const result = (CALCULATORS as Record<string, (i: any) => Record<string, number> | null>)[form.calc](input);
 
-const nf = (value: number, digits: number, grouping = true) =>
-  new Intl.NumberFormat(ui.numberLocale, { maximumFractionDigits: digits, useGrouping: grouping }).format(value);
-const money = (value: number) =>
-  currency
-    ? new Intl.NumberFormat(ui.numberLocale, { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(value)
-    : nf(value, 2);
+const nf = (value: number, digits: number) => formatNumber(value, ui.numberLocale, digits);
+const money = (value: number) => (currency ? formatMoney(value, ui.numberLocale, currency) : nf(value, 2));
 const unitOf = (dim: Dim) => (dim === "price" ? currencySymbol : "") + UNITS[dim][system];
 const showOne = (v: number | undefined, o: { dim?: Dim; count?: boolean; money?: boolean }) => {
   if (typeof v !== "number") return "—";
@@ -100,7 +96,8 @@ const show = (o: ToolForm["outputs"][number]) => {
   return o.to ? `${a}${ui.rangeSep}${showOne(result[o.to], o)}` : a;
 };
 const unitLabel = (f: ToolField) => (f.dim ? unitOf(f.dim) : f.money ? currencySymbol : f.suffix ?? "");
-const inputValue = (n: number) => (textInputs ? nf(n, 6, false) : String(n));
+const inputValue = (n: number) =>
+  textInputs ? new Intl.NumberFormat(ui.numberLocale, { maximumFractionDigits: 6, useGrouping: false }).format(n) : String(n);
 ---
 
 <form
@@ -237,7 +234,7 @@ const inputValue = (n: number) => (textInputs ? nf(n, 6, false) : String(n));
 </form>
 
 <script>
-  import { CALCULATORS, UNITS, toMetric, fromMetric, round, parseLocaleNumber } from "../../utils/calculators.mjs";
+  import { CALCULATORS, UNITS, toMetric, fromMetric, round, parseLocaleNumber, formatNumber, formatMoney } from "../../utils/calculators.mjs";
 
   type System = "metric" | "imperial";
   type Dim = keyof typeof UNITS;
@@ -268,12 +265,10 @@ const inputValue = (n: number) => (textInputs ? nf(n, 6, false) : String(n));
     const presets = [...form.querySelectorAll<HTMLButtonElement>("[data-preset-for]")];
     let system: System = form.dataset.system === "imperial" ? "imperial" : "metric";
 
-    const fmt = (value: number, digits: number) =>
-      new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
-    const money = (value: number) =>
-      currency
-        ? new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(value)
-        : fmt(value, 2);
+    // The same formatters as the build-time result above, so the numbers do
+    // not change format when the script takes over.
+    const fmt = (value: number, digits: number) => formatNumber(value, locale, digits);
+    const money = (value: number) => (currency ? formatMoney(value, locale, currency) : fmt(value, 2));
     const unitOf = (dim: Dim) => (dim === "price" ? symbol : "") + UNITS[dim][system];
     const read = (input: HTMLInputElement) => parseLocaleNumber(input.value, decimal);
     const write = (input: HTMLInputElement, n: number) => {
