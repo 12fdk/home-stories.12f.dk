@@ -68,6 +68,10 @@ const de: UseCaseLocaleFile = {
         { q: "Sehe ich, wenn die Küche über das Budget läuft?", a: "Die laufende Summe ist kostenlos und immer sichtbar. Das Diagramm Budget gegen Ist, das die Überschreitung kommen zeigt, gehört zum optionalen Einmalkauf Pro." },
       ],
       howToName: "So richtest du ein Küchenprojekt in Home Stories ein",
+      guide: {
+        href: "/de/kueche-renovieren-kosten/",
+        text: "Zum Ratgeber: Küche renovieren, Kosten pro m², Rechner und Ablauf",
+      },
     },
     {
       slug: "bathroom-remodel",
@@ -102,6 +106,10 @@ const de: UseCaseLocaleFile = {
         { q: "Ist Home Stories für eine einzelne Badsanierung kostenlos?", a: "Ja. Projekte, Elemente, Fotos, Notizen, Dokumente und Aufgaben sind kostenlos und unbegrenzt. Pro ist ein optionaler Einmalkauf für Diagramm, Erinnerungen, PDF-Export, iCloud-Sync und Freigabe." },
       ],
       howToName: "So richtest du eine Badsanierung in Home Stories ein",
+      guide: {
+        href: "/de/badsanierung-kosten/",
+        text: "Zum Ratgeber: Badsanierung Kosten pro m², mit Rechner und Ablauf",
+      },
     },
     {
       slug: "fixer-upper",
