@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-12 (no post due - week of Dec 14 not started; next due row Dec 14 #5, Mon Dec 14; pruned published paint-code reel row)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-14 (Dec 14 #5 built: half bath under the stairs In Order reel, Postiz cmxmty0gj0006uw99tgk6tvck, 21:00Z)
 
 ## 1. What this is & how it's updated
 
@@ -548,6 +548,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-09 | cmxfncysv001duw7reww4c9ow "Kitchen finished. Where's the day-one photo?" (carousel, Before/After) | Postiz 2026-12-16T22:00Z (Wed, Dec 14–20 week; schedule empty at build; last pub 2026-12-08T22:46Z). 9 slides (2 fresh photos + 7 text, poster). Look: 1920s galley, navy shaker/walnut/brass finished, warm under-cabinet strip, pre-dawn window, kettle steam; mint-laminate day-one twin, overcast. Vision-clean, 0 re-renders. IG 891, FB 868 + link/share, slides 1804/2048. Funnel 7d: 0 social landings, 2 store taps, 70 pv/67 vis (prev 58/48). Gate 1 pass; Claude 20261209-0535 PASS r2 | built | hook "10 photos" count dropped (fresh-shoot rule); "Dated photos…" unquoted in IG caption (claim sheet, not site); no --allow-similar |
 | 2026-12-10 | No §6 row due tonight - no post built | first open row is Dec 14 #5 (In Order reel, half bath under stairs); week of Dec 14 starts Mon Dec 14 and has not started - not due (next due row Dec 14 #5, due Mon Dec 14); schedule: 2 upcoming (cmxfncysv IG/FB 2026-12-16T22:00Z), no failed, none queued on the 12F platform; next allowed feed post 2026-12-10T05:00Z; funnel 7d: 0 social landings, 1 store tap, 75 pv / 72 vis (prev 56/53); §7 review not due (next Mon 2026-12-14) | - | none - plan_prune: nothing to remove |
 | 2026-12-11 | No §6 row due tonight - no post built | first open row is Dec 14 #5 (In Order reel, half bath under stairs); week of Dec 14 starts Mon Dec 14 - not due (next due row Dec 14 #5, Mon Dec 14); schedule: 1 upcoming post (Dec 14 #4 carousel, IG+FB 2026-12-16T22:00Z), no failed, none queued on 12F platform; next allowed feed post 2026-12-11T05:00Z; funnel 7d: 0 social landings, 0 store taps, 78 pv / 75 vis (prev 55/52); §7 review not due (next Mon 2026-12-14) | - | none - plan_prune: nothing to remove |
+| 2026-12-14 | cmxmty0gj0006uw99tgk6tvck "Half bath under the stairs still a shell, and family arrive for Christmas. Plumber, then tiler, then paint." (reel, In Order) | Postiz 2026-12-14T21:00Z; 20.00 s, Blueprint v4 d-major level-passed bed, true peak -1.2 dBTP (normalised mix; house builds -1.3); footage-tasks 12.5-13.9 s (1.4 s, only clean span: 1.9-3.5 modal, Amazon ~14.0 s; frame-checked); fresh shoot s2-c1/s3/s4/s5 (LTX take 2, scene 4 zoom not pan); funnel flat -> product-focused; IG 746, FB 1222 | built | Claude 20261214-0536, review r2 PASS (r1: peak/length); no --allow-similar |
 
 ## 9. Open questions & watch items
 
