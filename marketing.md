@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-15 (Dec 21 #1 built: kitchen running-total carousel, Postiz cmxo7yiwn000huw99377hvfd5, 21:00Z)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-16 (no post due: next allowed feed post 2026-12-17T18:00Z; plan_prune removed published Dec 21 #1)
 
 ## 1. What this is & how it's updated
 
@@ -355,7 +355,6 @@ or any statistic.
 |---|---|---|---|---|---|---|---|---|
 | Oct 19 | 1 | Carousel | In Order | Tasks per phase | "Guest bathroom done before Thanksgiving? The order the trades need." | — | 1950s bathroom stripped to the studs, tiles stacked by the door, overcast north-window light, cool greys | built 2026-10-15 6ad0ae0918e5f5564886 |
 | Dec 14 | 4 | Carousel | Before/After | Photo timeline | "A year of the kitchen renovation, in 10 photos from the timeline." | — | finished kitchen on a dark winter morning, under-cabinet light, steam from a kettle | built 2026-12-09 postiz:cmxfncysv001duw7reww4c9ow |
-| Dec 21 | 1 | Carousel | Running Total | Running total | "The kitchen is done and someone asks what it cost. One number." | — | kitchen at night set for dinner (no people), candles and warm tungsten | built 2026-12-15 postiz:cmxo7yiwn000huw99377hvfd5 |
 | Dec 21 | 2 | Reel | Before/After | Slideshow | "Restored the garden shed this year? Show the before and after as a slideshow." | Level · v2 g-min | restored timber shed in light snow, paraffin-lamp glow in the window | queued |
 | Dec 21 | 3 | Carousel | Running Total | Budget first | "Kitchen planned for 2027? Put a number on it before the first quote." | — | flat-lay of a blank sketch plan (lines only), pencil, yellow tape measure, white winter daylight | queued |
 | Dec 28 | 1 | Reel | Running Total | Several projects | "The 2027 list: bathroom, attic, fence. Start each one as a project." | Tape · v3 e-min | empty attic under a snow-covered skylight, blue-white light | queued |
