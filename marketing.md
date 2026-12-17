@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-16 (no post due: next allowed feed post 2026-12-17T18:00Z; plan_prune removed published Dec 21 #1)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-17 (built Dec 21 #2 Before/After slideshow reel, postiz:cmxr3yoqu0013uw99thm6slvi, 2026-12-17T21:00Z; plan_prune removed published Dec 14 #4)
 
 ## 1. What this is & how it's updated
 
@@ -547,6 +547,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-11 | No §6 row due tonight - no post built | first open row is Dec 14 #5 (In Order reel, half bath under stairs); week of Dec 14 starts Mon Dec 14 - not due (next due row Dec 14 #5, Mon Dec 14); schedule: 1 upcoming post (Dec 14 #4 carousel, IG+FB 2026-12-16T22:00Z), no failed, none queued on 12F platform; next allowed feed post 2026-12-11T05:00Z; funnel 7d: 0 social landings, 0 store taps, 78 pv / 75 vis (prev 55/52); §7 review not due (next Mon 2026-12-14) | - | none - plan_prune: nothing to remove |
 | 2026-12-14 | cmxmty0gj0006uw99tgk6tvck "Half bath under the stairs still a shell, and family arrive for Christmas. Plumber, then tiler, then paint." (reel, In Order) | Postiz 2026-12-14T21:00Z; 20.00 s, Blueprint v4 d-major level-passed bed, true peak -1.2 dBTP (normalised mix; house builds -1.3); footage-tasks 12.5-13.9 s (1.4 s, only clean span: 1.9-3.5 modal, Amazon ~14.0 s; frame-checked); fresh shoot s2-c1/s3/s4/s5 (LTX take 2, scene 4 zoom not pan); funnel flat -> product-focused; IG 746, FB 1222 | built | Claude 20261214-0536, review r2 PASS (r1: peak/length); no --allow-similar |
 | 2026-12-15 | cmxo7yiwn000huw99377hvfd5 "The kitchen is done and someone asks what it cost. One number." (carousel, Running Total) | Postiz 2026-12-15T21:00Z; 10 slides (photo 1, text 2-8, photo 9, CTA 10; total on text 8, photo slides can't take headlines), 1855/2048; look: finished kitchen at night set for dinner, pale ash/matte black/speckled stone, candles + tungsten bulb, black window; fresh shoot, vision-clean, 0 re-renders; funnel 7d: 0 social landings, 0 taps, 83 pv/79 vis (prev 69/67), product-focused; IG 739, FB 544 | built | Gate 1 pass; Claude 20261215-0533 review r2 (r1: pre-create ordering; r2: $ shell-eaten in note only, verified intact); built early per due rule (first queued row, Week of Dec 21 <= today+7); no --allow-similar |
+| 2026-12-17 | cmxr3yoqu0013uw99thm6slvi "Shed restored. The 'before' is the part nobody believes." (reel, Before/After) | built + scheduled 2026-12-17T21:00:00Z (first §4 slot after 18:00Z, 23 h gap); 20.0 s reel: footage-photos 24.0-26.5 s (B&A swipe screen, fresh window), LTX c1 weathered overcast shed, still s2 rotted lintel, LTX c2 oxide-red shed, paraffin glow, stills s5 flat-lay / s6 wide; Level, v2 g-min (6 back); machine + Gate 1 + Claude 20261217-0541 PASS. Funnel 7d: 1 store tap, 104 pv. | built | 29.5 s -> 20.0 s for the 20.5 s v2 bed; s4 dropped. No --allow-similar. |
 
 ## 9. Open questions & watch items
 
