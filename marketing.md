@@ -354,7 +354,6 @@ or any statistic.
 | Week of | # | Format | Series | Feature / message | Hook (first 1–2 s) | Reel skin · music | Look / scene (start point; must differ from recent looks) | Status |
 |---|---|---|---|---|---|---|---|---|
 | Oct 19 | 1 | Carousel | In Order | Tasks per phase | "Guest bathroom done before Thanksgiving? The order the trades need." | — | 1950s bathroom stripped to the studs, tiles stacked by the door, overcast north-window light, cool greys | built 2026-10-15 6ad0ae0918e5f5564886 |
-| Dec 21 | 3 | Carousel | Running Total | Budget first | "Kitchen planned for 2027? Put a number on it before the first quote." | — | flat-lay of a blank sketch plan (lines only), pencil, yellow tape measure, white winter daylight | built 2026-12-18 postiz:cmxsifg9x0004uw8t5scx93hw |
 | Dec 28 | 1 | Reel | Running Total | Several projects | "The 2027 list: bathroom, attic, fence. Start each one as a project." | Tape · v3 e-min | empty attic under a snow-covered skylight, blue-white light | queued |
 | Dec 28 | 2 | Carousel | In Order | Tasks per phase | "Kitchen renovation in 8 phases, from design to handover." | — | sample board on a table: oak, stone, brass, slate swatches, soft side light | queued |
 | Dec 28 | 3 | Carousel | Running Total | Running total + contingency | "Set the kitchen contingency before work starts. Then watch it." | — | concrete-grey utility room, morning light, a paint roller tray on the floor | queued |
