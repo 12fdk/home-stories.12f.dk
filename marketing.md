@@ -354,8 +354,7 @@ or any statistic.
 | Week of | # | Format | Series | Feature / message | Hook (first 1–2 s) | Reel skin · music | Look / scene (start point; must differ from recent looks) | Status |
 |---|---|---|---|---|---|---|---|---|
 | Oct 19 | 1 | Carousel | In Order | Tasks per phase | "Guest bathroom done before Thanksgiving? The order the trades need." | — | 1950s bathroom stripped to the studs, tiles stacked by the door, overcast north-window light, cool greys | built 2026-10-15 6ad0ae0918e5f5564886 |
-| Dec 28 | 1 | Reel | Running Total | Several projects | "The 2027 list: bathroom, attic, fence. Start each one as a project." | Tape · v3 e-min | empty attic under a snow-covered skylight, blue-white light | built 2026-12-21 postiz:cmxwue5zd000buw8tqqqo19yn |
-| Dec 28 | 2 | Carousel | In Order | Tasks per phase | "Kitchen renovation in 8 phases, from design to handover." | — | sample board on a table: oak, stone, brass, slate swatches, soft side light | queued |
+| Dec 28 | 2 | Carousel | In Order | Tasks per phase | "Kitchen renovation in 8 phases, from design to handover." | — | sample board on a table: oak, stone, brass, slate swatches, soft side light | built 2026-12-22 postiz:cmxy7n99n000ouw8t9qym8y31 |
 | Dec 28 | 3 | Carousel | Running Total | Running total + contingency | "Set the kitchen contingency before work starts. Then watch it." | — | concrete-grey utility room, morning light, a paint roller tray on the floor | queued |
 | Jan 4 | 1 | Reel | Running Total | Running total + payments | "New year, new bathroom: a $12,000 budget, every payment logged against it." | Blueprint · v0 c-major | bathroom samples on a bare screed floor, pale January sun | queued |
 | Jan 4 | 2 | Carousel | In Order | Tasks per phase | "Just bought a fixer-upper? The first month, in order." | — | empty 1930s house, bare rooms, a moving box, low January sun on old floorboards | queued |
