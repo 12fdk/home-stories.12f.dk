@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-21 (built Dec 28 #1 Tape v3 e-min reel, postiz:cmxwue5zd000buw8tqqqo19yn, scheduled 2026-12-21T21:00Z)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-22 (built Dec 28 #2 explore phase-map carousel, postiz:cmxy7n99n000ouw8t9qym8y31, scheduled 2026-12-22T21:00Z)
 
 ## 1. What this is & how it's updated
 
@@ -548,6 +548,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-18 | cmxf74pgb0013uw7rtn89xf0l "The paint code for the hallway. Where did you write it?" (reel, Paper Trail) | reach 3 / eng 0 / saves 0 / shares 0, baseline only 0 earlier results · IG reach 2 · FB plays 1 · Umami 7d 0 social landings, 1 store tap | HOLD | none |
 | 2026-12-18 | cmxsifg9x0004uw8t5scx93hw "Kitchen planned for 2027? Number before the first quote." (carousel, Running Total) | built + scheduled 2026-12-18T21:00Z (first slot after 17:00Z gate, 24 h gap, 5 in 7 d); 9 slides (flat-lay photo + 6 text + payoff photo + CTA), payload 2376→<2048; look: walnut-bench plan flat-lay, hard low cold-white winter sun; payoff straight-on stripped 1930s semi kitchen, same sun band; 2 re-renders (tape numbers, corner angle); funnel flat (0 social landings, 1 store tap) → product-focused | built | Gate 1 pass; Claude 20261218-0536 PASS r1; no --allow-similar |
 | 2026-12-21 | cmxwue5zd000buw8tqqqo19yn "The 2027 list: bathroom, attic, fence." (reel, Running Total) | Postiz 2026-12-21T21:00Z, built early (first queued row, Week of Dec 28 <= today+7); 20.5 s, Tape v3 e-min, delivered bed dip 17.50-17.69 s, -13.9 LUFS / -1.4 dBTP / limiter 1.5 dB; footage-projects 7.8-10.3 s (detail screen; 10.3 s+ scrolls into 'Amazon'; crop-verified brand-free); fresh attic shoot, snow-skyllight blue-white; s4 re-render (tape numbers); on-screen running total + payments (Nov 30: unlimited/flags); funnel flat (0 landings, 1 tap) -> product-focused | built | Gate 1 pass; Claude 20261221-0536 r2 PASS (r1: pre-create ordering, FB share-CTA removed); no --allow-similar |
+| 2026-12-22 | cmxy7n99n000ouw8t9qym8y31 "Kitchen renovation: 7 phases, in order." (carousel, In Order) | Postiz 2026-12-22T21:00Z; 10 slides (photo 1, text 2-4, photo 5, text 6-8, photo 9, CTA 10); look: top-down flat-lay, cream linen table, terracotta/sage/oak-veneer/brass samples, warm overcast window light from the left, high-key matte pastel; fresh shoot 2026-12-22 (3 photos); explore mode: phase-map carousel on warm daylight material set vs recent grit-photo carousels; hook changed from row's "8 phases" to "7 phases" (blog lists exactly 7); funnel flat (0 social landings, 1 store tap) → product-focused | built | Gate 1 pass; Claude review 20261222-0531 FAIL r1 (caption claims fixed), post created after fix |
 
 ## 9. Open questions & watch items
 
