@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-22 (built Dec 28 #2 explore phase-map carousel, postiz:cmxy7n99n000ouw8t9qym8y31, scheduled 2026-12-22T21:00Z)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-23 (built Dec 28 #3 contingency-ledger carousel, postiz:cmxzn4tul0002uwduxi7c7bxs, scheduled 2026-12-24T21:00Z)
 
 ## 1. What this is & how it's updated
 
@@ -549,6 +549,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-21 | cmxwue5zd000buw8tqqqo19yn "The 2027 list: bathroom, attic, fence." (reel, Running Total) | Postiz 2026-12-21T21:00Z, built early (first queued row, Week of Dec 28 <= today+7); 20.5 s, Tape v3 e-min, delivered bed dip 17.50-17.69 s, -13.9 LUFS / -1.4 dBTP / limiter 1.5 dB; footage-projects 7.8-10.3 s (detail screen; 10.3 s+ scrolls into 'Amazon'; crop-verified brand-free); fresh attic shoot, snow-skyllight blue-white; s4 re-render (tape numbers); on-screen running total + payments (Nov 30: unlimited/flags); funnel flat (0 landings, 1 tap) -> product-focused | built | Gate 1 pass; Claude 20261221-0536 r2 PASS (r1: pre-create ordering, FB share-CTA removed); no --allow-similar |
 | 2026-12-22 | cmxy7n99n000ouw8t9qym8y31 "Kitchen renovation: 7 phases, in order." (carousel, In Order) | Postiz 2026-12-22T21:00Z; 10 slides (photo 1, text 2-4, photo 5, text 6-8, photo 9, CTA 10); look: top-down flat-lay, cream linen table, terracotta/sage/oak-veneer/brass samples, warm overcast window light from the left, high-key matte pastel; fresh shoot 2026-12-22 (3 photos); explore mode: phase-map carousel on warm daylight material set vs recent grit-photo carousels; hook changed from row's "8 phases" to "7 phases" (blog lists exactly 7); funnel flat (0 social landings, 1 store tap) → product-focused | built | Gate 1 pass; Claude review 20261222-0531 FAIL r1 (caption claims fixed), post created after fix |
 | 2026-12-23 | cmxmty0gj0006uw99tgk6tvck "Half bath still a shell." (reel, Behind the Wall) | reach 6 / eng 0 / saves 0 / shares 0, 1x median (median 6) · IG reach 6 · FB plays 0 · Umami 7d 0 social landings, 1 store tap · skip_rate 83 | PASS | Tried: half-bath-under-stairs LTX b-roll + LED work lamp; above-median reach but FB dead; explore-mode look kept for future reels |
+| 2026-12-23 | cmxzn4tul0002uwduxi7c7bxs "Set the kitchen contingency before work starts. Then watch it." (carousel, Running Total) | built + scheduled 2026-12-24T21:00Z (design fallback: 23rd 21:00Z refused by 5-in-7 rule, Dec 16 22:00Z still in window); 10 slides (photo 1 + 9 text ledger slides), scenario $20,000 kitchen / $2,000 contingency spent to $340, arithmetic verified; look: concrete-grey utility room, pale-lemon sunrise, cool grey-green + typographic ink-and-yellow ledger; explore experiment: number-led ledger carousel vs recent photo-led ones; funnel flat (0 landings, 1 tap) → product-focused | built | Gate 1 pass; Claude 20261223-0532 PASS r2 (r1 minor: FB opener softened); no --allow-similar |
 
 ## 9. Open questions & watch items
 
