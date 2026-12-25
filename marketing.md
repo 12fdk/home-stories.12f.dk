@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-24 (logged Dec 15 carousel 7d review; no post due tonight)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-25 (logged Dec 16 carousel 7d review; What-works block written; pruned Dec 28 #3; no post due tonight)
 
 ## 1. What this is & how it's updated
 
@@ -354,7 +354,6 @@ or any statistic.
 | Week of | # | Format | Series | Feature / message | Hook (first 1–2 s) | Reel skin · music | Look / scene (start point; must differ from recent looks) | Status |
 |---|---|---|---|---|---|---|---|---|
 | Oct 19 | 1 | Carousel | In Order | Tasks per phase | "Guest bathroom done before Thanksgiving? The order the trades need." | — | 1950s bathroom stripped to the studs, tiles stacked by the door, overcast north-window light, cool greys | built 2026-10-15 6ad0ae0918e5f5564886 |
-| Dec 28 | 3 | Carousel | Running Total | Running total + contingency | "Set the kitchen contingency before work starts. Then watch it." | — | concrete-grey utility room, morning light, a paint roller tray on the floor | built 2026-12-23 postiz:cmxzn4tul0002uwduxi7c7bxs |
 | Jan 4 | 1 | Reel | Running Total | Running total + payments | "New year, new bathroom: a $12,000 budget, every payment logged against it." | Blueprint · v0 c-major | bathroom samples on a bare screed floor, pale January sun | queued |
 | Jan 4 | 2 | Carousel | In Order | Tasks per phase | "Just bought a fixer-upper? The first month, in order." | — | empty 1930s house, bare rooms, a moving box, low January sun on old floorboards | queued |
 | Jan 4 | 3 | Reel | Paper Trail | Quotes kept as documents | "Three quotes for the loft conversion. Keep them on the project, side by side." | Level · v5 c-min | loft with exposed roof timbers, grey snow light from the roof window | queued |
@@ -480,6 +479,17 @@ Feb 16. Reels 34, carousels 37. All `queued`.
 
 ## 8. Learnings log
 
+<!-- what-works: 2026-12-25 -->
+- Scope: 4 posts have 7-day results (Postiz lifetime totals). Median reach 1.5, median eng 0, saves 0, shares 0 — no pattern can be claimed yet; everything below is an early sign (n=1–2 per cell). Explore mode runs until 2027-01-31; §7 thresholds and §4 cadence unchanged (any change would be proposed in §9).
+- Breakout: the half-bath reel "Half bath still a shell." (Dec 14) reached 6 (all IG; FB plays 0), 4x the median 1.5. It tried LTX b-roll of a half bath under the stairs: bare honey plywood floor, capped copper pipes, one cool-white LED work lamp raking the sloped soffit — a raw unfinished-room look. May be varied once (same look, new room or hook). Early sign (n=1).
+- Reels vs carousels: reel n=1 at reach 6; carousels n=2 at reach 0 and 0, saves 0. Reach is the reel signal and saves the carousel signal (§7); with saves and engagement at 0 everywhere, reach is the only usable signal. Not a finding yet.
+- Tried, with results: a night-lit finished-kitchen carousel (candlelight + tungsten) reached 0; a 1920s galley-kitchen Before/After carousel (navy shaker, walnut, brass) reached 0, predating explore mode; a paint-tin-on-stairs hallway video (flat snow light) reached 3 (n=1).
+- Not yet judged: the number-led ledger carousel ("Set the kitchen contingency…", published Dec 24, day 1) and the typographic phase-map carousel ("7 phases, in order", published Dec 22, day 3) have no 7-day results yet.
+- Timing: 22:00 and 23:00 Copenhagen each n=2 (median reach 3 and 1.5); Mon/Tue/Wed n=1–2. Too thin to read.
+- Funnel: 0 social landings and 1 store tap in the 7-day window; there is no /go/?src= hop, so taps cannot be credited to any post (attribution gap already in §9).
+- Next week, try: (a) a photo carousel with hands or a person in frame; (b) a reel that opens on real screen recording only, no b-roll; (c) a text-only question carousel with no photo slides.
+<!-- /what-works -->
+
 Append-only. Newest at bottom. Never edit or delete rows.
 
 | Date | Post | Numbers | Verdict | Change |
@@ -551,6 +561,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-23 | cmxmty0gj0006uw99tgk6tvck "Half bath still a shell." (reel, Behind the Wall) | reach 6 / eng 0 / saves 0 / shares 0, 1x median (median 6) · IG reach 6 · FB plays 0 · Umami 7d 0 social landings, 1 store tap · skip_rate 83 | PASS | Tried: half-bath-under-stairs LTX b-roll + LED work lamp; above-median reach but FB dead; explore-mode look kept for future reels |
 | 2026-12-23 | cmxzn4tul0002uwduxi7c7bxs "Set the kitchen contingency before work starts. Then watch it." (carousel, Running Total) | built + scheduled 2026-12-24T21:00Z (design fallback: 23rd 21:00Z refused by 5-in-7 rule, Dec 16 22:00Z still in window); 10 slides (photo 1 + 9 text ledger slides), scenario $20,000 kitchen / $2,000 contingency spent to $340, arithmetic verified; look: concrete-grey utility room, pale-lemon sunrise, cool grey-green + typographic ink-and-yellow ledger; explore experiment: number-led ledger carousel vs recent photo-led ones; funnel flat (0 landings, 1 tap) → product-focused | built | Gate 1 pass; Claude 20261223-0532 PASS r2 (r1 minor: FB opener softened); no --allow-similar |
 | 2026-12-24 | cmxo7yiwn000huw99377hvfd5 "The kitchen is done and someone asks what it cost. One number." (carousel, Running Total) | reach 0 / eng 0 / saves 0 / shares 0, baseline only 2 earlier results · IG reach 0 · FB plays/impressions 0 · Umami 7d 0 social landings, 1 store tap | FAIL | EXPLORE: tried night-lit finished-kitchen carousel (candlelight + tungsten); 0 reach, below median; no row change — explore mode suspends §7 actions |
+| 2026-12-25 | cmxfncysv001duw7reww4c9ow "Kitchen finished. Where's the day-one photo?" (carousel, Before/After) | reach 0 / eng 0 / saves 0 / shares 0, baseline only (3 earlier results, no median) · IG reach 0 · FB plays/impressions 0 · Umami 7d (Dec 18–25) 0 social landings, 1 store tap | FAIL | pre-EXPLORE post; no action — §7 actions suspended until 2027-01-31 |
 
 ## 9. Open questions & watch items
 
