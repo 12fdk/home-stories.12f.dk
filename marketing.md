@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-25 (logged Dec 16 carousel 7d review; What-works block written; pruned Dec 28 #3; no post due tonight)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-26 (logged Dec 17 shed reel 7d review; no post due - first queued row Jan 4 #1, due Dec 28)
 
 ## 1. What this is & how it's updated
 
@@ -562,6 +562,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-23 | cmxzn4tul0002uwduxi7c7bxs "Set the kitchen contingency before work starts. Then watch it." (carousel, Running Total) | built + scheduled 2026-12-24T21:00Z (design fallback: 23rd 21:00Z refused by 5-in-7 rule, Dec 16 22:00Z still in window); 10 slides (photo 1 + 9 text ledger slides), scenario $20,000 kitchen / $2,000 contingency spent to $340, arithmetic verified; look: concrete-grey utility room, pale-lemon sunrise, cool grey-green + typographic ink-and-yellow ledger; explore experiment: number-led ledger carousel vs recent photo-led ones; funnel flat (0 landings, 1 tap) → product-focused | built | Gate 1 pass; Claude 20261223-0532 PASS r2 (r1 minor: FB opener softened); no --allow-similar |
 | 2026-12-24 | cmxo7yiwn000huw99377hvfd5 "The kitchen is done and someone asks what it cost. One number." (carousel, Running Total) | reach 0 / eng 0 / saves 0 / shares 0, baseline only 2 earlier results · IG reach 0 · FB plays/impressions 0 · Umami 7d 0 social landings, 1 store tap | FAIL | EXPLORE: tried night-lit finished-kitchen carousel (candlelight + tungsten); 0 reach, below median; no row change — explore mode suspends §7 actions |
 | 2026-12-25 | cmxfncysv001duw7reww4c9ow "Kitchen finished. Where's the day-one photo?" (carousel, Before/After) | reach 0 / eng 0 / saves 0 / shares 0, baseline only (3 earlier results, no median) · IG reach 0 · FB plays/impressions 0 · Umami 7d (Dec 18–25) 0 social landings, 1 store tap | FAIL | pre-EXPLORE post; no action — §7 actions suspended until 2027-01-31 |
+| 2026-12-26 | cmxr3yoqu0013uw99thm6slvi "Shed restored. The 'before' is the part nobody believes." (reel, Before/After) | reach 2 / eng 0 / saves 0 / shares 0, baseline only (4 earlier results, no median) · IG reach 2 (views 2, skip_rate 100, avg 8 s watched) · FB plays 0 · Umami 7d (Dec 17–24) 0 social landings, 1 store tap, 125 pv | HOLD | pre-EXPLORE post (published Dec 17); no action — §7 actions suspended until 2027-01-31 |
 
 ## 9. Open questions & watch items
 
