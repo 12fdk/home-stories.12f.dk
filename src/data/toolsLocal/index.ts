@@ -1,7 +1,7 @@
 /**
  * The calculators in every language (#194): forms for <ToolEmbed> and the
- * native calculator pages under /de/rechner/, /it/calcolatori/ and
- * /nl/rekenhulp/. The words live in one file per language (see types.ts);
+ * native calculator pages (/de/rechner/, /da/beregnere/, /fr/calculatrices/ …),
+ * all built by src/pages/[lang]/[hub]/[...slug].astro. The words live in one file per language (see types.ts);
  * this file lays them over the English forms in src/data/tools.ts, so field
  * names, units, steps and the maths stay the same in every language.
  */
@@ -10,24 +10,36 @@ import type { FormText, LocalToolPage, ToolLocale, ToolUi } from "./types";
 import { ui as enUi } from "./en";
 import { da } from "./da";
 import { de } from "./de";
+import { es } from "./es";
+import { fr } from "./fr";
 import { it } from "./it";
+import { nb } from "./nb";
 import { nl } from "./nl";
+import { pl } from "./pl";
+import { pt } from "./pt";
+import { sv } from "./sv";
 
 export type { LocalToolPage, ToolUi, PageUi, HubText, ToolLocale } from "./types";
 
 const SITE = "https://home-stories.12f.dk";
 
-export const TOOL_LANGS: ToolLang[] = ["en", "da", "de", "it", "nl"];
+const LOCALES: Record<Exclude<ToolLang, "en">, ToolLocale> = { da, de, es, fr, it, nb, nl, pl, pt, sv };
 
-const LOCALES: Record<Exclude<ToolLang, "en">, ToolLocale> = { da, de, it, nl };
+export const TOOL_LANGS: ToolLang[] = ["en", ...(Object.keys(LOCALES) as Exclude<ToolLang, "en">[])];
 
 /** Currency each language's pages show by default (an embed can override). */
 export const DEFAULT_CURRENCY: Record<ToolLang, string | undefined> = {
   en: undefined,
   da: "DKK",
   de: "EUR",
+  es: "EUR",
+  fr: "EUR",
   it: "EUR",
+  nb: "NOK",
   nl: "EUR",
+  pl: "PLN",
+  pt: "EUR",
+  sv: "SEK",
 };
 
 /** The English form of a calculator. */
@@ -84,16 +96,19 @@ export function toolForm(calc: Calc, lang: ToolLang): ToolForm {
   const base = englishForm(calc);
   if (lang === "en") return base;
   const locale = LOCALES[lang];
-  if (!locale) throw new Error(`No calculator words for "${lang}"`);
-  return overlay(base, locale.forms[calc], `toolsLocal/${lang} ${calc}`);
+  const words = locale?.forms[calc];
+  if (!words) throw new Error(`No "${calc}" calculator words for "${lang}"`);
+  return overlay(base, words, `toolsLocal/${lang} ${calc}`);
 }
 
 /** Every native calculator page, in hub order. */
-export const localToolPages: LocalToolPage[] = (["de", "it", "nl"] as const).flatMap((code) => LOCALES[code].pages ?? []);
+export const localToolPages: LocalToolPage[] = Object.values(LOCALES).flatMap((l) => (l.hub && l.page ? (l.pages ?? []) : []));
 
-/** The wave-2 cost guides (#195–#198) link to these: the build fails if one
+/** The cost guides (#195–#198, #206) link to these: the build fails if one
  *  goes missing or moves. */
 export const FIXED_TOOL_PATHS = [
+  "/da/beregnere/gulvberegner/",
+  "/da/beregnere/malingsberegner/",
   "/de/rechner/bodenbelag-rechner/",
   "/de/rechner/wandfarbe-rechner/",
   "/it/calcolatori/calcolo-pavimento/",
@@ -106,7 +121,7 @@ for (const path of FIXED_TOOL_PATHS) {
 }
 
 /** Languages with a calculator hub and pages. */
-export const localToolLocales: ToolLocale[] = (["de", "it", "nl"] as const).map((code) => LOCALES[code]);
+export const localToolLocales: ToolLocale[] = Object.values(LOCALES).filter((l) => l.hub && l.page);
 
 export function localToolLocale(lang: ToolLang): ToolLocale | undefined {
   return lang === "en" ? undefined : LOCALES[lang];

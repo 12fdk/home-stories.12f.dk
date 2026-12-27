@@ -1,0 +1,225 @@
+---
+/**
+ * /tools/home-renovation-tracker/ (#206): a working tracker for people who
+ * search for a way to keep track of home improvement projects, costs and tasks.
+ * The tool is src/components/tools/Tracker.astro; its words for links and the
+ * hub are in src/data/tracker.ts. This static route wins over [slug].astro.
+ */
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import Tracker from "../../components/tools/Tracker.astro";
+import { tracker } from "../../data/tracker";
+import { tools } from "../../data/tools";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+
+const url = new URL(tracker.path, Astro.site).href;
+const ctaUrl = appStoreUrl("tool-tracker");
+
+const appSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: tracker.h1,
+  description: tracker.metaDescription,
+  url,
+  image: new URL(tracker.image, Astro.site).href,
+  inLanguage: "en",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  browserRequirements: "Requires JavaScript. Data is saved in the visitor's own browser.",
+  isAccessibleForFree: true,
+  featureList: [
+    "Planned and paid amount per cost",
+    "Total per kind of cost: materials, labour, contractor, fees",
+    "What is left of the budget",
+    "Task list with rooms and due dates",
+    "CSV export and a backup file",
+  ],
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  isPartOf: { "@type": "WebSite", name: "Home Stories", url: new URL("/", Astro.site).href },
+  publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },
+};
+
+const record = [
+  { title: "The planned amount", body: "The quote or the shop price, typed in before you order. Without it you only learn what things cost, never whether they cost more than you thought." },
+  { title: "What you have paid", body: "Contractors are often paid in stages. Change the paid amount on the same line each time, so the page can show what you still owe." },
+  { title: "The kind of cost", body: "Materials, labour, contractor or fees. The split shows where the money goes, and it is the first thing you want to know when you plan the next room." },
+  { title: "The room", body: "In a project with more than one room, the room name is what lets you sort the exported list later." },
+  { title: "The next task, with a date", body: "Write tasks you can finish in one go: order the shower screen, call the electrician. “Finish the bathroom” is a project, not a task." },
+];
+
+const compare = [
+  { what: "Where it runs", page: "Any browser", sheet: "Excel, Numbers or Google Sheets", app: "iPhone and iPad" },
+  { what: "Adds up planned and paid costs", page: "Yes", sheet: "Yes, with formulas", app: "Yes" },
+  { what: "Tasks", page: "Yes, with due dates", sheet: "On a sheet you make", app: "Yes, with due dates; reminders are Pro" },
+  { what: "Photos and receipts", page: "No", sheet: "Awkward", app: "Yes" },
+  { what: "On site, without a connection", page: "No, use it at a desk", sheet: "Depends on the program", app: "Yes" },
+  { what: "Share it with a partner", page: "By sending the backup file", sheet: "Yes, in an online sheet", app: "Yes, with Pro" },
+  { what: "Price", page: "Free", sheet: "Free or your office licence", app: "Free; Pro is a one-time purchase" },
+];
+
+const faq = [
+  {
+    question: "How do I keep track of a home improvement project?",
+    answer:
+      "Keep one list of costs and one list of tasks, and update both the same day something happens. For each cost, note the planned amount, what you have paid, the kind of cost and the room. For each task, note the room and a date. This page does both; photos and receipts need a folder or an app beside it.",
+  },
+  {
+    question: "Is the renovation tracker free?",
+    answer: "Yes. There is no signup, no limit on projects over time and no paid version of the page. It holds one project at a time; download a backup before you start the next one.",
+  },
+  {
+    question: "Where is my data saved?",
+    answer:
+      "In your own browser, on this device. Nothing you type is sent to us. That also means we cannot restore it: if you clear your browsing data, or use a private window, it is gone. Download a backup file to be safe.",
+  },
+  {
+    question: "Can I open the tracker in Excel or Google Sheets?",
+    answer: "Yes. Download the costs or the tasks as a CSV file and open it in Excel, Numbers or Google Sheets. The tracker opens its own backup file again, but it does not read CSV files.",
+  },
+  {
+    question: "Can I use it on my phone?",
+    answer:
+      "Yes, the page works in a phone browser, but the phone and the computer each keep their own copy. On an iPhone or iPad the Home Stories app is the better fit: it works offline and keeps photos and receipts with the costs.",
+  },
+  {
+    question: "Which currency does it use?",
+    answer: "Whichever you think in. The page shows plain numbers and converts nothing, so keep to one currency in a project.",
+  },
+];
+
+const reading = [
+  { href: "/blog/how-to-track-home-improvement-expenses/", label: "How to track home improvement expenses" },
+  { href: "/blog/how-to-organize-renovation-receipts/", label: "How to organize renovation receipts" },
+  { href: "/blog/managing-contractor-change-orders/", label: "Managing contractor change orders" },
+  { href: "/blog/notion-for-home-renovation/", label: "Notion for a home renovation: what works and what doesn't" },
+  { href: "/blog/what-to-track-during-a-renovation/", label: "What to track during a renovation" },
+  { href: "/guides/renovation-apps/", label: "Guide: renovation apps compared" },
+];
+---
+
+<BlogLayout
+  title={tracker.metaTitle}
+  description={tracker.metaDescription}
+  canonicalPath={tracker.path}
+  extraSchema={[appSchema]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Calculators", path: "/tools/" },
+    { name: tracker.label, path: tracker.path },
+  ]}
+  hideAppBanner={true}
+>
+  <main class="hs-wrap pb-24 pt-10 md:pb-36 md:pt-16">
+    <nav aria-label="Breadcrumb" class="hs-soft mb-10 md:mb-16">
+      <a href="/" class="hover:underline">Home</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <a href="/tools/" class="hover:underline">Calculators</a>
+      <span class="mx-1.5" aria-hidden="true">/</span>
+      <span>{tracker.label}</span>
+    </nav>
+
+    <header class="hs-grid gap-y-8">
+      <h1 class="hs-title col-span-12 m-0 max-w-[30ch]">{tracker.h1}</h1>
+      <div class="col-span-12 space-y-4 md:col-span-8" data-speakable>
+        <p class="hs-lead m-0 max-w-[56ch]">
+          Write down what each thing should cost and what you have paid. The page adds it up, shows what is left of the
+          budget, and keeps the list of tasks next to it.
+        </p>
+        <p class="m-0 max-w-[60ch]">
+          It is free, needs no account and saves in your own browser. It keeps one project at a time.
+        </p>
+      </div>
+    </header>
+
+    <section id="tracker" class="mt-10 scroll-mt-24 md:mt-14" aria-label={tracker.label}>
+      <Tracker />
+    </section>
+
+    <section class="mt-20 md:mt-28" aria-labelledby="record">
+      <h2 id="record" class="hs-lead m-0 font-semibold">What to write down in a home improvement project</h2>
+      <ul class="hs-grid m-0 mt-6 list-none gap-y-8 p-0">
+        {
+          record.map((r) => (
+            <li class="col-span-12 m-0 md:col-span-6">
+              <h3 class="m-0 text-lg font-semibold">{r.title}</h3>
+              <p class="m-0 mt-1.5 max-w-[52ch]">{r.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-20 md:mt-28" aria-labelledby="compare">
+      <h2 id="compare" class="hs-lead m-0 font-semibold">This page, a spreadsheet or an app</h2>
+      <p class="m-0 mt-4 max-w-[68ch]">
+        A page like this suits one project and one person at a desk. A spreadsheet is better when you want your own
+        columns; there is a <a href="/downloads/" class="hs-link">free budget template</a>. An app is better on site,
+        where the receipt and the photo are.
+      </p>
+      <div class="mt-6 overflow-x-auto" tabindex="0" role="region" aria-labelledby="compare">
+        <table class="hs-table w-full min-w-[44rem] border-collapse">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Topic</span></th>
+              <th scope="col">This page</th>
+              <th scope="col">Spreadsheet</th>
+              <th scope="col">Home Stories app</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              compare.map((r) => (
+                <tr>
+                  <th scope="row">{r.what}</th>
+                  <td>{r.page}</td>
+                  <td>{r.sheet}</td>
+                  <td>{r.app}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="max-w-[72ch]">
+      <FaqSection items={faq} />
+    </div>
+
+    <div class="hs-grid mt-16 gap-y-12 md:mt-24">
+      <aside class="col-span-12 md:col-span-5">
+        <h2 class="hs-lead m-0 font-semibold">Further reading</h2>
+        <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
+          {reading.map((r) => <li class="m-0"><a href={r.href} class="hs-link">{r.label}</a></li>)}
+        </ul>
+        <h2 class="hs-lead m-0 mt-10 font-semibold">Free calculators</h2>
+        <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
+          {tools.map((t) => <li class="m-0"><a href={`/tools/${t.slug}/`} class="hs-link">{t.label}</a></li>)}
+        </ul>
+        <p class="hs-soft m-0 mt-10 max-w-[44ch]">
+          Why we ask you to keep a backup: <a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/" class="hs-link" rel="noopener" target="_blank">WebKit on how Safari deletes site data</a>.
+        </p>
+      </aside>
+
+      <aside class="hs-signal col-span-12 self-start p-7 sm:p-10 md:col-span-7">
+        <h2 class="hs-lead m-0 font-semibold">Take the project to the site</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories does the same job on iPhone and iPad and adds what a web page can't: photos, receipts and quotes
+          kept with the cost, and it works offline.
+        </p>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Free, with no account. Pro is an optional one-time purchase. The app does not import files from this page.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="tool-footer"
+          data-umami-event-slug={tracker.slug}
+        >
+          Get Home Stories — free on the App Store
+        </a>
+      </aside>
+    </div>
+  </main>
+</BlogLayout>

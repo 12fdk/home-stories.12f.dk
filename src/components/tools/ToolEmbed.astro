@@ -12,16 +12,18 @@
  *              "paint"  | "paint-calculator"
  *              "tile"   | "tile-calculator"
  *              "flooring" | "flooring-calculator"
- *   lang       "en" | "da" | "de" | "it" | "nl". Labels, hints and the
- *              number format (decimal comma for da/de/it/nl). Default "en".
+ *              "renovation" | "renovation-cost-calculator" (English only)
+ *              "wallpaper"  | "wallpaper-calculator" (English only)
+ *   lang       Any ToolLang (src/data/tools.ts). Labels, hints and the
+ *              number format. Default "en".
  *   units      "metric" | "imperial": the system the form starts in, and the
  *              system `values` are given in. Default "metric". For "en" with
  *              no `units`, the visitor's saved choice or browser decides.
  *   unitSwitch Show the metric/imperial switch. Default: true for "en",
  *              false for the others (they are metric only).
  *   currency   ISO 4217 code: "EUR", "USD", "DKK", "GBP" … Money fields and
- *              results show it. Default: EUR for de/it/nl, DKK for da, none
- *              for en (plain numbers). Required for tool "cost".
+ *              results show it. Default: DEFAULT_CURRENCY of the language,
+ *              none for en (plain numbers). Required for tool "cost".
  *   values     Starting values by field name, in `units`. Fields:
  *                cost:     area, priceLow, priceHigh, contingencyPct
  *                          (priceLow and priceHigh are REQUIRED: pass the
@@ -55,7 +57,9 @@ type ToolKey =
   | "budget-contingency-calculator"
   | "paint-calculator"
   | "tile-calculator"
-  | "flooring-calculator";
+  | "flooring-calculator"
+  | "renovation-cost-calculator"
+  | "wallpaper-calculator";
 
 interface Props {
   tool: ToolKey;
@@ -74,6 +78,8 @@ const SLUG_TO_CALC: Record<string, Calc> = {
   "paint-calculator": "paint",
   "tile-calculator": "tile",
   "flooring-calculator": "flooring",
+  "renovation-cost-calculator": "renovation",
+  "wallpaper-calculator": "wallpaper",
 };
 
 const { tool, lang = "en", units, unitSwitch, values, heading, headingLevel = 2, id } = Astro.props;

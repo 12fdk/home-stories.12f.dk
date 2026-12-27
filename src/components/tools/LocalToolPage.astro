@@ -3,7 +3,7 @@
  * A native calculator page (#194): /de/rechner/…, /it/calcolatori/…,
  * /nl/rekenhulp/…. Same layout as /tools/[slug].astro; the words come from
  * src/data/toolsLocal/<lang>.ts and are written for the local search, not
- * translated. Metric only, € and a decimal comma; hreflang ties the page to
+ * translated. Metric only, with a decimal comma; hreflang ties the page to
  * its English twin and the other local versions.
  */
 import BlogLayout from "../../layouts/BlogLayout.astro";
@@ -46,7 +46,7 @@ const appSchema = {
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",
   isAccessibleForFree: true,
-  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  offers: { "@type": "Offer", price: "0", priceCurrency: DEFAULT_CURRENCY[page.lang] },
   datePublished: page.published,
   isPartOf: { "@type": "WebSite", name: "Home Stories", url: new URL("/", Astro.site).href },
   publisher: { "@type": "Organization", name: "12f", url: "https://www.12f.dk" },

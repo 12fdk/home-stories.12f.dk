@@ -8,6 +8,7 @@ import { tools, type Tool } from "../../data/tools";
 import { useCases } from "../../data/useCases";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { toolAlternates } from "../../data/toolsLocal";
+import { tracker } from "../../data/tracker";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => isPublished(data));
@@ -208,8 +209,11 @@ const appSchema = {
             ))
           }
         </ul>
-        <h2 class="hs-lead m-0 mt-10 font-semibold">Other calculators</h2>
+        <h2 class="hs-lead m-0 mt-10 font-semibold">Other free tools</h2>
         <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
+          <li class="m-0">
+            <a href={tracker.path} class="hs-link">{tracker.label}</a>
+          </li>
           {
             siblings.map((t) => (
               <li class="m-0">

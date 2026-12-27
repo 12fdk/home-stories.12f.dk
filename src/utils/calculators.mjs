@@ -152,7 +152,39 @@ export function cost({ area, priceLow, priceHigh, contingencyPct }) {
   };
 }
 
-export const CALCULATORS = { budget, paint, tile, flooring, cost };
+/**
+ * Whole-home renovation estimate (#206): kitchen, bathrooms and the other rooms
+ * each have their own floor area and price per area, because one average price
+ * hides that kitchens and bathrooms cost far more per m² than a bedroom.
+ */
+export function renovation({ kitchenArea, kitchenPrice, bathArea, bathPrice, otherArea, otherPrice, contingencyPct }) {
+  if (!ok(kitchenArea, kitchenPrice, bathArea, bathPrice, otherArea, otherPrice, contingencyPct)) return null;
+  const kitchen = kitchenArea * kitchenPrice;
+  const bath = bathArea * bathPrice;
+  const other = otherArea * otherPrice;
+  const subtotal = kitchen + bath + other;
+  const contingency = subtotal * (contingencyPct / 100);
+  return { kitchen, bath, other, subtotal, contingency, total: subtotal + contingency };
+}
+
+/**
+ * Wallpaper by the drop method (#206). Areas mislead here: a roll is cut into
+ * whole drops, and the piece left at the end is usually too short to use.
+ * wallWidth and height in m, roll width in cm, roll length in m, repeat and
+ * trim in cm. With a repeat, each drop is cut to a whole number of repeats.
+ */
+export function wallpaper({ wallWidth, height, rollWidth, rollLength, repeat, trim }) {
+  if (!ok(wallWidth, height, rollWidth, rollLength, repeat, trim)) return null;
+  if (rollWidth === 0 || rollLength === 0 || height === 0) return null;
+  const needed = height + trim / 100;
+  const cut = repeat > 0 ? ceilCount(needed / (repeat / 100)) * (repeat / 100) : needed;
+  const dropsPerRoll = Math.floor(rollLength / cut + EPS);
+  if (dropsPerRoll === 0) return null;
+  const drops = ceilCount(wallWidth / (rollWidth / 100));
+  return { drops, cut, dropsPerRoll, rolls: ceilCount(drops / dropsPerRoll) };
+}
+
+export const CALCULATORS = { budget, paint, tile, flooring, cost, renovation, wallpaper };
 
 /**
  * Format a result for the page's language (#192). `useGrouping: "always"`

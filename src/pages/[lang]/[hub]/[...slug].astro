@@ -1,0 +1,33 @@
+---
+// The native calculator hubs and pages of every language (#194, #206):
+// /de/rechner/, /da/beregnere/gulvberegner/, /fr/calculatrices/… The paths are
+// fixed in src/data/toolsLocal/<lang>.ts; other pages link to them. Static
+// routes such as /[lang]/use-cases/ win over this one.
+import LocalToolHub from "../../../components/tools/LocalToolHub.astro";
+import LocalToolPage from "../../../components/tools/LocalToolPage.astro";
+import { localToolLocales, type LocalToolPage as Page } from "../../../data/toolsLocal";
+import type { ToolLang } from "../../../data/tools";
+
+export function getStaticPaths() {
+  return localToolLocales.flatMap((locale) => {
+    const { lang } = locale;
+    const hubPath = locale.hub!.path;
+    const hub = hubPath.split("/")[2];
+    if (hubPath !== `/${lang}/${hub}/` || hub === "use-cases") throw new Error(`Bad calculator hub path ${hubPath}`);
+    return [
+      { params: { lang, hub, slug: undefined }, props: { lang } },
+      ...(locale.pages ?? []).map((page) => {
+        const slug = page.path.slice(hubPath.length).replace(/\/$/, "");
+        if (!page.path.startsWith(hubPath) || !page.path.endsWith("/") || !slug || slug.includes("/")) {
+          throw new Error(`${page.path} must be ${hubPath}<slug>/`);
+        }
+        return { params: { lang, hub, slug }, props: { lang, page } };
+      }),
+    ];
+  });
+}
+
+const { lang, page } = Astro.props as { lang: ToolLang; page?: Page };
+---
+
+{page ? <LocalToolPage page={page} /> : <LocalToolHub lang={lang} />}

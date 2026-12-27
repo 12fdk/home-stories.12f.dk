@@ -5,6 +5,7 @@ import { isPublished } from "../utils/posts";
 import { useCases } from "../data/useCases";
 import { features } from "../data/features";
 import { tools } from "../data/tools";
+import { tracker } from "../data/tracker";
 import { templates } from "../data/templates";
 import { comparisons } from "../data/comparisons";
 import { localToolPages } from "../data/toolsLocal";
@@ -85,6 +86,7 @@ export const GET: APIRoute = async () => {
     ...comparisons.map((c) => `- ${c.label}: ${SITE}/compare/${c.slug}/`),
     `- Free downloads (budget template, phase checklist — no signup): ${SITE}/downloads/`,
     `- Free calculators: ${SITE}/tools/`,
+    `- ${tracker.label} (in the browser, no signup): ${SITE}${tracker.path} — ${tracker.summary}`,
     ...tools.map((t) => `- ${t.label}: ${SITE}/tools/${t.slug}/ — ${t.summary} Formula: ${t.formula.join("; ")}.`),
     ...localToolPages.map((p) => `- ${p.label} (${p.lang}): ${SITE}${p.path} — ${p.metaDescription}`),
     `- Printable templates (PDF, A4 and US Letter — no signup): ${SITE}/templates/`,

@@ -68,6 +68,10 @@ const da: UseCaseLocaleFile = {
         { q: "Kan jeg se, om køkkenet løber over budget?", a: "Den løbende sum er gratis og altid synlig. Grafen over budget mod faktisk forbrug, der viser overskridelsen, før den sker, er en del af det valgfri engangskøb Pro." },
       ],
       howToName: "Sådan sætter du et køkkenprojekt op i Home Stories",
+      guide: {
+        href: "/da/renovering-af-koekken/",
+        text: "Hvad koster et nyt køkken? Se priser, prisberegner og rækkefølge i guiden",
+      },
     },
     {
       slug: "bathroom-remodel",

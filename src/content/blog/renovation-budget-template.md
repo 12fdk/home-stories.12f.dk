@@ -137,6 +137,7 @@ All nine categories, pre-populated with the line items above, with the contingen
 
 - **[Renovation budget template (XLSX)](/downloads/renovation-budget-template.xlsx)** — contingency cell drives the totals, plus a per-category summary sheet.
 - **[Same thing as a CSV](/downloads/renovation-budget-template.csv)** — plain, opens in anything, no formulas.
+- **[Renovation tracker in the browser](/tools/home-renovation-tracker/)** — planned and paid costs, what is left, and tasks. Saved in your own browser, with a CSV export.
 
 ## How to use the template (5-minute setup)
 

@@ -1,0 +1,956 @@
+---
+/**
+ * The in-browser renovation tracker (#206), used by
+ * /tools/home-renovation-tracker/. Costs and tasks are saved in this browser's
+ * localStorage and leave it only in a file the visitor downloads. The sums, the
+ * CSV and the backup checks live in src/utils/tracker.mjs (tested).
+ *
+ * Everything the visitor types is put on the page with textContent.
+ */
+import { CATEGORIES } from "../../utils/tracker.mjs";
+---
+
+<div class="hs-track" data-tracker data-hide-sticky>
+  <noscript><p class="hs-track__note">The tracker needs JavaScript. Without it, use the free budget sheet under Downloads.</p></noscript>
+
+  <div class="hs-track__top">
+    <form class="hs-track__project" data-form="project" aria-label="Project" novalidate>
+      <div class="hs-track__field">
+        <label for="trk-name">Project name</label>
+        <input type="text" id="trk-name" name="name" maxlength="80" autocomplete="off" />
+      </div>
+      <div class="hs-track__field">
+        <label for="trk-budget">Budget</label>
+        <input type="number" id="trk-budget" name="budget" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="trk-budget-hint" />
+        <p class="hs-track__hint" id="trk-budget-hint">In your own currency, with the buffer included.</p>
+      </div>
+    </form>
+
+    <section class="hs-track__sum" aria-labelledby="trk-sum">
+      <h2 id="trk-sum" class="hs-track__legend">Where you stand</h2>
+      <dl>
+        <div><dt>Expected cost</dt><dd data-sum="expected">0</dd></div>
+        <div><dt>Paid so far</dt><dd data-sum="paid">0</dd></div>
+        <div><dt>Still to pay</dt><dd data-sum="toPay">0</dd></div>
+        <div class="hs-track__main"><dt data-left-label>Left of the budget</dt><dd data-sum="left">0</dd></div>
+      </dl>
+      <label for="trk-progress" class="hs-track__progress">
+        <span data-progress-text>No tasks yet</span>
+        <progress id="trk-progress" max="1" value="0"></progress>
+      </label>
+    </section>
+  </div>
+
+  <section class="hs-track__part" aria-labelledby="trk-costs">
+    <h2 id="trk-costs" class="hs-lead">Costs</h2>
+    <form class="hs-track__form" data-form="cost" aria-labelledby="trk-costs" novalidate>
+      <div class="hs-track__field hs-track__field--wide">
+        <label for="trk-what">Item or payment (required)</label>
+        <input type="text" id="trk-what" name="what" maxlength="200" required autocomplete="off" aria-describedby="trk-what-error" />
+        <p class="hs-track__error" id="trk-what-error" data-error></p>
+      </div>
+      <div class="hs-track__field">
+        <label for="trk-room">Room</label>
+        <input type="text" id="trk-room" name="room" maxlength="200" autocomplete="off" list="trk-rooms" />
+      </div>
+      <div class="hs-track__field">
+        <label for="trk-planned">Planned amount</label>
+        <input type="number" id="trk-planned" name="planned" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="trk-planned-error" />
+        <p class="hs-track__error" id="trk-planned-error" data-error></p>
+      </div>
+      <div class="hs-track__field">
+        <label for="trk-paid">Paid so far</label>
+        <input type="number" id="trk-paid" name="paid" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="trk-paid-error" />
+        <p class="hs-track__error" id="trk-paid-error" data-error></p>
+      </div>
+      <fieldset class="hs-track__kinds">
+        <legend>Kind of cost</legend>
+        {
+          CATEGORIES.map((c, i) => (
+            <label>
+              <input type="radio" name="category" value={c.value} checked={i === 0} />
+              <span>{c.label}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <div class="hs-track__actions">
+        <button type="submit" class="hs-btn" data-submit>Add cost</button>
+        <button type="button" class="hs-track__link" data-cancel hidden>Cancel editing</button>
+      </div>
+    </form>
+    <p class="hs-track__note" data-empty="cost">No costs yet. Add the first quote or purchase above.</p>
+    <div class="hs-track__wrap" data-table="cost" hidden>
+      <table>
+        <caption class="sr-only">Costs in this project</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Room</th>
+            <th scope="col" class="num">Planned</th><th scope="col" class="num">Paid</th>
+            <th scope="col"><span class="sr-only">Change</span></th>
+          </tr>
+        </thead>
+        <tbody data-rows="cost"></tbody>
+      </table>
+    </div>
+    <dl class="hs-track__cats" data-cats hidden></dl>
+  </section>
+
+  <section class="hs-track__part" aria-labelledby="trk-tasks">
+    <h2 id="trk-tasks" class="hs-lead">Tasks</h2>
+    <form class="hs-track__form" data-form="task" aria-labelledby="trk-tasks" novalidate>
+      <div class="hs-track__field hs-track__field--wide">
+        <label for="trk-task">Task (required)</label>
+        <input type="text" id="trk-task" name="what" maxlength="200" required autocomplete="off" aria-describedby="trk-task-error" />
+        <p class="hs-track__error" id="trk-task-error" data-error></p>
+      </div>
+      <div class="hs-track__field">
+        <label for="trk-task-room">Room</label>
+        <input type="text" id="trk-task-room" name="room" maxlength="200" autocomplete="off" list="trk-rooms" />
+      </div>
+      <div class="hs-track__field">
+        <label for="trk-due">Due date</label>
+        <input type="date" id="trk-due" name="due" aria-describedby="trk-due-error" />
+        <p class="hs-track__error" id="trk-due-error" data-error></p>
+      </div>
+      <div class="hs-track__actions">
+        <button type="submit" class="hs-btn" data-submit>Add task</button>
+        <button type="button" class="hs-track__link" data-cancel hidden>Cancel editing</button>
+      </div>
+    </form>
+    <p class="hs-track__note" data-empty="task">No tasks yet. Start with the next phone call you have to make.</p>
+    <ul class="hs-track__tasks" data-rows="task"></ul>
+  </section>
+
+  <datalist id="trk-rooms"></datalist>
+
+  <div class="hs-track__status">
+    <p role="status" data-status></p>
+    <button type="button" class="hs-track__link" data-undo hidden>Undo delete</button>
+  </div>
+
+  <section class="hs-track__part hs-track__files" aria-labelledby="trk-files">
+    <h2 id="trk-files" class="hs-lead">Keep a copy</h2>
+    <p>
+      The tracker is saved in this browser only. Clearing your browsing data deletes it, and Safari can delete it after
+      seven days of Safari use without a visit to this site. Download a backup when you have done some work; you can open it here again,
+      also on another computer.
+    </p>
+    <div class="hs-track__buttons">
+      <button type="button" data-do="backup" data-umami-event="tracker-backup">Download backup</button>
+      <button type="button" data-do="open">Open backup</button>
+      <button type="button" data-do="costs" data-umami-event="tracker-csv">Download costs (CSV)</button>
+      <button type="button" data-do="tasks" data-umami-event="tracker-csv">Download tasks (CSV)</button>
+      <button type="button" data-do="print">Print tracker</button>
+      <button type="button" data-do="example" data-umami-event="tracker-example">Load example</button>
+      <button type="button" data-do="clear">Clear tracker</button>
+    </div>
+    <input type="file" accept="application/json,.json" data-file hidden aria-label="Backup file" />
+  </section>
+
+  <dialog class="hs-track__dialog" aria-labelledby="trk-confirm">
+    <h1 id="trk-confirm">Replace what you have here?</h1>
+    <p>The costs and tasks on this page will be deleted. Download a backup first if you want to keep them.</p>
+    <form method="dialog">
+      <button value="cancel" class="hs-track__keep" autofocus>Keep them</button>
+      <button value="ok" class="hs-btn" data-confirm>Delete them</button>
+    </form>
+  </dialog>
+</div>
+
+<script>
+  import {
+    STORAGE_KEY,
+    MAX_ROWS,
+    summary,
+    sortTasks,
+    isLate,
+    localDay,
+    categoryLabel,
+    costsCsv,
+    tasksCsv,
+    toBackup,
+    parseBackup,
+    cleanCost,
+    cleanTask,
+    emptyState,
+    isEmpty,
+    exampleState,
+  } from "../../utils/tracker.mjs";
+
+  type Cost = ReturnType<typeof cleanCost>;
+  type Task = ReturnType<typeof cleanTask>;
+  type State = { name: string; budget: number; costs: Cost[]; tasks: Task[] };
+  type Kind = "cost" | "task";
+
+  const root = document.querySelector<HTMLElement>("[data-tracker]")!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const forms = {
+    project: $<HTMLFormElement>('[data-form="project"]'),
+    cost: $<HTMLFormElement>('[data-form="cost"]'),
+    task: $<HTMLFormElement>('[data-form="task"]'),
+  };
+  const status = $("[data-status]");
+  const undo = $<HTMLButtonElement>("[data-undo]");
+  const dialog = $<HTMLDialogElement>("dialog");
+  const file = $<HTMLInputElement>("[data-file]");
+
+  let state: State = emptyState() as State;
+  /** The row being edited: the object itself, so sorting cannot mix rows up. */
+  let editing: { cost: Cost | null; task: Task | null } = { cost: null, task: null };
+  let lastDeleted: { kind: Kind; row: Cost | Task; at: number } | null = null;
+  let storageWorks = true;
+
+  const nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  const money = (n: number) => nf.format(n).replace("-", "\u2212");
+  const dayFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const showDay = (iso: string) => dayFormat.format(new Date(`${iso}T00:00:00Z`));
+
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", className = "") {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function say(message: string, canUndo = false) {
+    status.textContent = message;
+    undo.hidden = !canUndo;
+    if (!canUndo) lastDeleted = null;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, toBackup(state));
+      storageWorks = true;
+      return true;
+    } catch {
+      const first = storageWorks;
+      storageWorks = false;
+      if (first) say("This browser does not save the tracker. Download a backup before you close the page.");
+      return false;
+    }
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? (parseBackup(raw) as State | null) : null;
+    } catch {
+      storageWorks = false;
+      return null;
+    }
+  }
+
+  const listOf = (kind: Kind) => (kind === "cost" ? state.costs : state.tasks) as (Cost | Task)[];
+
+  function rowButtons(kind: Kind, row: Cost | Task) {
+    const box = el("span", "", "hs-track__rowbtns");
+    for (const action of ["Edit", "Delete"] as const) {
+      const b = el("button", action, "hs-track__link");
+      b.type = "button";
+      b.append(el("span", ` ${row.what}`, "sr-only"));
+      b.addEventListener("click", () => (action === "Edit" ? startEdit(kind, row) : remove(kind, row)));
+      box.append(b);
+    }
+    return box;
+  }
+
+  function render() {
+    const s = summary(state);
+    for (const key of ["expected", "paid", "toPay"] as const) $(`[data-sum="${key}"]`).textContent = money(s[key]);
+    const over = state.budget > 0 && s.left < 0;
+    $("[data-left-label]").textContent = over ? "Over the budget by" : "Left of the budget";
+    $('[data-sum="left"]').textContent = state.budget > 0 ? money(Math.abs(s.left)) : "Set a budget";
+    const bar = $<HTMLProgressElement>("progress");
+    bar.max = Math.max(1, s.tasksTotal);
+    bar.value = s.tasksDone;
+    $("[data-progress-text]").textContent = s.tasksTotal ? `${s.tasksDone} of ${s.tasksTotal} tasks done` : "No tasks yet";
+
+    const costRows = state.costs.map((c) => {
+      const tr = el("tr");
+      const head = el("th", c.what);
+      head.scope = "row";
+      tr.append(head);
+      const cells: [string, string, string?][] = [
+        ["Kind", categoryLabel(c.category)],
+        ["Room", c.room || "–"],
+        ["Planned", money(c.planned), "num"],
+        ["Paid", money(c.paid), "num"],
+      ];
+      for (const [label, value, cls] of cells) {
+        const td = el("td", value, cls);
+        td.dataset.label = label;
+        tr.append(td);
+      }
+      const last = el("td");
+      last.append(rowButtons("cost", c));
+      tr.append(last);
+      return tr;
+    });
+    $('[data-rows="cost"]').replaceChildren(...costRows);
+    $('[data-table="cost"]').hidden = !costRows.length;
+    $('[data-empty="cost"]').hidden = costRows.length > 0;
+    const cats = $("[data-cats]");
+    cats.hidden = !costRows.length;
+    cats.replaceChildren(
+      ...s.categories.map((c: { label: string; expected: number; paid: number }) => {
+        const div = el("div");
+        div.append(el("dt", c.label), el("dd", `${money(c.expected)} (${money(c.paid)} paid)`));
+        return div;
+      }),
+    );
+
+    const today = localDay(new Date());
+    const taskRows = (sortTasks(state.tasks) as Task[]).map((t) => {
+      const li = el("li", "", t.done ? "is-done" : "");
+      const label = el("label");
+      const box = el("input");
+      box.type = "checkbox";
+      box.checked = t.done;
+      box.addEventListener("change", () => {
+        t.done = box.checked;
+        commit(t.done ? `"${t.what}" is done.` : `"${t.what}" is open again.`);
+        // The list is re-sorted and rebuilt: keep the keyboard on this task.
+        const at = (sortTasks(state.tasks) as Task[]).indexOf(t);
+        root.querySelectorAll<HTMLInputElement>('[data-rows="task"] input')[at]?.focus();
+      });
+      const words = el("span");
+      words.append(el("span", t.what, "hs-track__what"));
+      const late = isLate(t, today);
+      const meta = [t.room, t.due && (late ? `Late: was due ${showDay(t.due)}` : `Due ${showDay(t.due)}`)].filter(Boolean).join(" · ");
+      if (meta) words.append(el("span", meta, late ? "hs-track__meta is-late" : "hs-track__meta"));
+      label.append(box, words);
+      li.append(label, rowButtons("task", t));
+      return li;
+    });
+    $('[data-rows="task"]').replaceChildren(...taskRows);
+    $('[data-empty="task"]').hidden = taskRows.length > 0;
+
+    const rooms = [...new Set([...state.costs, ...state.tasks].map((r) => r.room).filter(Boolean))].sort();
+    root.querySelector("datalist")!.replaceChildren(
+      ...rooms.map((r) => {
+        const o = el("option");
+        o.value = r;
+        return o;
+      }),
+    );
+  }
+
+  function fillProject() {
+    (forms.project.elements.namedItem("name") as HTMLInputElement).value = state.name;
+    (forms.project.elements.namedItem("budget") as HTMLInputElement).value = state.budget ? String(state.budget) : "";
+  }
+
+  function commit(message: string, canUndo = false) {
+    render();
+    say(message, canUndo);
+    save();
+  }
+
+  function startEdit(kind: Kind, row: Cost | Task) {
+    const form = forms[kind];
+    clearErrors(form);
+    editing = { ...editing, [kind]: row };
+    for (const [key, value] of Object.entries(row)) {
+      if (key === "done") continue;
+      const field = form.elements.namedItem(key) as HTMLInputElement | RadioNodeList | null;
+      if (field) field.value = value === 0 ? "" : String(value);
+    }
+    form.querySelector("[data-submit]")!.textContent = "Save changes";
+    form.querySelector<HTMLElement>("[data-cancel]")!.hidden = false;
+    (form.elements.namedItem("what") as HTMLInputElement).focus();
+  }
+
+  function stopEdit(kind: Kind) {
+    const form = forms[kind];
+    editing = { ...editing, [kind]: null };
+    form.reset();
+    clearErrors(form);
+    form.querySelector("[data-submit]")!.textContent = kind === "cost" ? "Add cost" : "Add task";
+    form.querySelector<HTMLElement>("[data-cancel]")!.hidden = true;
+  }
+
+  function remove(kind: Kind, row: Cost | Task) {
+    const list = listOf(kind);
+    const at = list.indexOf(row);
+    if (at < 0) return;
+    list.splice(at, 1);
+    if (editing[kind] === row) stopEdit(kind);
+    lastDeleted = { kind, row, at };
+    commit(`Deleted "${row.what}".`, true);
+    undo.focus();
+  }
+
+  undo.addEventListener("click", () => {
+    if (!lastDeleted) return;
+    const { kind, row, at } = lastDeleted;
+    listOf(kind).splice(at, 0, row);
+    commit(`"${row.what}" is back.`);
+    (forms[kind].elements.namedItem("what") as HTMLInputElement).focus();
+  });
+
+  // --- Validation: on submit, cleared while the visitor corrects the field ---
+  function errorText(input: HTMLInputElement) {
+    if (input.validity.valueMissing) return input.id === "trk-task" ? "Write what has to be done." : "Write what the cost is for.";
+    if (input.validity.badInput) return input.type === "date" ? "Pick a full date, or leave it empty." : "Type the amount in digits, like 1250.50.";
+    if (input.validity.rangeUnderflow) return "The amount cannot be below zero.";
+    return "";
+  }
+  function setError(input: HTMLInputElement, message: string) {
+    const box = input.closest(".hs-track__field")?.querySelector("[data-error]");
+    if (!box) return;
+    box.textContent = message;
+    if (message) input.setAttribute("aria-invalid", "true");
+    else input.removeAttribute("aria-invalid");
+  }
+  const inputsOf = (form: HTMLFormElement) => [...form.querySelectorAll<HTMLInputElement>(".hs-track__field input")];
+  function clearErrors(form: HTMLFormElement) {
+    inputsOf(form).forEach((i) => setError(i, ""));
+  }
+  function valid(form: HTMLFormElement) {
+    let first: HTMLInputElement | null = null;
+    for (const input of inputsOf(form)) {
+      const blank = input.required && !input.value.trim() && !input.validity.badInput;
+      const message = blank ? (input.id === "trk-task" ? "Write what has to be done." : "Write what the cost is for.") : errorText(input);
+      setError(input, message);
+      if (message && !first) first = input;
+    }
+    first?.focus();
+    return !first;
+  }
+
+  for (const kind of ["cost", "task"] as const) {
+    const form = forms[kind];
+    form.addEventListener("input", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.getAttribute("aria-invalid") && !errorText(t)) setError(t, "");
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!valid(form)) return;
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const row = editing[kind];
+      if (!row && listOf(kind).length >= MAX_ROWS) {
+        say(`The tracker holds ${nf.format(MAX_ROWS)} rows. Delete some before you add more.`);
+        return;
+      }
+      const next =
+        kind === "cost"
+          ? cleanCost({ ...data, planned: Number(data.planned || 0), paid: Number(data.paid || 0) })
+          : cleanTask({ ...data, done: row ? (row as Task).done : false });
+      if (row) Object.assign(row, next);
+      else listOf(kind).push(next);
+      // The next item is often for the same room.
+      const room = data.room;
+      stopEdit(kind);
+      if (!row) (form.elements.namedItem("room") as HTMLInputElement).value = room;
+      commit(row ? `Saved "${next.what}".` : `Added "${next.what}".`);
+      (form.elements.namedItem("what") as HTMLInputElement).focus();
+    });
+    form.querySelector("[data-cancel]")!.addEventListener("click", () => {
+      stopEdit(kind);
+      (form.elements.namedItem("what") as HTMLInputElement).focus();
+    });
+  }
+
+  forms.project.addEventListener("submit", (e) => e.preventDefault());
+  forms.project.addEventListener("input", () => {
+    const budget = forms.project.elements.namedItem("budget") as HTMLInputElement;
+    const n = Number(budget.value);
+    state.name = (forms.project.elements.namedItem("name") as HTMLInputElement).value.trim();
+    state.budget = Number.isFinite(n) && n > 0 ? n : 0;
+    render();
+    save();
+  });
+
+  // --- Files -----------------------------------------------------------------
+  function download(name: string, type: string, content: string) {
+    const url = URL.createObjectURL(new Blob([content], { type }));
+    const a = el("a");
+    a.href = url;
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  }
+  const today = () => localDay(new Date());
+
+  /** Ask before anything that throws rows away. */
+  function confirmReplace(title: string, action: string) {
+    if (isEmpty(state)) return Promise.resolve(true);
+    dialog.querySelector("h1")!.textContent = title;
+    dialog.querySelector("[data-confirm]")!.textContent = action;
+    dialog.returnValue = "";
+    dialog.showModal();
+    return new Promise<boolean>((resolve) =>
+      dialog.addEventListener("close", () => resolve(dialog.returnValue === "ok"), { once: true }),
+    );
+  }
+
+  function replace(next: State, message: string) {
+    stopEdit("cost");
+    stopEdit("task");
+    state = next;
+    fillProject();
+    commit(message);
+  }
+
+  const actions: Record<string, () => void | Promise<void>> = {
+    backup: () => {
+      download(`renovation-tracker-${today()}.json`, "application/json", toBackup(state));
+      say("The backup is in your downloads.");
+    },
+    costs: () => {
+      download(`renovation-costs-${today()}.csv`, "text/csv;charset=utf-8", costsCsv(state));
+      say("The costs are in your downloads. The file opens in Excel, Numbers and Google Sheets.");
+    },
+    tasks: () => {
+      download(`renovation-tasks-${today()}.csv`, "text/csv;charset=utf-8", tasksCsv(state));
+      say("The tasks are in your downloads. The file opens in Excel, Numbers and Google Sheets.");
+    },
+    open: () => file.click(),
+    print: () => window.print(),
+    example: async () => {
+      if (await confirmReplace("Replace your tracker with the example?", "Load example"))
+        replace(exampleState(new Date()) as State, "This is example data. Clear the tracker to start your own.");
+    },
+    clear: async () => {
+      if (isEmpty(state)) return say("The tracker is already empty.");
+      if (await confirmReplace("Clear the tracker?", "Clear tracker")) replace(emptyState() as State, "The tracker is empty.");
+    },
+  };
+  root.querySelectorAll<HTMLButtonElement>("[data-do]").forEach((b) => b.addEventListener("click", () => actions[b.dataset.do!]()));
+
+  file.addEventListener("change", async () => {
+    const chosen = file.files?.[0];
+    file.value = "";
+    if (!chosen) return;
+    const next = chosen.size < 5_000_000 ? (parseBackup(await chosen.text().catch(() => "")) as State | null) : null;
+    if (!next) return say("That file is not a backup from this tracker. Nothing was changed.");
+    if (await confirmReplace("Replace your tracker with the backup?", "Open backup"))
+      replace(next, `Opened the backup with ${next.costs.length} costs and ${next.tasks.length} tasks.`);
+  });
+
+  // The same tracker open in two tabs: show what the other tab saved.
+  window.addEventListener("storage", (e) => {
+    if (e.key !== STORAGE_KEY) return;
+    const next = load();
+    if (!next) return;
+    state = next;
+    stopEdit("cost");
+    stopEdit("task");
+    fillProject();
+    render();
+    say("Updated with the changes from another tab.");
+  });
+
+  const saved = load();
+  if (saved) state = saved;
+  fillProject();
+  render();
+</script>
+
+<style is:global>
+  .hs-track {
+    border: 2px solid currentColor;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+  .hs-track [hidden] {
+    display: none !important;
+  }
+  .hs-track__top {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 900px) {
+    .hs-track__top {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 3rem;
+    }
+  }
+  .hs-track__project {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+  }
+  .hs-track__sum {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background: oklch(var(--b2));
+  }
+  .hs-track__legend {
+    margin: 0 0 0.75rem;
+    font-size: var(--step-small);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .hs-track dl {
+    margin: 0;
+  }
+  .hs-track__sum dl > div,
+  .hs-track__cats > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid oklch(var(--bc) / 0.2);
+  }
+  .hs-track dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .hs-track__sum .hs-track__main {
+    align-items: baseline;
+    border-bottom: 3px solid var(--hs-signal);
+  }
+  .hs-track__main dd {
+    font-size: var(--step-lead);
+  }
+  .hs-track__progress {
+    display: block;
+    margin-top: 1.25rem;
+    font-size: var(--step-small);
+    font-weight: 500;
+  }
+  .hs-track progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin-top: 0.4rem;
+    appearance: none;
+    border: 0;
+    background: oklch(var(--bc) / 0.18);
+  }
+  .hs-track progress::-webkit-progress-bar {
+    background: transparent;
+  }
+  .hs-track progress::-webkit-progress-value {
+    background: var(--hs-signal);
+  }
+  .hs-track progress::-moz-progress-bar {
+    background: var(--hs-signal);
+  }
+  .hs-track__part {
+    margin-top: 3rem;
+  }
+  .hs-track__part > h2 {
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+  }
+  .hs-track__form {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 720px) {
+    .hs-track__form {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      align-items: start;
+    }
+    .hs-track__form > * {
+      grid-column: span 6;
+    }
+    .hs-track__form > .hs-track__field {
+      grid-column: span 2;
+    }
+    .hs-track__form > .hs-track__field--wide {
+      grid-column: span 6;
+    }
+  }
+  .hs-track__field {
+    min-width: 0;
+  }
+  .hs-track__field label,
+  .hs-track__kinds legend {
+    display: block;
+    margin: 0 0 0.35rem;
+    padding: 0;
+    font-weight: 600;
+  }
+  .hs-track__field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 0.75rem;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    background: oklch(var(--b1));
+    border: 2px solid currentColor;
+    border-radius: 0;
+    appearance: none;
+  }
+  .hs-track__field input[aria-invalid="true"] {
+    border-color: var(--hs-signal);
+    border-style: dashed;
+  }
+  .hs-track__hint,
+  .hs-track__error {
+    margin: 0.35rem 0 0;
+    font-size: var(--step-small);
+  }
+  .hs-track__error {
+    font-weight: 600;
+  }
+  .hs-track__error:empty {
+    display: none;
+  }
+  .hs-track__kinds {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .hs-track__kinds label {
+    position: relative;
+    display: inline-flex;
+    margin: 0 0.35rem 0.5rem 0;
+    cursor: pointer;
+  }
+  .hs-track__kinds input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .hs-track__kinds span,
+  .hs-track__buttons button,
+  .hs-track__keep {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    padding: 0 1em;
+    border: 2px solid currentColor;
+    font-weight: 500;
+  }
+  .hs-track__kinds input:checked + span {
+    background: var(--hs-signal);
+    border-color: var(--hs-signal);
+    color: var(--hs-graphite);
+  }
+  .hs-track__kinds input:focus-visible + span {
+    outline: 3px solid var(--hs-signal);
+    outline-offset: 3px;
+  }
+  .hs-track__actions,
+  .hs-track__buttons,
+  .hs-track__status,
+  .hs-track__rowbtns {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .hs-track__buttons {
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .hs-track__buttons button:hover,
+  .hs-track__keep:hover {
+    background: oklch(var(--b2));
+  }
+  .hs-track__link {
+    min-height: 44px;
+    font-size: var(--step-small);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+  .hs-track__note,
+  .hs-track__files > p {
+    max-width: 62ch;
+    margin: 1.25rem 0 0;
+  }
+  .hs-track__files > p {
+    margin-top: 0;
+  }
+  .hs-track__status {
+    /* Room for the message is kept, so it appears without pushing anything */
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    min-height: 3.25rem;
+    margin-top: 1.5rem;
+    background: oklch(var(--b1));
+  }
+  .hs-track__status p {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .hs-track__wrap {
+    container-type: inline-size;
+    margin-top: 1.75rem;
+  }
+  .hs-track table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .hs-track th,
+  .hs-track td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  .hs-track thead th {
+    font-size: var(--step-small);
+    border-bottom: 2px solid currentColor;
+  }
+  .hs-track tbody tr {
+    border-bottom: 1px solid oklch(var(--bc) / 0.2);
+  }
+  .hs-track th.num,
+  .hs-track td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hs-track td:last-child {
+    padding-right: 0;
+  }
+  .hs-track td .hs-track__rowbtns {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+  }
+  @container (width < 640px) {
+    .hs-track__wrap table,
+    .hs-track__wrap tbody,
+    .hs-track__wrap tr,
+    .hs-track__wrap th,
+    .hs-track__wrap td {
+      display: block;
+    }
+    .hs-track__wrap thead {
+      display: none;
+    }
+    .hs-track__wrap tbody tr {
+      padding: 0.9rem 0 0.4rem;
+    }
+    .hs-track__wrap tbody th {
+      padding: 0 0 0.25rem;
+    }
+    .hs-track__wrap td,
+    .hs-track__wrap td.num {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.2rem 0;
+      text-align: right;
+    }
+    .hs-track__wrap td[data-label]::before {
+      content: attr(data-label);
+      font-weight: 400;
+    }
+    .hs-track__wrap td .hs-track__rowbtns {
+      justify-content: flex-start;
+    }
+  }
+  .hs-track__cats {
+    max-width: 34rem;
+    margin-top: 1.5rem !important;
+  }
+  .hs-track__tasks {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hs-track__tasks li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid oklch(var(--bc) / 0.2);
+  }
+  .hs-track__tasks label {
+    display: flex;
+    flex: 1 1 16rem;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+    min-height: 48px;
+    cursor: pointer;
+  }
+  .hs-track__tasks input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--hs-signal);
+  }
+  .hs-track__what,
+  .hs-track__meta {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .hs-track__what {
+    font-weight: 600;
+  }
+  .hs-track__meta {
+    font-size: var(--step-small);
+  }
+  .hs-track__meta.is-late {
+    font-weight: 600;
+  }
+  .hs-track .is-done .hs-track__what {
+    font-weight: 400;
+    text-decoration: line-through;
+  }
+  .hs-track__dialog {
+    max-width: min(32rem, calc(100vw - 2.5rem));
+    margin: auto;
+    padding: 1.75rem;
+    border: 2px solid currentColor;
+    border-radius: 0;
+    background: oklch(var(--b1));
+    color: oklch(var(--bc));
+  }
+  .hs-track__dialog h1 {
+    margin: 0;
+    font-size: var(--step-lead);
+    font-weight: 600;
+  }
+  .hs-track__dialog form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .hs-track__dialog p {
+    margin: 0.75rem 0 0;
+  }
+  .hs-track__dialog:modal {
+    overscroll-behavior: contain;
+  }
+  .hs-track__dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(0 0 0 / 0.55);
+  }
+  @media print {
+    body:has(.hs-track) > :not(main),
+    body:has(.hs-track) astro-island,
+    main:has(.hs-track) > :not(#tracker),
+    .hs-track__form,
+    .hs-track__files,
+    .hs-track__status,
+    .hs-track__rowbtns,
+    .hs-track__hint {
+      display: none !important;
+    }
+    .hs-track {
+      border: 0;
+      padding: 0;
+    }
+    .hs-track__field input {
+      border: 0;
+      padding: 0;
+    }
+  }
+</style>

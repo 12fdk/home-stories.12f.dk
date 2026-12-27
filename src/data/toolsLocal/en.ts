@@ -12,7 +12,7 @@ export const ui: ToolUi = {
   result: "Result",
   reset: "Reset to the starting values",
   invalid: "Enter a number of zero or more in every field.",
-  zero: "Coverage, tile size, box size and pack size must be more than zero.",
+  zero: "Check the sizes: coverage, tile, box, pack and roll sizes must be more than zero, and a roll must be longer than one drop.",
   presets: "{label} presets",
   rangeSep: " – ",
 };
