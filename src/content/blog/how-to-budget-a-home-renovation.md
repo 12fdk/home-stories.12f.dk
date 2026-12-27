@@ -60,7 +60,7 @@ The single most useful sentence you can write is a **scope freeze**: the point a
 
 Here's the mistake that sinks most budgets: writing one line that says *"Kitchen — $25,000"* and treating it as fact.
 
-That number is useless the moment you're standing in a tile shop deciding between porcelain and ceramic, because you have no idea how much of the $25k is already spoken for. A real budget is built from **line items**, grouped into categories. The nine categories I use on every project:
+That number is useless the moment you're standing in a tile shop deciding between porcelain and ceramic, because you have no idea how much of the $25k is already spoken for. A real budget is built from **line items**, grouped into categories. For a first figure before any quote is in, the [renovation cost calculator](/tools/renovation-cost-calculator/) works from floor area. The nine categories I use on every project:
 
 1. **Design & permits** — architect, drawings, planning/building permits, structural reports.
 2. **Demolition & disposal** — strip-out labour, skips, tip fees.

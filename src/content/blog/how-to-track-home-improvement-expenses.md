@@ -61,7 +61,7 @@ The most common starting point by a wide margin. If you've read the [renovation 
 - It drifts stale. The moment you miss two days of entries, the spreadsheet stops being a record and starts being a fiction. You fill in approximate numbers, and the budget no longer reflects reality.
 - No receipt capture. You can paste a receipt image into a cell, but that's a manual attachment step, not a tap. Most people skip it, and then they're chasing paper receipts weeks later.
 
-**Verdict:** Spreadsheets are great for planning and fine for weekly review. They're fragile for real-time, on-site logging — which is when you need them most. If you use one, commit to updating it the same day any expense happens. The three-day catch-up window is where budgets go to die.
+**Verdict:** Spreadsheets are great for planning and fine for weekly review. They're fragile for real-time, on-site logging — which is when you need them most. If you use one, commit to updating it the same day any expense happens. The three-day catch-up window is where budgets go to die. If you want the columns without building the sheet, the free [home renovation tracker](/tools/home-renovation-tracker/) runs in the browser and exports to CSV.
 
 ## Method 2: Notion
 
