@@ -99,6 +99,9 @@ function BlogSticky() {
     const targets = document.querySelectorAll(
       [
         "[data-cta-id]",
+        // The tracker keeps its own message line at the bottom of the screen,
+        // with the Undo button the bar would cover (#206).
+        "[data-hide-sticky]",
         "footer",
         'a[data-umami-event="appstore-click"]:not([data-umami-event-surface^="navbar"]):not([data-umami-event-surface="sticky"])',
       ].join(", "),

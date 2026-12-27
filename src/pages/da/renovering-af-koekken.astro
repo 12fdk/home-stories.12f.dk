@@ -1,0 +1,297 @@
+---
+// Dansk guide til nyt køkken og renovering af køkken (#206). Danmark er sitets
+// største marked i Search Console, og der var kun en guide til badeværelset.
+// Hvert tal har en kilde i listen "Kilder"; tjek dem igen, før et tal ændres.
+// Som ved badeværelset (#193) ejer denne side pris- og guidesøgningerne, og
+// /da/use-cases/kitchen-renovation/ ejer app-søgningerne.
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
+import { appStoreUrl } from "../../utils/appStoreLink.mjs";
+import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
+
+const guide = costGuidePage("kitchen", "da");
+const path = guide.path;
+const alternates = costGuideAlternates("kitchen");
+const url = new URL(path, Astro.site).href;
+const title = guide.title;
+const description = guide.description;
+const published = "2026-12-27";
+const image = "/stock/06.webp";
+const imageAlt = "Et køkken med nye hvide skabe og en stenbordplade, hvor gulvet endnu ikke er lagt færdigt";
+const ctaUrl = appStoreUrl("da-guide-koekken", { storefront: "dk" });
+
+// Prisberegnerens startværdier: Bolius' 100.000-150.000 kr. for et nyt køkken
+// delt med 10 m² gulv. Bolius råder til mindst 10 % til uforudsete udgifter.
+const calc = { area: 10, priceLow: 10000, priceHigh: 15000, contingencyPct: 10 };
+
+const steps = [
+  { name: "Det gamle køkken tages ned", text: "Luk for vand og strøm først. Sælg eller giv skabene væk, hvis de kan bruges igen." },
+  { name: "Nye rør og afløb", text: "VVS-installatøren flytter eller lægger vand og afløb, hvis vask eller opvaskemaskine skal stå et nyt sted." },
+  { name: "El i væggene", text: "Elektrikeren fører kabler til kogeplade, ovn, emhætte, lys og stikkontakter." },
+  { name: "Gulv, vægge og fliser", text: "Mureren støber gulv, pudser vægge og sætter fliser, hvor det er med i projektet." },
+  { name: "Loft", text: "Tømreren laver loftet." },
+  { name: "Spartel og maling", text: "Maleren gør vægge og loft færdige, mens rummet stadig er tomt." },
+  { name: "Skabe, bordplade og hvidevarer", text: "Køkkenelementerne stilles op og rettes ind. Så kan bordpladen lægges og hvidevarerne sættes ind." },
+  { name: "Tilslutning", text: "VVS-installatøren monterer vask, armatur og afløb." },
+  { name: "Aflevering", text: "Gå køkkenet igennem med håndværkerne og køkkenfirmaet. Skriv fejl og mangler ned, og aftal en dato for hver af dem." },
+];
+
+const prices = [
+  { what: "Let makeover: maling, greb og små ting", price: "ca. 5.000 kr.", source: "Bolius" },
+  { what: "Makeover med nye fronter, bordplade, vask og hvidevarer", price: "ca. det halve af et nyt køkken", source: "Bolius" },
+  { what: "Nyt køkken med levering og montering", price: "100.000-150.000 kr. inkl. moms", source: "Bolius, 2025" },
+  { what: "Det, danskerne i snit har betalt for deres køkken", price: "95.000 kr. inkl. hvidevarer og montering", source: "Bolius og YouGov, 2021" },
+];
+
+const faq = [
+  {
+    question: "Hvad koster et nyt køkken i 2026?",
+    answer:
+      "Bolius anslår omkring 100.000-150.000 kr. inkl. moms, levering og montering. Tallet er fra 2025. Skal gulvet laves om, eller skal vand og el flyttes, bliver det dyrere. Sæt mindst 10 % oveni til uforudsete udgifter.",
+  },
+  {
+    question: "Hvad har andre betalt for deres køkken?",
+    answer:
+      "I en undersøgelse fra Bolius og YouGov i 2021 var gennemsnittet 95.000 kr. inkl. hvidevarer og montering. 24 % gav under 50.000 kr., 35 % gav 50.000-100.000 kr., 19 % gav 100.000-150.000 kr., og 6 % gav over 200.000 kr. Priserne er steget siden, så brug fordelingen mere end selve beløbene.",
+  },
+  {
+    question: "Er det billigere at renovere køkkenet end at købe nyt?",
+    answer:
+      "Ja, hvis skabene er sunde, og indretningen fungerer. Bolius skriver, at nye fronter, bordplade, vask og hvidevarer koster omkring det halve af et nyt køkken. Ulempen er, at du ikke kan flytte ret meget rundt, og at du ikke får set rør og kabler efter.",
+  },
+  {
+    question: "Hvad må jeg selv lave i køkkenet?",
+    answer:
+      "Du må gerne tage det gamle køkken ned, samle og montere skabe, male og skifte armatur. Du må også skifte vasken, hvis vandlåsen er synlig, og du ikke ændrer på rørene. Nye elinstallationer, ekstra stikkontakter, ændringer i faste vandrør og afløb og alt arbejde med gas kræver autoriserede fagfolk.",
+  },
+  {
+    question: "Kræver et nyt køkken byggetilladelse?",
+    answer:
+      "Normalt ikke, når du skifter et køkken ud i det samme rum. Vil du fjerne en bærende væg for at få et køkkenalrum, så få en ingeniør til at regne på det, og spørg kommunen, før arbejdet begynder. I ejerlejlighed og andelsbolig skal du også spørge foreningen.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: new URL(image, Astro.site).href,
+  datePublished: new Date(published).toISOString(),
+  dateModified: new Date(published).toISOString(),
+  inLanguage: "da",
+  author: { "@type": "Person", name: "Robert Jensen", url: new URL("/about/", Astro.site).href },
+  publisher: {
+    "@type": "Organization",
+    name: "12f",
+    url: "https://www.12f.dk",
+    logo: { "@type": "ImageObject", url: new URL("/logo.png", Astro.site).href },
+  },
+  mainEntityOfPage: { "@type": "WebPage", "@id": url },
+};
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "Sådan renoverer du et køkken, trin for trin",
+  inLanguage: "da",
+  step: steps.map((step, i) => ({ "@type": "HowToStep", position: i + 1, name: step.name, text: step.text })),
+};
+
+const sources = [
+  { label: "Bolius: Makeover til dit køkken", url: "https://www.bolius.dk/makeover-til-dit-koekken-18980" },
+  { label: "Bolius: Køreplan til et nyt køkken", url: "https://www.bolius.dk/koereplan-til-nyt-koekken-16582" },
+  { label: "Bolius: 8 ting du ikke må lave selv i køkkenet", url: "https://www.bolius.dk/nyt-koekken-8-ting-du-ikke-maa-lave-selv-20936" },
+  {
+    label: "idényt: Hvad betaler danskere for renovering af køkkenet? (undersøgelse fra Bolius og YouGov, 2021)",
+    url: "https://idenyt.dk/huset/kokken/statistik-hvad-betaler-danskere-for-renovering-af-koekkenet/",
+  },
+];
+const prose =
+  "hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl";
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  ogImage={image}
+  canonicalPath={path}
+  lang="da"
+  alternates={alternates}
+  articleSchema={articleSchema}
+  extraSchema={[howToSchema]}
+  publishedTime={new Date(published).toISOString()}
+  modifiedTime={new Date(published).toISOString()}
+  author="Robert Jensen"
+  tags={["nyt køkken", "renovering af køkken"]}
+  breadcrumbs={[
+    { name: "Forside", path: "/da/" },
+    { name: "Nyt køkken", path },
+  ]}
+  hideAppBanner={true}
+>
+  <article class="pb-20 pt-10 md:pb-28 md:pt-16">
+    <div class="hs-wrap">
+      <nav aria-label="Brødkrumme" class="hs-soft mb-10 md:mb-16">
+        <a href="/da/" class="hover:underline">Forside</a>
+        <span class="mx-1.5" aria-hidden="true">/</span>
+        <span>Nyt køkken</span>
+      </nav>
+
+      <header class="hs-grid gap-y-6">
+        <h1 class="hs-title col-span-12 m-0 max-w-[34ch] lg:col-span-11" data-reveal>
+          Nyt køkken: hvad koster det, og i hvilken rækkefølge laves det?
+        </h1>
+        <p class="hs-soft col-span-12 m-0" data-reveal style="--d: 60ms">
+          Af Robert Jensen · <time datetime={published}>27. december 2026</time>
+        </p>
+        <p class="hs-lead col-span-12 m-0 max-w-[44ch] md:col-span-9" data-speakable data-reveal style="--d: 120ms">
+          Et nyt køkken koster omkring 100.000-150.000 kr. med levering og montering. Beholder du skabene og skifter
+          fronter, bordplade, vask og hvidevarer, kan du nøjes med omkring det halve.
+        </p>
+      </header>
+
+      <figure class="hs-hero mb-0 mt-12 overflow-hidden md:mt-16" data-reveal style="--d: 160ms">
+        <img
+          src={image}
+          alt={imageAlt}
+          width={1600}
+          height={900}
+          loading="eager"
+          decoding="async"
+          class="aspect-[16/9] w-full object-cover md:aspect-[21/9]"
+        />
+      </figure>
+    </div>
+
+    <div class="hs-post-body mx-auto mt-14 max-w-[46rem] px-5 md:mt-20">
+      <div class={prose}>
+        <h2 id="pris">Hvad koster et nyt køkken?</h2>
+        <p>
+          Bolius anslår prisen til omkring 100.000-150.000 kr. inkl. moms, levering og montering. Tallet er fra 2025 og
+          gælder et køkken, der sættes op, hvor det gamle stod. Skal gulvet laves om, eller skal vand og el flyttes,
+          kommer det oveni.
+        </p>
+        <table>
+          <thead>
+            <tr><th scope="col">Løsning</th><th scope="col">Pris</th><th scope="col">Kilde</th></tr>
+          </thead>
+          <tbody>
+            {prices.map((p) => (
+              <tr><th scope="row">{p.what}</th><td>{p.price}</td><td>{p.source}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Boligen gør også en forskel. I undersøgelsen fra 2021 kostede et åbent køkken i en villa i snit 112.000 kr., og
+          et separat køkken i en lejlighed 84.000 kr.
+        </p>
+
+        <h2 id="prisberegner">Prisberegner: beregn prisen på dit køkken</h2>
+        <p>
+          Beregneren begynder med 10 m² og 10.000-15.000 kr. pr. m². Det er Bolius' 100.000-150.000 kr. fordelt på 10 m²
+          gulv, altså vores eget regneeksempel og ikke en pris fra en håndværker. Skriv dit eget gulvareal, og skift
+          priserne ud, når du har fået et tilbud.
+        </p>
+      </div>
+
+      <ToolEmbed tool="cost" lang="da" currency="DKK" values={calc} />
+
+      <div class={prose}>
+        <p>
+          En pris pr. m² passer dårligst på små køkkener. Ovn, vask og elektriker koster det samme, uanset om rummet er 6
+          eller 12 m². Brug tallet til at se, om et tilbud er i den rigtige størrelsesorden.
+        </p>
+
+        <h2 id="budget">Det skal med i budgettet</h2>
+        <p>
+          Skabene fylder mest i kataloget, men de er kun en del af regningen. Bolius' køreplan nævner de poster, der tit
+          bliver glemt:
+        </p>
+        <ul>
+          <li><strong>Nedtagning og bortskaffelse.</strong> Hvem tager det gamle køkken ned, og kan det sælges?</li>
+          <li><strong>Gulv, loft og maling.</strong> Få en fast pris på hver del, eller skriv dine egne timer ned.</li>
+          <li><strong>El og VVS.</strong> Nye udtag, og vand eller afløb, der skal flyttes.</li>
+          <li><strong>Montering.</strong> Spørg, om den er med i køkkenfirmaets pris.</li>
+          <li><strong>Hvidevarer.</strong> Sammenlign køkkenfirmaets pris med en hvidevareforhandler, før du siger ja til en samlet pakke.</li>
+          <li><strong>Uforudsete udgifter.</strong> Bolius råder til at sætte 10 % af budgettet af. Er huset ældre, eller skal væggene åbnes, så regn med mere.</li>
+        </ul>
+
+        <h2 id="raekkefoelge">Rækkefølgen, når køkkenet skal laves</h2>
+        <p>
+          Arbejdet følger Bolius' køreplan. Har du ikke brug for et trin, så spring det over, men byt ikke rundt på dem.
+        </p>
+        <ol>
+          {steps.map((step) => (
+            <li><strong>{step.name}.</strong> {step.text}</li>
+          ))}
+        </ol>
+        <p>
+          Tag billeder af rør og kabler, før skabene dækker dem. Så ved du, hvor du ikke skal bore, når der skal en hylde op.
+        </p>
+
+        <h2 id="selv">Hvad må du selv lave?</h2>
+        <p>
+          Du kan spare meget ved at gøre en del af arbejdet selv: nedtagning, maling og montering af skabe. Du må også
+          skifte et armatur og udskifte vasken, hvis vandlåsen er synlig, og rørene bliver, hvor de er. Det her skal
+          autoriserede fagfolk lave:
+        </p>
+        <ul>
+          <li><strong>El:</strong> nye installationer, en ekstra stikkontakt ved siden af den gamle og alt arbejde i eltavlen.</li>
+          <li><strong>VVS:</strong> nye installationer og alle ændringer i de faste vandrør og afløb.</li>
+          <li><strong>Gas:</strong> alt arbejde på gasinstallationen.</li>
+        </ul>
+        <p>
+          Bygger du om, så ring til forsikringsselskabet først. Bolius advarer om, at husforsikringen ellers måske ikke
+          dækker ved brand og storm.
+        </p>
+
+        <h2 id="tilbud">Når du sammenligner tilbud</h2>
+        <p>
+          Bed om tilbud på det samme: samme skabe, bordplade og hvidevarer, og med eller uden montering. Få en skriftlig
+          aftale med opgaver, tidsplan og datoer for hver betaling. Betal kun for arbejde, der er lavet, og som du har set
+          efter.
+        </p>
+
+        <h2 id="styr-paa-projektet">Hold styr på budget, opgaver og billeder</h2>
+        <p>
+          Skriv hver udgift ned, den dag den kommer, og hold materialer og arbejdsløn hver for sig. Du kan bruge et
+          regneark, eller du kan
+          <a href="/da/use-cases/kitchen-renovation/">holde styr på køkkenprojektet i appen Home Stories</a>, hvor budget,
+          opgaver, tilbud og billeder ligger samlet. Skal badeværelset også laves, så læs guiden til
+          <a href="/da/renovering-af-badevaerelse/">renovering af badeværelse</a>. Beregnerne til
+          <a href="/da/beregnere/gulvberegner/">gulv</a> og <a href="/da/beregnere/malingsberegner/">maling</a> regner ud,
+          hvor meget du skal købe.
+        </p>
+
+        <h2 id="kilder">Kilder</h2>
+        <ul>
+          {sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <FaqSection heading="Ofte stillede spørgsmål" items={faq} />
+
+      <aside class="hs-signal mt-16 p-7 sm:p-10">
+        <h2 class="hs-lead m-0 font-semibold">Planlæg køkkenet på din iPhone</h2>
+        <p class="m-0 mt-3 max-w-[52ch]">
+          Home Stories er gratis på iPhone og iPad. Budget, opgaver, billeder, noter og dokumenter ligger i ét projekt, på
+          din egen enhed. Pro er et valgfrit engangskøb.
+        </p>
+        <a
+          href={ctaUrl}
+          class="hs-btn hs-btn--ink mt-6"
+          data-umami-event="appstore-click"
+          data-umami-event-surface="da-guide-footer"
+          data-umami-event-slug="renovering-af-koekken"
+          data-umami-event-lang="da"
+        >
+          Hent Home Stories gratis i App Store
+        </a>
+      </aside>
+    </div>
+  </article>
+</BlogLayout>

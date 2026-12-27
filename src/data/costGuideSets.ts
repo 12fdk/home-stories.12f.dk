@@ -7,7 +7,7 @@
  * and llms.txt all read it.
  *
  * Every path is an exact URL with slashes: other pages link to them, so do not
- * change one without a redirect. There is no Danish kitchen guide.
+ * change one without a redirect.
  */
 
 export const SITE = "https://home-stories.12f.dk";
@@ -41,9 +41,9 @@ export const costGuidePages: CostGuidePage[] = [
     topic: "bathroom",
     lang: "da",
     path: "/da/renovering-af-badevaerelse/",
-    title: "Renovering af badeværelse: hvad koster et nyt badeværelse? (2026)",
+    title: "Renovering af badeværelse: pris, prisberegner og trin (2026)",
     description:
-      "Hvad koster et nyt badeværelse i 2026? Se prisen pr. m², rækkefølgen for håndværkerne, hvor lang tid renoveringen tager, og reglerne for vådrum.",
+      "Hvad koster et nyt badeværelse i 2026? Se prisen pr. m², beregn prisen på dit eget, og få rækkefølgen for håndværkerne, tidsplanen og reglerne for vådrum.",
   },
   {
     topic: "bathroom",
@@ -76,6 +76,14 @@ export const costGuidePages: CostGuidePage[] = [
     title: "Kitchen Remodel Cost in 2026: Price per Sq Ft + Calculator",
     description:
       "What a kitchen remodel costs in 2026: national medians, cost by kitchen size, cabinets per linear foot, where the money goes, permits, and a calculator.",
+  },
+  {
+    topic: "kitchen",
+    lang: "da",
+    path: "/da/renovering-af-koekken/",
+    title: "Hvad koster et nyt køkken? Pris, prisberegner og plan (2026)",
+    description:
+      "Hvad koster et nyt køkken i 2026, og hvad koster en makeover? Beregn prisen, se rækkefølgen for håndværkerne, og hvad du selv må lave. Med danske kilder.",
   },
   {
     topic: "kitchen",

@@ -9,6 +9,7 @@
 // use-case page owns the app and planning-tool queries. Keep them apart.
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import FaqSection from "../../components/blog/FaqSection.astro";
+import ToolEmbed from "../../components/tools/ToolEmbed.astro";
 import { appStoreUrl } from "../../utils/appStoreLink.mjs";
 import { costGuideAlternates, costGuidePage } from "../../data/costGuideSets";
 
@@ -20,11 +21,18 @@ const url = new URL(path, Astro.site).href;
 const title = guide.title;
 const description = guide.description;
 const published = "2026-12-11";
-const modified = "2026-12-13";
+const modified = "2026-12-27";
 const image = "/stock/29.webp";
 const imageAlt =
   "Et badeværelse midt i renoveringen med blottede vægstolper, nye rør og en væg, der er halvt flisebelagt";
 const ctaUrl = appStoreUrl("da-guide-badevaerelse", { storefront: "dk" });
+
+// Bolius: 30.000-40.000 kr. pr. m² i et eksisterende hus, 15-25 % til uforudset (#206).
+const calc = { area: 6, priceLow: 30000, priceHigh: 40000, contingencyPct: 15 };
+const kr = (n: number) => `${n.toLocaleString("da-DK")} kr.`;
+const sizes = [3, 4, 5, 6, 8].map((m2) => ({ m2, low: kr(m2 * calc.priceLow), high: kr(m2 * calc.priceHigh) }));
+const prose =
+  "hs-prose prose prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-h2:mt-14 prose-h2:text-3xl prose-h3:text-xl";
 
 const steps = [
   {
@@ -243,9 +251,35 @@ const sources = [
         </ul>
         <p>
           Bolius anbefaler at sætte 15-25 % af projektets samlede pris af til uforudsete udgifter. På et badeværelse til
-          180.000 kr. er det 27.000-45.000 kr. Vil du regne din egen buffer ud, kan du bruge vores
-          <a href="/tools/budget-contingency-calculator/" hreflang="en">budgetberegner</a> (på engelsk, men den virker med kroner).
+          180.000 kr. er det 27.000-45.000 kr.
         </p>
+
+        <h2 id="prisberegner">Prisberegner: beregn prisen på dit badeværelse</h2>
+        <p>
+          Skriv gulvarealet, så ganger beregneren det med prisen pr. m² og lægger bufferen oveni. Den begynder med Bolius'
+          30.000-40.000 kr. pr. m² og 15 % til uforudsete udgifter. Har du fået et tilbud, så del det med gulvarealet, og
+          brug din egen pris.
+        </p>
+      </div>
+
+      <ToolEmbed tool="cost" lang="da" currency="DKK" values={calc} />
+
+      <div class={prose}>
+        <h3>Prisen for 3 til 8 m²</h3>
+        <p>
+          Tabellen er gulvarealet ganget med de samme priser, uden buffer. Et lille badeværelse ligger ofte over tallet for
+          sin størrelse, fordi toilet, bruser og de autoriserede fag koster det samme, uanset hvor stort rummet er.
+        </p>
+        <table>
+          <thead>
+            <tr><th scope="col">Gulvareal</th><th scope="col">Lav pris</th><th scope="col">Høj pris</th></tr>
+          </thead>
+          <tbody>
+            {sizes.map((s) => (
+              <tr><th scope="row">{s.m2} m²</th><td>{s.low}</td><td>{s.high}</td></tr>
+            ))}
+          </tbody>
+        </table>
 
         <h2 id="tid">Hvor lang tid tager det at renovere et badeværelse?</h2>
         <p>
@@ -317,7 +351,8 @@ const sources = [
         <p>
           Vi har lavet Home Stories til netop det:
           <a href="/da/use-cases/bathroom-remodel/">hold styr på badeværelsesprojektet i appen</a>, med budget, opgaver i
-          rækkefølge og billeder af alt det, fliserne skjuler.
+          rækkefølge og billeder af alt det, fliserne skjuler. Skal køkkenet også laves, så se
+          <a href="/da/renovering-af-koekken/">hvad et nyt køkken koster</a>.
         </p>
 
         <h2 id="kilder">Kilder</h2>
