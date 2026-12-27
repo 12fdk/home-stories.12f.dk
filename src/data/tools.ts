@@ -17,10 +17,10 @@ export type Dim = "length" | "size" | "area" | "volume" | "coverage" | "price";
 
 /** Key into CALCULATORS in src/utils/calculators.mjs. `cost` has no page of
  *  its own: it is the renovation cost estimate for <ToolEmbed> (#194). */
-export type Calc = "budget" | "paint" | "tile" | "flooring" | "cost";
+export type Calc = "budget" | "paint" | "tile" | "flooring" | "cost" | "renovation" | "wallpaper";
 
 /** The languages a calculator form is written in (src/data/toolsLocal/). */
-export type ToolLang = "en" | "da" | "de" | "it" | "nl";
+export type ToolLang = "en" | "da" | "de" | "es" | "fr" | "it" | "nb" | "nl" | "pl" | "pt" | "sv";
 
 export interface ToolField {
   name: string;
@@ -67,8 +67,14 @@ export interface ToolForm {
 }
 
 export interface Tool extends ToolForm {
-  slug: "budget-contingency-calculator" | "paint-calculator" | "tile-calculator" | "flooring-calculator";
-  calc: "budget" | "paint" | "tile" | "flooring";
+  slug:
+    | "renovation-cost-calculator"
+    | "budget-contingency-calculator"
+    | "paint-calculator"
+    | "tile-calculator"
+    | "flooring-calculator"
+    | "wallpaper-calculator";
+  calc: "renovation" | "budget" | "paint" | "tile" | "flooring" | "wallpaper";
   h1: string;
   metaTitle: string;
   metaDescription: string;

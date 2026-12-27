@@ -1,17 +1,17 @@
 /**
  * Types for the calculators in other languages (#194). One file per language
- * (da.ts, de.ts, it.ts, nl.ts) holds:
+ * (da.ts, de.ts, es.ts, …) holds:
  *   - `ui`: the words of the calculator form itself (units, result, reset, …);
  *   - `forms`: the field and result labels of each calculator, as text laid
  *     over the English form in src/data/tools.ts (names, units and maths are
  *     shared, so a language file can't break a calculation);
- *   - `pages` and `hub` (de, it, nl): the native calculator pages under
- *     /de/rechner/, /it/calcolatori/ and /nl/rekenhulp/.
+ *   - `pages` and `hub`: the native calculator pages under /de/rechner/,
+ *     /da/beregnere/, /fr/calculatrices/ and so on (#194, #206).
  *
  * Same rules as tools.ts: each page is written for its own local search, not
  * translated from English, and no figure is stated as a fact unless a source
  * is listed under `sources`. Typical values are editable starting points.
- * Local pages are metric only, with € prices and a decimal comma.
+ * Local pages are metric only, with a decimal comma.
  */
 import type { Calc, ToolLang } from "../tools";
 
@@ -56,7 +56,7 @@ export interface FormText {
 
 /** A native calculator page (#194). The form comes from `forms[calc]`. */
 export interface LocalToolPage {
-  lang: Exclude<ToolLang, "en" | "da">;
+  lang: Exclude<ToolLang, "en">;
   /** The English page it is the local version of (hreflang). */
   tool: "flooring-calculator" | "paint-calculator";
   calc: Extract<Calc, "flooring" | "paint">;
@@ -120,7 +120,9 @@ export interface HubText {
 export interface ToolLocale {
   lang: ToolLang;
   ui: ToolUi;
-  forms: Record<Calc, FormText>;
+  /** A language only needs the calculators its pages use; toolForm() throws at
+   *  build time when a page asks for one that is missing. */
+  forms: Partial<Record<Calc, FormText>>;
   page?: PageUi;
   hub?: HubText;
   pages?: LocalToolPage[];
