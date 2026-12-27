@@ -104,9 +104,11 @@ export function toolForm(calc: Calc, lang: ToolLang): ToolForm {
 /** Every native calculator page, in hub order. */
 export const localToolPages: LocalToolPage[] = Object.values(LOCALES).flatMap((l) => (l.hub && l.page ? (l.pages ?? []) : []));
 
-/** The wave-2 cost guides (#195–#198) link to these: the build fails if one
+/** The cost guides (#195–#198, #206) link to these: the build fails if one
  *  goes missing or moves. */
 export const FIXED_TOOL_PATHS = [
+  "/da/beregnere/gulvberegner/",
+  "/da/beregnere/malingsberegner/",
   "/de/rechner/bodenbelag-rechner/",
   "/de/rechner/wandfarbe-rechner/",
   "/it/calcolatori/calcolo-pavimento/",
