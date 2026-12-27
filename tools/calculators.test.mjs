@@ -12,6 +12,8 @@ import {
   fromMetric,
   round,
   cost,
+  renovation,
+  wallpaper,
   parseLocaleNumber,
   formatNumber,
   formatMoney,
@@ -190,4 +192,46 @@ test("formatNumber groups 4-digit numbers and keeps the decimals (#192)", () => 
   assert.equal(formatNumber(1234.5, "en-US"), "1,234.5");
   assert.equal(formatNumber(12.345, "nl-NL"), "12,35");
   assert.equal(formatNumber(7, "it-IT", 0), "7");
+});
+
+const HOME = { kitchenArea: 150, kitchenPrice: 330, bathArea: 40, bathPrice: 440, otherArea: 1000, otherPrice: 40, contingencyPct: 15 };
+
+test("renovation prices each kind of room and adds the contingency (#206)", () => {
+  const r = renovation(HOME);
+  assert.equal(r.kitchen, 49500);
+  assert.equal(r.bath, 17600);
+  assert.equal(r.other, 40000);
+  assert.equal(r.subtotal, 107100);
+  close(r.contingency, 16065);
+  close(r.total, 123165);
+});
+
+test("renovation accepts an untouched kitchen and rejects bad input", () => {
+  assert.equal(renovation({ ...HOME, kitchenArea: 0 }).kitchen, 0);
+  assert.equal(renovation({ ...HOME, bathPrice: -1 }), null);
+  assert.equal(renovation({ ...HOME, otherArea: NaN }), null);
+});
+
+const WALL = { wallWidth: 4, height: 2.4, trim: 10, rollWidth: 53, rollLength: 10, repeat: 53 };
+
+test("wallpaper cuts each drop to whole repeats (#206)", () => {
+  const r = wallpaper(WALL);
+  assert.equal(r.drops, 8);
+  close(r.cut, 2.65);
+  assert.equal(r.dropsPerRoll, 3);
+  assert.equal(r.rolls, 3);
+});
+
+test("wallpaper without a repeat, and a whole room", () => {
+  const plain = wallpaper({ ...WALL, repeat: 0 });
+  assert.equal(plain.dropsPerRoll, 4); // 10 ÷ 2.5 is exactly four
+  assert.equal(plain.rolls, 2);
+  assert.equal(wallpaper({ ...WALL, wallWidth: 14 }).rolls, 9);
+  assert.equal(wallpaper({ ...WALL, wallWidth: 14, repeat: 0 }).rolls, 7);
+});
+
+test("wallpaper rejects a roll shorter than one drop, and zero sizes", () => {
+  assert.equal(wallpaper({ ...WALL, rollLength: 2 }), null);
+  assert.equal(wallpaper({ ...WALL, rollWidth: 0 }), null);
+  assert.equal(wallpaper({ ...WALL, height: 0 }), null);
 });

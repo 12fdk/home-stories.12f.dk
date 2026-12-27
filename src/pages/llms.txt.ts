@@ -4,6 +4,7 @@ import { isPublished } from "../utils/posts";
 import { useCases } from "../data/useCases";
 import { features } from "../data/features";
 import { tools } from "../data/tools";
+import { tracker } from "../data/tracker";
 import { localToolLocales, localToolPages } from "../data/toolsLocal";
 import { templates, templateFiles } from "../data/templates";
 import { comparisons } from "../data/comparisons";
@@ -51,7 +52,8 @@ export const GET: APIRoute = async () => {
     `- Features (free and Pro, with their limits): ${SITE}/features/`,
     `- Comparisons: ${SITE}/compare/`,
     `- Free downloads (budget template, phase checklist — no signup): ${SITE}/downloads/`,
-    `- Free calculators (budget and contingency, paint, tile, flooring): ${SITE}/tools/`,
+    `- Free calculators (renovation cost, budget and contingency, paint, tile, flooring, wallpaper): ${SITE}/tools/`,
+    `- Free renovation tracker in the browser (costs, budget, tasks; no signup): ${SITE}${tracker.path}`,
     `- Printable templates (PDF, A4 and US Letter, no signup): ${SITE}/templates/`,
     `- RSS feed: ${SITE}/rss.xml`,
     "",
@@ -69,8 +71,9 @@ export const GET: APIRoute = async () => {
         .map((g) => `- [${g.title}](${SITE}${g.path}), in ${COST_GUIDE_LANG_NAMES[g.lang]}: ${g.description}`),
     ]),
     "",
-    `### Calculators (${tools.length})`,
+    `### Calculators and tracker (${tools.length + 1})`,
     "",
+    `- [${tracker.label}](${SITE}${tracker.path}): ${tracker.metaDescription}`,
     ...tools.map((t) => `- [${t.label}](${SITE}/tools/${t.slug}/): ${t.metaDescription}`),
     ...localToolLocales.flatMap((l) => [
       "",

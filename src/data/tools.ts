@@ -100,6 +100,138 @@ export interface Tool extends ToolForm {
 
 export const tools: Tool[] = [
   {
+    slug: "renovation-cost-calculator",
+    calc: "renovation",
+    label: "Renovation cost calculator",
+    h1: "Renovation cost calculator: kitchen, bathrooms and the rest of the house",
+    metaTitle: "Home Renovation Cost Calculator: Whole House, per Sq Ft",
+    metaDescription:
+      "Estimate what a home renovation costs from floor area and price per square foot. Kitchen, bathrooms and other rooms are priced apart, plus a buffer. Free.",
+    summary: "A first estimate for a whole home, with the kitchen, the bathrooms and the other rooms priced separately.",
+    image: "/stock/uc-gut-renovation.webp",
+    imageAlt: "A house interior stripped to brick and studs, ceiling joists exposed and floorboards lifted",
+    intro: [
+      "Renovation cost = floor area × price per square foot, worked out for each kind of room, plus a contingency. A 150 sq ft kitchen at $330, a 40 sq ft bathroom at $440 and 1,000 sq ft of other rooms at $40 come to $107,100. With a 15% contingency that is $123,165.",
+      "The calculator keeps kitchens and bathrooms apart from bedrooms and living rooms, because they cost several times more per square foot. One average price for the whole house hides that. The starting prices are US figures in dollars; replace them with your own quotes as soon as you have some.",
+    ],
+    fieldsets: [
+      {
+        legend: "Kitchen",
+        fields: [
+          { name: "kitchenArea", label: "Kitchen floor area", dim: "area", metric: 14, imperial: 150, step: "any", hint: "Set it to zero if the kitchen stays as it is." },
+          { name: "kitchenPrice", label: "Kitchen price per area", dim: "price", metric: 3550, imperial: 330, step: "any", hint: "Mid-range US remodel: about $230 to $430 per sq ft." },
+        ],
+      },
+      {
+        legend: "Bathrooms",
+        fields: [
+          { name: "bathArea", label: "Floor area of all bathrooms", dim: "area", metric: 3.7, imperial: 40, step: "any", hint: "Add the bathrooms you will renovate together." },
+          { name: "bathPrice", label: "Bathroom price per area", dim: "price", metric: 4740, imperial: 440, step: "any", hint: "US remodel of a 40 sq ft bathroom: about $250 to $625 per sq ft." },
+        ],
+      },
+      {
+        legend: "Everything else",
+        fields: [
+          { name: "otherArea", label: "Floor area of the other rooms", dim: "area", metric: 93, imperial: 1000, step: "any", hint: "Bedrooms, living rooms and halls. Leave out rooms you will not touch." },
+          { name: "otherPrice", label: "Price per area, other rooms", dim: "price", metric: 430, imperial: 40, step: "any", hint: "New surfaces only: about $15 to $60 per sq ft in the US." },
+          {
+            name: "contingencyPct",
+            label: "Contingency",
+            suffix: "%",
+            metric: 15,
+            step: "any",
+            hint: "A buffer on the whole subtotal.",
+            presets: [
+              { value: 15, label: "15%: newer home" },
+              { value: 20, label: "20%: older home, or opening walls" },
+              { value: 25, label: "25%: pre-war, or structural unknowns" },
+            ],
+          },
+        ],
+      },
+    ],
+    outputs: [
+      { name: "kitchen", label: "Kitchen", money: true },
+      { name: "bath", label: "Bathrooms", money: true },
+      { name: "other", label: "Other rooms", money: true },
+      { name: "contingency", label: "Contingency", money: true },
+      { name: "total", label: "Estimated renovation cost", money: true, main: true },
+    ],
+    formula: [
+      "kitchen = kitchen area × kitchen price per area (bathrooms and other rooms the same way)",
+      "subtotal = kitchen + bathrooms + other rooms",
+      "contingency = subtotal × contingency % ÷ 100",
+      "renovation cost = subtotal + contingency",
+    ],
+    assumptions: [
+      {
+        title: "The starting prices are US figures",
+        body: "They come from Block Renovation, a US renovation company, and are in dollars. In another country, or in an expensive city, type a local price per square foot or square metre. The currency is whatever you type.",
+      },
+      {
+        title: "Other rooms get new surfaces only",
+        body: "$40 per sq ft sits inside Block's $15 to $60 range for a cosmetic refresh. If you also move walls or replace wiring and pipes, use a higher price. The ranges are further down this page.",
+      },
+      {
+        title: "A price per area is a first estimate",
+        body: "A small kitchen still needs an oven, a sink and an electrician, so it costs more per square foot than a large one. Use the result to decide what to ask quotes for, not to sign a contract.",
+      },
+    ],
+    sources: [
+      { label: "Block Renovation: How much does it cost to renovate the whole house?", url: "https://www.blockrenovation.com/guides/how-much-does-it-cost-to-renovate-the-whole-house" },
+      { label: "Block Renovation: Kitchen remodel cost", url: "https://www.blockrenovation.com/guides/cost/kitchen-remodel-cost" },
+      { label: "Block Renovation: Bathroom remodel cost", url: "https://www.blockrenovation.com/guides/cost/bathroom-remodel-cost" },
+    ],
+    explainer: [
+      {
+        heading: "How much does it cost to renovate a house per square foot?",
+        body: [
+          "Block Renovation gives three levels for a whole US home. A cosmetic refresh, with paint, flooring and fixtures but no moved walls, is $15 to $60 per square foot. A mid-range renovation is $60 to $130. A gut renovation, where the house is taken back to the studs and the systems are replaced, is $130 to $200 or more.",
+          "For a 2,000 sq ft house that means $30,000 to $120,000 for a refresh and $120,000 to $260,000 for a mid-range renovation. Those are averages over the whole floor area, kitchen and bathrooms included. If you use them here, put the full area under the other rooms and set the kitchen and the bathrooms to zero, or you count them twice.",
+        ],
+      },
+      {
+        heading: "From an estimate to a budget",
+        body: [
+          "Start with the calculator, then replace one price at a time. When the first kitchen quote arrives, divide it by the floor area and type that in. After two or three quotes the estimate is about your house, not an average one.",
+          "Then split the total into lines you can follow: materials, labour, permits and fees. The budget and contingency calculator does that sum, and the renovation tracker keeps the planned and paid amounts next to each other while the work runs.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How accurate is a renovation cost calculator?",
+        a: "It gives the order of size, not a price. The floor area is exact, but the price per square foot depends on your region, the state of the house and what you choose. Quotes for a defined scope of work are the only real prices.",
+      },
+      {
+        q: "What does it cost to renovate a 2,000 sq ft house?",
+        a: "Block Renovation puts a cosmetic refresh of a 2,000 sq ft US home at $30,000 to $120,000 and a mid-range renovation at $120,000 to $260,000. A gut renovation costs more, from about $130 per square foot.",
+      },
+      {
+        q: "Which rooms cost the most to renovate?",
+        a: "Per square foot, bathrooms and kitchens. They hold the plumbing, most of the electrical work, the cabinets and the tiling. With the starting values here, 190 sq ft of kitchen and bathroom cost more than 1,000 sq ft of other rooms.",
+      },
+      {
+        q: "Can I use it in square metres and euros?",
+        a: "Yes. Switch the units to metric and type a price per square metre. The calculator shows no currency sign and converts no money, so the starting prices stay US dollars until you replace them.",
+      },
+      {
+        q: "Does the estimate include permits, design and furniture?",
+        a: "Only if your price per area does. Add architect fees, permits and furniture in the budget and contingency calculator, or raise the price per area to cover them.",
+      },
+    ],
+    posts: [
+      "how-to-budget-a-home-renovation",
+      "renovation-contingency-budget",
+      "how-to-compare-contractor-quotes",
+      "home-renovation-phases",
+      "kitchen-renovation-timeline",
+    ],
+    useCases: ["gut-renovation", "kitchen-renovation", "bathroom-remodel", "renovation-budget-tracker"],
+    appNote:
+      "An estimate is the start of the budget. In Home Stories you set a budget for each project and add items with their prices as you choose them, so the project total grows from real numbers. The budget vs. actual chart is Pro.",
+  },
+  {
     slug: "budget-contingency-calculator",
     calc: "budget",
     label: "Budget and contingency calculator",
@@ -635,6 +767,115 @@ export const tools: Tool[] = [
     useCases: ["flooring-and-decorating", "basement-conversion", "loft-conversion", "home-gym", "rental-property"],
     appNote:
       "Home Stories keeps the flooring you choose as an item with its price and a photo, and a before-and-after photo comparison shows the room once the last board is down.",
+  },
+  {
+    slug: "wallpaper-calculator",
+    calc: "wallpaper",
+    label: "Wallpaper calculator",
+    h1: "Wallpaper calculator: how many rolls do I need?",
+    metaTitle: "Wallpaper Calculator: Rolls With Pattern Repeat",
+    metaDescription:
+      "Work out how many rolls of wallpaper a wall or a room needs. Counts whole drops and the pattern repeat, in metric or imperial units, with the formula shown.",
+    summary: "Whole drops per roll, with the pattern repeat, turned into the number of rolls to buy.",
+    image: "/stock/uc-before-and-after-photo-app.webp",
+    imageAlt: "A wall half covered in old floral wallpaper and half stripped to bare plaster, a paint roller on the dust sheet below",
+    intro: [
+      "Count drops, not square metres. A drop is one strip from ceiling to floor. Rolls = drops needed ÷ whole drops per roll, rounded up. A 4 m wall that is 2.4 m high needs 8 drops of 53 cm paper; a 10 m roll with a 53 cm repeat gives 3 drops, so you buy 3 rolls.",
+      "The pattern repeat decides how much you lose. Each drop has to start at the same point of the pattern, so it is cut to a whole number of repeats. The same wall in a plain paper takes 2 rolls instead of 3.",
+    ],
+    fieldsets: [
+      {
+        legend: "The wall",
+        fields: [
+          { name: "wallWidth", label: "Total width of the walls", dim: "length", metric: 4, imperial: 13, step: "any", hint: "For a whole room, add the widths of all the walls you will paper." },
+          { name: "height", label: "Wall height", dim: "length", metric: 2.4, imperial: 8, step: "any", hint: "From the skirting board to the ceiling, at the highest point." },
+          { name: "trim", label: "Extra per drop for trimming", dim: "size", metric: 10, imperial: 4, step: "any", hint: "About 5 cm (2 in) at the top and at the bottom." },
+        ],
+      },
+      {
+        legend: "The wallpaper, from the label",
+        fields: [
+          { name: "rollWidth", label: "Roll width", dim: "size", metric: 53, imperial: 20.9, step: "any" },
+          { name: "rollLength", label: "Roll length", dim: "length", metric: 10, imperial: 32.8, step: "any", hint: "Sold as a double roll? Enter the length of the double roll." },
+          { name: "repeat", label: "Pattern repeat", dim: "size", metric: 53, imperial: 20.9, step: "any", hint: "Zero for a plain paper or one with free match." },
+        ],
+      },
+    ],
+    outputs: [
+      { name: "drops", label: "Drops needed", count: true },
+      { name: "cut", label: "Length to cut per drop", dim: "length" },
+      { name: "dropsPerRoll", label: "Whole drops from one roll", count: true },
+      { name: "rolls", label: "Rolls to buy", count: true, main: true },
+    ],
+    formula: [
+      "drops = total wall width ÷ roll width, rounded up",
+      "cut length = wall height + trimming, rounded up to a whole number of repeats",
+      "drops per roll = roll length ÷ cut length, rounded down",
+      "rolls = drops ÷ drops per roll, rounded up",
+    ],
+    assumptions: [
+      {
+        title: "Doors and windows are not taken off",
+        body: "You need short pieces above a door and around a window, and they still have to match the pattern. If a wall is mostly glass, leave that part out of the width.",
+      },
+      {
+        title: "A straight match",
+        body: "The sum fits papers where every drop starts at the same point of the pattern. A half-drop match can need a different cut; follow the label or ask the shop before you order.",
+      },
+      {
+        title: "No spare roll in the result",
+        body: "The answer is what the wall takes when nothing goes wrong. Farrow & Ball advises one roll more. Rolls from a later batch can differ in colour, so buy the spare at the same time.",
+      },
+    ],
+    sources: [
+      { label: "Farrow & Ball: Calculating wallpaper quantities (10 m rolls, 53 cm wide)", url: "https://www.farrow-ball.com/us/calculating-wallpaper-quantities" },
+    ],
+    explainer: [
+      {
+        heading: "How to measure a room for wallpaper",
+        body: [
+          "Measure the width of each wall you will paper and add them up. For a whole room that is the distance around it. Measure the height in two or three places and use the largest number, because old ceilings are seldom level.",
+          "Then read three numbers on the wallpaper label: the width, the length and the pattern repeat. Roll sizes differ between makers, so check them even if you have bought wallpaper before.",
+        ],
+      },
+      {
+        heading: "Worked example: a 4 × 3 m bedroom",
+        body: [
+          "The walls are 2 × (4 + 3) = 14 m around. With 53 cm paper that is 14 ÷ 0.53 = 26.4, so 27 drops. At 2.4 m high with 10 cm for trimming, a 53 cm repeat makes each drop 2.65 m long. A 10 m roll gives 3 drops, and 27 ÷ 3 = 9 rolls. Without a repeat a roll gives 4 drops and the room takes 7 rolls.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "How many drops do I get from a roll of wallpaper?",
+        a: "Divide the roll length by the length of one drop and round down. A 10 m roll gives four drops of 2.5 m, or three when a pattern repeat makes each drop 2.65 m. What is left over is too short for a full drop.",
+      },
+      {
+        q: "Why not divide the wall area by the roll area?",
+        a: "Because the end of each roll is wasted. A 10 m roll that is 53 cm wide holds 5.3 m² of paper, but three drops of 2.4 m cover only about 3.8 m² of wall. Working by area makes you order too little.",
+      },
+      {
+        q: "What is a pattern repeat?",
+        a: "The distance before the same motif comes back down the roll. It is printed on the label. A larger repeat wastes more paper, because each drop is cut to line up with the one beside it.",
+      },
+      {
+        q: "Should I buy an extra roll?",
+        a: "Yes, one spare is common advice for mistakes and later repairs. Check that all rolls have the same batch number, and ask if the shop takes back an unopened roll.",
+      },
+      {
+        q: "Can I use the leftover pieces?",
+        a: "Often, above doors and under windows. Do not plan on it: with a large repeat the piece you have is seldom the piece of pattern you need.",
+      },
+    ],
+    posts: [
+      "how-to-budget-a-home-renovation",
+      "how-to-track-home-improvement-expenses",
+      "how-to-organize-renovation-receipts",
+      "diy-vs-hire-contractor",
+    ],
+    useCases: ["paint-color-tracker", "living-room-makeover", "nursery-and-bedroom", "flooring-and-decorating"],
+    appNote:
+      "Write down the name, the colour code and the batch number before the label goes in the bin. In Home Stories you save the wallpaper as an item in the project, with its price, a photo of the label and the link to the shop.",
   },
 ];
 

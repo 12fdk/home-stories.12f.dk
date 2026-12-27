@@ -1,14 +1,16 @@
 ---
 import BlogLayout from "../../layouts/BlogLayout.astro";
 import { tools } from "../../data/tools";
+import { tracker } from "../../data/tracker";
 import { localToolLocales, toolHubAlternates } from "../../data/toolsLocal";
 import { getLocale } from "../../i18n/locales";
 
 const path = "/tools/";
-const title = "Free Renovation Calculators: Budget, Paint, Tile";
+const title = "Free Renovation Calculators and Project Tracker";
 const description =
-  "Free renovation calculators: budget and contingency, paint, tiles and flooring. Metric or imperial, any currency, the formula shown, nothing saved or sent.";
+  "Free renovation tools: estimate the cost, size the contingency, count paint, tiles, flooring and wallpaper, and track costs and tasks. No signup, any currency.";
 const url = new URL(path, Astro.site).href;
+const cards = [tracker, ...tools.map((t) => ({ ...t, path: `/tools/${t.slug}/` }))];
 
 const collectionSchema = {
   "@context": "https://schema.org",
@@ -30,11 +32,11 @@ const itemListSchema = {
   "@type": "ItemList",
   "@id": `${url}#tools`,
   name: "Renovation calculators",
-  numberOfItems: tools.length,
-  itemListElement: tools.map((tool, i) => ({
+  numberOfItems: cards.length,
+  itemListElement: cards.map((tool, i) => ({
     "@type": "ListItem",
     position: i + 1,
-    url: new URL(`/tools/${tool.slug}/`, Astro.site).href,
+    url: new URL(tool.path, Astro.site).href,
     name: tool.h1,
   })),
 };
@@ -64,12 +66,13 @@ const itemListSchema = {
       </h1>
       <div class="col-span-12 md:col-span-6">
         <p class="hs-lead m-0 max-w-[40ch]" data-speakable>
-          Four free renovation calculators for the sums every job starts with: what the whole thing will cost with a
-          buffer on top, and how much paint, tile and flooring to buy. Each one shows its formula and lets you change
-          the assumptions behind it.
+          Free calculators for the sums a renovation starts with: what it will cost, how big the buffer should be, and
+          how much paint, tile, flooring and wallpaper to buy. When the work starts, the tracker keeps the costs and the
+          tasks.
         </p>
         <p class="m-0 mt-4 max-w-[48ch]">
-          They work in metric or imperial units and in any currency, run in your browser, and keep nothing you type.
+          The calculators show their formula, work in metric or imperial units and in any currency, and keep nothing you
+          type. The tracker saves in your own browser.
         </p>
       </div>
       <figure class="col-span-12 m-0 overflow-hidden md:col-span-6">
@@ -86,9 +89,9 @@ const itemListSchema = {
 
     <ul class="hs-grid m-0 mt-20 list-none gap-y-12 p-0 md:mt-28">
       {
-        tools.map((tool) => (
+        cards.map((tool) => (
           <li class="col-span-12 m-0 sm:col-span-6 lg:col-span-3">
-            <a href={`/tools/${tool.slug}/`} class="group block">
+            <a href={tool.path} class="group block">
               <span class="block overflow-hidden">
                 <img
                   src={tool.image}
@@ -114,7 +117,7 @@ const itemListSchema = {
     </p>
 
     <p class="m-0 mt-6 max-w-[60ch]">
-      The flooring and paint calculators are also written for other countries, with metric units and euro prices:
+      The flooring and paint calculators also exist in other languages, with metric units and local prices:
       {
         localToolLocales
           .filter((l) => l.hub)

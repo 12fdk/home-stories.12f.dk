@@ -7,6 +7,7 @@ import { allUseCases, useCases } from "../../data/useCases";
 import { appStoreUrl, useCaseCampaign } from "../../utils/appStoreLink.mjs";
 import { useCaseAlternates } from "../../i18n/useCases";
 import { tools } from "../../data/tools";
+import { tracker } from "../../data/tracker";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => isPublished(data));
@@ -45,7 +46,8 @@ const related = (useCase.related ?? [])
   .filter((item): item is (typeof useCases)[number] => Boolean(item));
 const ctaUrl = appStoreUrl(useCaseCampaign(useCase.slug), { ppid: useCase.cppId });
 // Calculators that list this use case link back here; link to them in return (#188).
-const pageTools = tools.filter((tool) => tool.useCases.includes(useCase.slug));
+const pageTools = tools.filter((tool) => tool.useCases.includes(useCase.slug)).map((t) => ({ path: `/tools/${t.slug}/`, label: t.label }));
+if (tracker.useCases.includes(useCase.slug)) pageTools.unshift({ path: tracker.path, label: tracker.label });
 
 const pageSchema = {
   "@context": "https://schema.org",
@@ -244,11 +246,11 @@ const howToSchema = {
         {
           pageTools.length > 0 && (
             <>
-              <h2 class="hs-lead m-0 mt-10 font-semibold">Free calculators</h2>
+              <h2 class="hs-lead m-0 mt-10 font-semibold">Free tools</h2>
               <ul class="m-0 mt-4 list-none space-y-2.5 p-0">
                 {pageTools.map((tool) => (
                   <li class="m-0">
-                    <a href={`/tools/${tool.slug}/`} class="hs-link">{tool.label}</a>
+                    <a href={tool.path} class="hs-link">{tool.label}</a>
                   </li>
                 ))}
               </ul>
