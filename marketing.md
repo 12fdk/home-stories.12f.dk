@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-26 (logged Dec 17 shed reel 7d review; no post due - first queued row Jan 4 #1, due Dec 28)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-28 (built jan4-1 do-the-sum budget-quiz carousel; Postiz cmy6t4zhq scheduled Dec 28 21:00Z)
 
 ## 1. What this is & how it's updated
 
@@ -564,6 +564,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 | 2026-12-25 | cmxfncysv001duw7reww4c9ow "Kitchen finished. Where's the day-one photo?" (carousel, Before/After) | reach 0 / eng 0 / saves 0 / shares 0, baseline only (3 earlier results, no median) · IG reach 0 · FB plays/impressions 0 · Umami 7d (Dec 18–25) 0 social landings, 1 store tap | FAIL | pre-EXPLORE post; no action — §7 actions suspended until 2027-01-31 |
 | 2026-12-26 | cmxr3yoqu0013uw99thm6slvi "Shed restored. The 'before' is the part nobody believes." (reel, Before/After) | reach 2 / eng 0 / saves 0 / shares 0, baseline only (4 earlier results, no median) · IG reach 2 (views 2, skip_rate 100, avg 8 s watched) · FB plays 0 · Umami 7d (Dec 17–24) 0 social landings, 1 store tap, 125 pv | HOLD | pre-EXPLORE post (published Dec 17); no action — §7 actions suspended until 2027-01-31 |
 | 2026-12-27 | cmxsifg9x0004uw8t5scx93hw "Kitchen planned for 2027? Put a number on it before the first quote." (carousel, Season, dec21-3) | reach 0 / eng 0 / saves 0 / shares 0, x0.0 of median 2 (last 5) · IG reach 0 · FB impressions 0 · Umami 7d 0 social landings, 2 store taps | FAIL | EXPLORE: 2027-plan-on-paper carousel (top-down walnut bench, drafting sheet, cold window light) vs recent grit-photo carousels; did not beat median; no action - §7 actions suspended until 2027-01-31 |
+| 2026-12-28 | cmy6t4zhq000ruwafjsq0xgzz "New year, new bathroom" (carousel, Running Total) | built + scheduled 2026-12-28T21:00Z IG+FB; 8 slides (2 photo + 6 text), scenario $12,000 bathroom, $3,200+$2,800+$4,000=$10,000 spent, $2,000 left, arithmetic verified; look: aubergine primer + sodium-orange + chalk tile at dusk, gloved-hand macro; funnel flat (0 landings, 3 taps) | — | EXPLORE carousel-quiz: do-the-sum vs photo-led (reach 0,0,0); jan4-1 row; Claude PASS, FB share-line dropped, guarantee softened |
 
 ## 9. Open questions & watch items
 
