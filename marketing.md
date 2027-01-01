@@ -1,6 +1,6 @@
 # Home Stories — Marketing Plan (living doc)
 
-Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2026-12-31 (built jan4-4 as split-frame DIY-vs-hired verdict-quiz carousel; Postiz cmyb2o6y20004uweskkmbcasx scheduled Dec 31 21:00Z)
+Owner: Robert · Maintained by: Hermes (social pipeline agent) · Last updated: 2027-01-01 (built jan4-5 as screen-only proof reel; Postiz cmycitk93000fuwesupk0hqs5 scheduled Jan 1 21:00Z)
 
 ## 1. What this is & how it's updated
 
@@ -571,6 +571,7 @@ Append-only. Newest at bottom. Never edit or delete rows.
 
 - 2026-12-30 | jan4-3 (Paper Trail row, built as an explore-mode carousel instead of the row's reel) | cmy9ndtc8001auwafdh3i8qdx | First illustrated flat paper-cut carousel: 3 fresh illustrations (loft cross-section with fanned quotes, house-shaped document folder, documents in a house outline) + 5 text slides in §3 colours; no photography, no reel assets. Experiment: does a non-photographic paperwork checklist earn reach/saves vs photo carousels that reached 0? Hook "Three quotes for the loft conversion. Do they cover the same work?" Claims verbatim from the claim sheet; no Pro features claimed. IG 733 chars / FB rewrite. scheduledAt 2026-12-30T21:00Z (Wed, 24h gap, 4th post in 7d). Gate 1 pass; Claude design 20261230-0535 + review PASS round 1 (minor: FB share-ask dropped per review). Fresh shoot hs-social-20261230, all 3 illustrations vision-checked first take. | built |
 - 2026-12-31 | jan4-4 (In Order row, built as an explore-mode verdict-quiz carousel) | cmyb2o6y20004uweskkmbcasx | Split-frame DIY-vs-hired hero (hand-laid wobble vs perfect grid, one tape line, teal zellige + blush plaster, rose-gold sun shaft), 9 slides: 2 fresh comfy-gen photos + 7 text slides in §3 colours; 3-question score-yourself quiz (2-3 yeses = DIY, 0-1 = hire), tasks-free claim verbatim; scheduled 2026-12-31T21:00Z IG+FB. Experiment: does an interactive verdict carousel earn reach/saves/shares where six carousels reached 0? Claude PASS.
+- 2027-01-01 | jan4-5 (Behind the Wall row, built as an explore-mode screen-only proof reel) | cmycitk93000fuwesupk0hqs5 | First Reel with no generated media: 20.0 s cut only from the real app recording (dated photo timeline, side-by-side and swipe before/after), Blueprint skin, v0 c-major bed; hook "Boiler cupboard cleared out for the new year?"; insurer problem line verbatim; scheduled 2027-01-01T21:00Z IG+FB. Experiment: does a screen-only proof reel earn reach where LTX reels reached 2-6 and carousels 0? Claude PASS.
 
 ## 9. Open questions & watch items
 
