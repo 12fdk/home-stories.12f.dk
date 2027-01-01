@@ -476,15 +476,18 @@ Feb 16. Reels 34, carousels 37. All `queued`.
 
 ## 8. Learnings log
 
-<!-- what-works: 2026-12-25 -->
-- Scope: 4 posts have 7-day results (Postiz lifetime totals). Median reach 1.5, median eng 0, saves 0, shares 0 — no pattern can be claimed yet; everything below is an early sign (n=1–2 per cell). Explore mode runs until 2027-01-31; §7 thresholds and §4 cadence unchanged (any change would be proposed in §9).
-- Breakout: the half-bath reel "Half bath still a shell." (Dec 14) reached 6 (all IG; FB plays 0), 4x the median 1.5. It tried LTX b-roll of a half bath under the stairs: bare honey plywood floor, capped copper pipes, one cool-white LED work lamp raking the sloped soffit — a raw unfinished-room look. May be varied once (same look, new room or hook). Early sign (n=1).
-- Reels vs carousels: reel n=1 at reach 6; carousels n=2 at reach 0 and 0, saves 0. Reach is the reel signal and saves the carousel signal (§7); with saves and engagement at 0 everywhere, reach is the only usable signal. Not a finding yet.
-- Tried, with results: a night-lit finished-kitchen carousel (candlelight + tungsten) reached 0; a 1920s galley-kitchen Before/After carousel (navy shaker, walnut, brass) reached 0, predating explore mode; a paint-tin-on-stairs hallway video (flat snow light) reached 3 (n=1).
-- Not yet judged: the number-led ledger carousel ("Set the kitchen contingency…", published Dec 24, day 1) and the typographic phase-map carousel ("7 phases, in order", published Dec 22, day 3) have no 7-day results yet.
-- Timing: 22:00 and 23:00 Copenhagen each n=2 (median reach 3 and 1.5); Mon/Tue/Wed n=1–2. Too thin to read.
-- Funnel: 0 social landings and 1 store tap in the 7-day window; there is no /go/?src= hop, so taps cannot be credited to any post (attribution gap already in §9).
-- Next week, try: (a) a photo carousel with hands or a person in frame; (b) a reel that opens on real screen recording only, no b-roll; (c) a text-only question carousel with no photo slides.
+<!-- what-works: 2027-01-01 -->
+<!-- what-works: 2027-01-01 -->
+- Scope: 8 posts have 7-day results (Postiz lifetime totals). Median reach 1, median eng 0, saves 0, shares 0. The one claim that holds over 8 posts: nothing was kept (0 saves, 0 shares, 0 comments). Explore mode runs to 2027-01-31; §7 thresholds and §4 cadence unchanged.
+- Where the posts stop: all 8 read NOT TESTED, so they stop at the first test group. Too few views for the feed to judge the idea. The next posts must change frame 1, format or look, not polish the topic.
+- Mechanic: none of the 8 recorded one (save/stance/proof), so the hypothesis that a mechanic drives keeps is untested.
+- Format (early sign, n=3 vs 4): reels median reach 2, video n=4 median 2.5; carousels n=4 (incl. the phase map) median 0, saves 0. Saves are the carousel signal (§7) and no carousel has earned one.
+- Look (early sign, n=6): raw mid-job rooms led — half-bath reel 6, paint-tin stairs video 3, attic skylight reel 2. Finished or planned looks reached 0: night-lit kitchen, 1920s galley Before/After, 2027 plan on paper, phase-map.
+- Breakouts (3x the median of 1 or more): half-bath reel, reach 6 (6x), and paint-tin video, reach 3 (3x). Each may be varied once: same look, new room or hook. n=1 each.
+- Timing (too thin): Mon n=2 median reach 4, Tue n=3 median 0; 22h n=6 median 1, 23h n=2 median 1.5. Format is mixed in, so no reading.
+- Funnel: 0 social landings and 1–4 store taps site-wide in each 7-day window; no /go/ hop, so no tap can be credited to a post. Nothing ranks on landings yet.
+- Next week, try: (a) a stance reel, an opinion on something the audience is living with now; (b) a proof reel that opens on real app footage; (c) a save reel, a checklist made as a reel not a carousel.
+<!-- /what-works -->
 <!-- /what-works -->
 
 Append-only. Newest at bottom. Never edit or delete rows.
